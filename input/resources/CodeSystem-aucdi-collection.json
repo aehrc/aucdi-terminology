@@ -1,0 +1,40 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "AUCDICollection",
+  "id": "aucdi-collection",
+  "title": "AUCDI Collection",
+  "description": "The AUCDI collections. A collection is a set of related data groups organised by shared characteristics or functional purpose (see the 'Collections' row of the data group context tables and the index table of data groups and collections in Appendix 3 of the AUCDI publication). Collection membership is a data group level classification only; data elements are not members of collections. Where a definition is given it is taken from the [AUCDI Data Group Collections](https://sparked.csiro.au/index.php/products-resources/aucdi/collections/collections-detail/) page published by Sparked; AUCDI does not publish a definition for the Requests collection.",
+  "url": "http://hl7.org.au/fhir/cdi/CodeSystem/aucdi-collection",
+  "concept": [
+    {
+      "code": "biomarkers",
+      "display": "Biomarkers",
+      "definition": "This collection of data groups represents the measurements of common biomarker analytes used to manage or monitor chronic diseases and to drive decision support."
+    },
+    {
+      "code": "measurements-and-vital-signs",
+      "display": "Measurements and Vital Signs",
+      "definition": "This collection of data groups represents common anthropometric measurements and critical physiological parameters."
+    },
+    {
+      "code": "interventions",
+      "display": "Interventions",
+      "definition": "This collection of data groups represents the Interventions used to prevent, diagnose, treat, or manage a health condition, support mental or physical well-being, or address social and environmental factors that influence health outcomes."
+    },
+    {
+      "code": "social-determinants-of-health",
+      "display": "Social Determinants of Health",
+      "definition": "This collection of data groups represents common social determinants of health."
+    },
+    {
+      "code": "requests",
+      "display": "Requests"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 5,
+  "version": "3.0.0"
+}

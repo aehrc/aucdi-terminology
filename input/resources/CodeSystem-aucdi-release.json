@@ -1,0 +1,31 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "draft",
+  "content": "complete",
+  "name": "AUCDIRelease",
+  "id": "aucdi-release",
+  "title": "AUCDI Release",
+  "description": "The published releases of AUCDI, used to record the release in which a data group or data element was first published (see the 'Published' columns of the index table of data groups, data elements and use cases in Appendix 2 of the AUCDI publication).",
+  "url": "http://hl7.org.au/fhir/cdi/CodeSystem/aucdi-release",
+  "concept": [
+    {
+      "code": "r1",
+      "display": "Release 1",
+      "definition": "Australian Clinical Data for Interoperability Release 1."
+    },
+    {
+      "code": "r2",
+      "display": "Release 2",
+      "definition": "Australian Clinical Data for Interoperability Release 2."
+    },
+    {
+      "code": "r3",
+      "display": "Release 3",
+      "definition": "Australian Clinical Data for Interoperability Release 3."
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 3,
+  "version": "3.0.0"
+}

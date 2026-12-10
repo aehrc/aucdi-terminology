@@ -1,0 +1,14 @@
+{
+  "aucdiRepo": "../aucdi-ig",
+  "aucdiRef": "main",
+  "nctsBase": "https://api.healthterminologies.gov.au/integration/R4/fhir",
+  "include": {},
+  "exclude": {
+    "http://snomed.info/sct": "SNOMED CT is not pulled in.",
+    "http://loinc.org": "LOINC is not pulled in.",
+    "https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-agent-1": "Not pulled in (decided 2026-12-10).",
+    "https://healthterminologies.gov.au/fhir/ValueSet/clinical-finding-1": "Not pulled in (decided 2026-12-10).",
+    "https://healthterminologies.gov.au/fhir/ValueSet/smoking-status-1": "Not pulled in (decided 2026-12-10)."
+  },
+  "pin": {}
+}

@@ -1,0 +1,26 @@
+id: au.cdi.terminology
+canonical: http://aucdi.au/fhir/terminology
+name: AUCDITerminology
+title: AUCDI Terminology
+description: The terminology resources used by the AUCDI (Australian Clinical Data for Interoperability) Implementation Guide, gathered from the AUCDI IG and the National Clinical Terminology Service (NCTS).
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: CC0-1.0
+jurisdiction: urn:iso:std:iso:3166#AU "Australia"
+publisher:
+  name: HL7 Australia
+  url: https://hl7.com.au
+
+pages:
+  index.md:
+    title: Home
+  sources.md:
+    title: Sources
+
+menu:
+  Home: index.html
+  Sources: sources.html
+  Artifacts: artifacts.html
