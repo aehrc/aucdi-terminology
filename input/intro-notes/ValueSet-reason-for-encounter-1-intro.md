@@ -1,6 +1,6 @@
 ## Provenance
 
-Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1|1.0.0` on 2026-12-15.
+Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
 ## Used by AUCDI Release 3
 

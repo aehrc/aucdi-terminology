@@ -1,13 +1,15 @@
 ## Provenance
 
-Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/ncdhc-certainty-of-menstrual-cycle-1|1.0.0`, fetched 2026-12-15.
+Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/ncdhc-certainty-of-menstrual-cycle-1|1.0.0`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
-The nearest NCTS ValueSet differs from the R3 list (differences only):
+R3 has 0 codes not in NCTS; NCTS has 2 codes not in R3. R3 also has 2 values as text only.
 
-| Code | Display | In R3 | In NCTS |
-| --- | --- | --- | --- |
-| 17162000 | Certain | no | yes |
-| 64957009 | Uncertain | no | yes |
+| System | Code | Display | In R3 | In NCTS |
+| --- | --- | --- | --- | --- |
+| — | text only; interim code `lmp-certainty-certain` | Certain | yes | no |
+| — | text only; interim code `lmp-certainty-uncertain` | Uncertain | yes | no |
+| SNOMED CT | 17162000 | Certain | no | yes |
+| SNOMED CT | 64957009 | Uncertain | no | yes |
 
 ## Notes
 

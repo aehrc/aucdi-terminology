@@ -1,6 +1,6 @@
 ## Provenance
 
-Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/medication-form-1|1.1.1` on 2026-12-15.
+Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/medication-form-1|1.1.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
 ## Notes
 

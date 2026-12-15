@@ -1,14 +1,17 @@
 ## Provenance
 
-Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536911000036100|20261130`, fetched 2026-12-15.
+Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536911000036100|20261130`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
-The nearest NCTS ValueSet differs from the R3 list (differences only):
+R3 has 0 codes not in NCTS; NCTS has 3 codes not in R3. R3 also has 3 values as text only.
 
-| Code | Display | In R3 | In NCTS |
-| --- | --- | --- | --- |
-| 1479901000168104 | Lifetime non-user of substance | no | yes |
-| 361055000 | Misuser of substance | no | yes |
-| 44870007 | Former substance user | no | yes |
+| System | Code | Display | In R3 | In NCTS |
+| --- | --- | --- | --- | --- |
+| — | text only; interim code `substance-use-overall-status-lifetime-non-user-of-substance` | Lifetime non-user of substance | yes | no |
+| — | text only; interim code `substance-use-overall-status-current-drug-user` | Current drug-user | yes | no |
+| — | text only; interim code `substance-use-overall-status-former-user-of-substance` | Former user of substance | yes | no |
+| SNOMED CT | 1479901000168104 | Lifetime non-user of substance | no | yes |
+| SNOMED CT | 361055000 | Misuser of substance | no | yes |
+| SNOMED CT | 44870007 | Former substance user | no | yes |
 
 ## Notes
 

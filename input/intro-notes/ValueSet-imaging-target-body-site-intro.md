@@ -1,42 +1,42 @@
 ## Provenance
 
-Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/imaging-anatomic-region-of-interest-1|1.0.0`, fetched 2026-12-15.
+Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/imaging-anatomic-region-of-interest-1|1.0.0`.
 
-The nearest NCTS ValueSet differs from the R3 list (differences only):
+R3 has 11 codes not in NCTS; NCTS has 13 codes not in R3.
 
-| Code | Display | In R3 | In NCTS |
-| --- | --- | --- | --- |
-| 1268766000 | Vascular structure of right kidney | yes | no |
-| 1354735001 | Structure of bone of left ninth rib | yes | no |
-| 264051006 | Gastrojejunal junction | yes | no |
-| 305002009 | Hip joint cavity | yes | no |
-| 362908009 | Right hip joint structure | yes | no |
-| 57034009 | Structure of aortic arch | yes | no |
-| 78067005 | Placental structure | yes | no |
-| 80248007 | Structure of left breast | yes | no |
-| 81745001 | Eye structure | yes | no |
-| 89837001 | Urinary bladder structure | yes | no |
-| 9736006 | Structure of right wrist | yes | no |
-| 122494005 |  | no | yes |
-| 122495006 |  | no | yes |
-| 122496007 |  | no | yes |
-| 12921003 |  | no | yes |
-| 38266002 |  | no | yes |
-| 45048000 |  | no | yes |
-| 51185008 |  | no | yes |
-| 53120007 |  | no | yes |
-| 61685007 |  | no | yes |
-| 69536005 |  | no | yes |
-| 76752008 |  | no | yes |
-| 80891009 |  | no | yes |
-| 818983003 |  | no | yes |
+| System | Code | Display | In R3 | In NCTS |
+| --- | --- | --- | --- | --- |
+| SNOMED CT | 1268766000 | Vascular structure of right kidney | yes | no |
+| SNOMED CT | 1354735001 | Structure of bone of left ninth rib | yes | no |
+| SNOMED CT | 264051006 | Gastrojejunal junction | yes | no |
+| SNOMED CT | 305002009 | Hip joint cavity | yes | no |
+| SNOMED CT | 362908009 | Right hip joint structure | yes | no |
+| SNOMED CT | 57034009 | Structure of aortic arch | yes | no |
+| SNOMED CT | 78067005 | Placental structure | yes | no |
+| SNOMED CT | 80248007 | Structure of left breast | yes | no |
+| SNOMED CT | 81745001 | Eye structure | yes | no |
+| SNOMED CT | 89837001 | Urinary bladder structure | yes | no |
+| SNOMED CT | 9736006 | Structure of right wrist | yes | no |
+| SNOMED CT | 122494005 | Structure of cervical vertebral column | no | yes |
+| SNOMED CT | 122495006 | Structure of thoracic vertebral column | no | yes |
+| SNOMED CT | 122496007 | Structure of lumbar vertebral column | no | yes |
+| SNOMED CT | 12921003 | Structure of pelvis | no | yes |
+| SNOMED CT | 38266002 | Entire body as a whole | no | yes |
+| SNOMED CT | 45048000 | Structure of neck | no | yes |
+| SNOMED CT | 51185008 | Structure of thorax | no | yes |
+| SNOMED CT | 53120007 | Structure of upper limb | no | yes |
+| SNOMED CT | 61685007 | Structure of lower limb | no | yes |
+| SNOMED CT | 69536005 | Structure of head | no | yes |
+| SNOMED CT | 76752008 | Structure of breast | no | yes |
+| SNOMED CT | 80891009 | Structure of heart | no | yes |
+| SNOMED CT | 818983003 | Structure of abdomen | no | yes |
 
 ## Notes
 
-- SNOMED CT-AU preferred term: Structure of hip joint cavity.
-- SNOMED CT-AU preferred term: Structure of eye proper.
-- SNOMED CT-AU preferred term: Structure of right hip joint.
-- SNOMED CT-AU preferred term: Structure of urinary bladder.
+- 305002009 \|Hip joint cavity\|: SNOMED CT-AU preferred term: Structure of hip joint cavity.
+- 81745001 \|Eye structure\|: SNOMED CT-AU preferred term: Structure of eye proper.
+- 362908009 \|Right hip joint structure\|: SNOMED CT-AU preferred term: Structure of right hip joint.
+- 89837001 \|Urinary bladder structure\|: SNOMED CT-AU preferred term: Structure of urinary bladder.
 
 ## Used by AUCDI Release 3
 

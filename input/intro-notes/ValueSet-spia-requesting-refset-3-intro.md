@@ -1,6 +1,6 @@
 ## Provenance
 
-Copied unchanged from NCTS `https://www.rcpa.edu.au/fhir/ValueSet/spia-requesting-refset-3|3.4.1` on 2026-12-15.
+Copied unchanged from NCTS `https://www.rcpa.edu.au/fhir/ValueSet/spia-requesting-refset-3|3.4.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
 ## Used by AUCDI Release 3
 

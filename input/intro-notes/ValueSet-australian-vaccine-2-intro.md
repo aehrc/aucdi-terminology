@@ -1,6 +1,10 @@
 ## Provenance
 
-Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/australian-vaccine-2|2.0.1` on 2026-12-15.
+Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/australian-vaccine-2|2.0.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
+
+## Notes
+
+- R3 names the "Australian Vaccine value set". australian-vaccine-2 was chosen because its description (all Australian Medicines Terminology vaccine product concepts and Australian Immunisation Register vaccine codes) matches R3's. NCTS also has australian-vaccine-1.
 
 ## Used by AUCDI Release 3
 

@@ -4,8 +4,8 @@ Created for AUCDI Release 3 (draft, for terminologist review).
 
 ## Notes
 
-- SNOMED CT-AU preferred term: Low FODMAP diet education, guidance and counselling.
-- SNOMED CT-AU preferred term: Education about self management of diabetes.
+- 1308221000168108 \|Low FODMAP diet advice\|: SNOMED CT-AU preferred term: Low FODMAP diet education, guidance and counselling.
+- 698610002 \|Education about self-management of diabetes mellitus\|: SNOMED CT-AU preferred term: Education about self management of diabetes.
 
 ## Used by AUCDI Release 3
 

@@ -8,7 +8,7 @@
   "status": "draft",
   "experimental": false,
   "publisher": "HL7 Australia",
-  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Medical equipment supply \u00b7 Equipment type (section 3.26.3, page 130)\n\n* R3 code 363753007 is inactive in SNOMED CT-AU; replacement 74566002 |Crutch|.",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Medical equipment supply \u00b7 Equipment type (section 3.26.3, page 130)\n\n* 363753007 |Crutches|: R3 code 363753007 is inactive in SNOMED CT-AU; replacement 74566002 |Crutch|.",
   "compose": {
     "include": [
       {

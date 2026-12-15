@@ -1,15 +1,19 @@
 ## Provenance
 
-Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933754521000036106|20261130`, fetched 2026-12-15.
+Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933754521000036106|20261130`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
-The nearest NCTS ValueSet differs from the R3 list (differences only):
+R3 has 0 codes not in NCTS; NCTS has 4 codes not in R3. R3 also has 4 values as text only.
 
-| Code | Display | In R3 | In NCTS |
-| --- | --- | --- | --- |
-| 933754211000036102 | With no difficulty | no | yes |
-| 933754221000036109 | With moderate difficulty | no | yes |
-| 933754231000036106 | With mild difficulty | no | yes |
-| 933754241000036101 | With severe difficulty | no | yes |
+| System | Code | Display | In R3 | In NCTS |
+| --- | --- | --- | --- | --- |
+| — | text only; interim code `functional-ability-difficulty-no-difficulty` | No difficulty | yes | no |
+| — | text only; interim code `functional-ability-difficulty-mild-difficulty` | Mild difficulty | yes | no |
+| — | text only; interim code `functional-ability-difficulty-moderate-difficulty` | Moderate difficulty | yes | no |
+| — | text only; interim code `functional-ability-difficulty-severe-difficulty` | Severe difficulty | yes | no |
+| SNOMED CT | 933754211000036102 | With no difficulty | no | yes |
+| SNOMED CT | 933754221000036109 | With moderate difficulty | no | yes |
+| SNOMED CT | 933754231000036106 | With mild difficulty | no | yes |
+| SNOMED CT | 933754241000036101 | With severe difficulty | no | yes |
 
 ## Notes
 

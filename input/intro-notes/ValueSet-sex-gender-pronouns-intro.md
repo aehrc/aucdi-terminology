@@ -1,18 +1,21 @@
 ## Provenance
 
-Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1|1.0.0`, fetched 2026-12-15.
+Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1|1.0.0`.
 
-The nearest NCTS ValueSet differs from the R3 list (differences only):
+R3 has 0 codes not in NCTS; NCTS has 7 codes not in R3. R3 also has 3 values as text only.
 
-| Code | Display | In R3 | In NCTS |
-| --- | --- | --- | --- |
-| LA29518-0 |  | no | yes |
-| LA29519-8 |  | no | yes |
-| LA29520-6 |  | no | yes |
-| asked-declined |  | no | yes |
-| asked-unknown |  | no | yes |
-| not-asked |  | no | yes |
-| unknown |  | no | yes |
+| System | Code | Display | In R3 | In NCTS |
+| --- | --- | --- | --- | --- |
+| — | text only; interim code `sex-gender-pronouns-she-her-hers-herself` | she/her/hers/herself | yes | no |
+| — | text only; interim code `sex-gender-pronouns-they-them-their-theirs-themselves` | they/them/their/theirs/themselves | yes | no |
+| — | text only; interim code `sex-gender-pronouns-xe-xem-xyr-ze-hir-hirs-and-ey-em-eir` | xe/xem/xyr, ze/hir/hirs, and ey/em/eir | yes | no |
+| http://loinc.org | LA29518-0 | he/him/his/his/himself | no | yes |
+| http://loinc.org | LA29519-8 | she/her/her/hers/herself | no | yes |
+| http://loinc.org | LA29520-6 | they/them/their/theirs/themselves | no | yes |
+| http://terminology.hl7.org/CodeSystem/data-absent-reason | asked-declined | Asked But Declined | no | yes |
+| http://terminology.hl7.org/CodeSystem/data-absent-reason | asked-unknown | Asked But Unknown | no | yes |
+| http://terminology.hl7.org/CodeSystem/data-absent-reason | not-asked | Not Asked | no | yes |
+| http://terminology.hl7.org/CodeSystem/data-absent-reason | unknown | Unknown | no | yes |
 
 ## Notes
 

@@ -2,19 +2,21 @@
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
+No FHIR CodeSystem backs `https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions`; codes taken from ABS 1272.0 Australian Standard Classification of Education (ASCED), 2001, Table 1 Level of Education classification (structures workbook released 29 September 2015).
+
 ## Notes
 
 - No THO or NCTS system URI exists for ASCED; the ABS Level of Education page URI was chosen as the system.
 - Each R3 label is coded at the ASCED level that matches it: narrow levels 11 and 12 for the two postgraduate degrees, broad levels 2 to 8 for the rest.
-- ASCED Level of Education 11 \|Doctoral Degree Level\|.
-- ASCED Level of Education 12 \|Master Degree Level\|.
-- ASCED Level of Education 2 \|Graduate Diploma and Graduate Certificate Level\|.
-- ASCED Level of Education 3 \|Bachelor Degree Level\|.
-- ASCED Level of Education 4 \|Advanced Diploma and Diploma Level\|.
-- ASCED Level of Education 5 \|Certificate Level\|.
-- ASCED Level of Education 6 \|Secondary Education\|.
-- ASCED Level of Education 7 \|Primary Education\|.
-- ASCED Level of Education 8 \|Pre-primary Education\|.
+- 11 \|Doctorate degree\|: ASCED Level of Education 11 \|Doctoral Degree Level\|.
+- 12 \|Master degree\|: ASCED Level of Education 12 \|Master Degree Level\|.
+- 2 \|Graduate diploma or certificate\|: ASCED Level of Education 2 \|Graduate Diploma and Graduate Certificate Level\|.
+- 3 \|Bachelor degree\|: ASCED Level of Education 3 \|Bachelor Degree Level\|.
+- 4 \|Diploma or Advanced diploma\|: ASCED Level of Education 4 \|Advanced Diploma and Diploma Level\|.
+- 5 \|Certificate I, II, III or IV\|: ASCED Level of Education 5 \|Certificate Level\|.
+- 6 \|Junior or Senior secondary education\|: ASCED Level of Education 6 \|Secondary Education\|.
+- 7 \|Primary education\|: ASCED Level of Education 7 \|Primary Education\|.
+- 8 \|Pre-primary education\|: ASCED Level of Education 8 \|Pre-primary Education\|.
 
 ## Used by AUCDI Release 3
 

@@ -4,7 +4,7 @@ Created for AUCDI Release 3 (draft, for terminologist review).
 
 ## Notes
 
-- SNOMED CT-AU preferred term: Uncontrolled type 2 diabetes.
+- 443694000 \|Type 2 diabetes mellitus uncontrolled\|: SNOMED CT-AU preferred term: Uncontrolled type 2 diabetes.
 
 ## Used by AUCDI Release 3
 

@@ -8,7 +8,7 @@
   "status": "draft",
   "experimental": false,
   "publisher": "HL7 Australia",
-  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Goal \u00b7 Outcome (section 3.14.3, page 84)\n\n* SNOMED CT-AU preferred term: Uncontrolled type 2 diabetes.",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Goal \u00b7 Outcome (section 3.14.3, page 84)\n\n* 443694000 |Type 2 diabetes mellitus uncontrolled|: SNOMED CT-AU preferred term: Uncontrolled type 2 diabetes.",
   "compose": {
     "include": [
       {
