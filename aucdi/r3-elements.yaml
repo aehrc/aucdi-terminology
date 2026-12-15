@@ -3,34 +3,544 @@ source:
   file: aucdi/source/AUCDI-Release-3_For-Publication_June-2026_V1.0.txt
 elements:
   - group: Adverse reaction risk summary
-    element: Adverse reaction event summary - Severity of reaction
+    element: Substance name
+    section: "3.1.3"
+    page: 27
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-agent-1
+    text: |
+      Description: Identification of a specific substance, compounded product, combination therapy product, or class of substances that is considered to have a causal link to the adverse reaction.
+      Code system/value set: The Adverse Reaction Agent value set published by the NCTS is recommended for binding to this data element. It currently includes all Substances (and classes) within SNOMED CT-AU and all AMT Product (notable) concepts.
+      Examples: AMT provides concepts at various granularities from brand to specific substance:
+      - TP: 3738011000036101|Amoxil|
+      - TPUU: 4542011000036104|Amoxil Forte Sugar Free oral liquid|
+      - MP: 27658006|Product containing amoxicillin|
+      - MP: 831021000168104|measles + mumps + rubella live vaccine|
+      - MPUU: 77502011000036108|amidotrizoate meglumine 66 g/100 mL + sodium amidotrizoate 10 g/100 mL solution|
+      - MP: 785368006|Gadoteric acid-containing product|
+      Note: The above examples reflect the AMT, v4.
+      Specific substances and non-medicinal substances from SNOMED CT-AU:
+      - 372687004|Amoxicillin|
+      - 764147003|Cephalosporin|
+      - 111088007|Latex|
+      - 256259004|Pollen|
+      - 762952008|Peanut|
+      - 1222501000168103|Vegemite|
+      - 348608005|Surgical adhesive tape|
+      - 396014007|Barium sulfate|
+      - 58281002|Gadolinium|
+      - 426722004|Iodinated contrast media|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Use to record the substance implicated in the adverse reaction risk. For example:
+        - Where only class-level risk is known, record the class, such as penicillins, tree nuts, or insect venom.
+        - Where a specific substance is known, record it at the most precise level of detail available, such as amoxicillin, a proprietary amoxicillin product, peanuts, or bee venom.
+      - Substances include but are not limited to:
+        - A therapeutic substance administered correctly at an appropriate dosage for the individual, including medications or vaccinations,
+        - Food,
+        - Material derived from plants or animals,
+        - Venom from insect stings and bites, or
+        - Physical objects commonly recorded as the proxy for a substance, such as Band-Aids or surgical tape.
+  - group: Adverse reaction risk summary
+    element: Criticality
+    section: "3.1.3"
+    page: 29
+    kind: proposed
+    resource: adverse-reaction-criticality
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933849741000036108
+    codes:
+      - {code: "723505004", display: Low risk}
+      - {code: "723509005", display: High risk}
+    text: |
+      Description: An assessment of the potential risk of critical system organ damage or life-threatening consequence.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 723505004|Low risk|
+      - 723509005|High risk|
+      Considerations:
+      - Definitions:
+        - ‘Low risk’ - Exposure to substance unlikely to result in critical organ damage or life-threatening consequence. Future exposure to the identified 'Substance' should be considered a relative contraindication in normal clinical circumstances.
+        - ‘High risk’ - Exposure to substance may result in critical organ damage or life-threatening consequence. Future exposure to the identified 'Substance' should be considered an absolute contraindication in normal clinical circumstances.
+      - Adverse reactions to a substance are recorded in a health record to reduce the risk of re-exposure and a subsequent recurrence, or a more severe manifestation, of the reaction. In this context, the default criticality for all adverse reaction entries should be considered 'Low', reflecting a non-zero risk of recurrence on re-exposure, and with the potential for escalation to 'High' for individuals where prior reaction manifestations justify additional caution. Values such as 'Indeterminate' or 'Unable to assess', which are represented in some value sets, are therefore clinically redundant and have not been included in this value set.
+  - group: Adverse reaction risk summary
+    element: "Adverse reaction event summary: Specific substance name"
+    section: "3.1.3"
+    page: 30
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-agent-1
+    text: |
+      Description: Identification of the specific substance, that is considered to be the cause of this reaction event.
+      Code system/value set: The Adverse Reaction Agent value set published by the NCTS is recommended for binding to this data element. It currently includes all Substances (and classes) within SNOMED CT-AU and all AMT Product (notable) concepts.
+      Examples: Specific substances and non-medicinal substances from SNOMED CT-AU:
+      - 372687004|Amoxicillin|
+      - 764147003|Cephalosporin|
+      - 412556009|Paracetamol + codeine|
+      - 111088007|Latex|
+      - 256259004|Pollen|
+      - 762952008|Peanut|
+      - 1222501000168103|Vegemite|
+      - 348608005|Surgical adhesive tape|
+      - 396014007|Barium sulfate|
+      - 58281002|Gadolinium|
+      - 426722004|Iodinated contrast media|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Use to record a more detailed identification of the substance where this adds information beyond the previously identified ‘Substance name’. For example:
+        - a substance within a class, such as amoxicillin within penicillins or cashew within tree nuts;
+        - a proprietary product of a generic substance, such as a branded amoxicillin product; and
+        - a formulation or preparation of the substance, such as modified release, liquid, or topical forms.
+      - Where the reaction event involves the same substance already identified in the parent ‘Substance name’ element, it is an implementation decision whether the substance name is intentionally duplicated within these reaction event details.
+      - A substance includes, but is not limited to:
+        - therapeutic substances administered correctly and at an appropriate dosage for the individual, including a single-ingredient medicinal product, a compounded product, a combination therapy product, or a vaccination;
+        - food;
+        - material derived from plants or animals;
+        - venom from insect stings and bites; or
+        - physical objects commonly recorded as a proxy for a ‘substance’, such as Band-Aids or a specific brand of surgical tape.
+  - group: Adverse reaction risk summary
+    element: "Adverse reaction event summary: Manifestation"
+    section: "3.1.3"
+    page: 32
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/clinical-finding-1
+    text: |
+      Description: Symptom, sign or diagnosis observed or associated with the reaction.
+      Code system/value set: The Clinical Finding value set published by the NCTS is recommended for binding to this data element. It includes all clinical findings within SNOMED CT-AU that could manifest as the result of an adverse reaction.
+      Examples: SNOMED CT-AU:
+      - 247472004|Hives|
+      - 267038008|Oedema|
+      - 62315008|Diarrhoea|
+      - 422587007|Nausea|
+      - 39579001|Anaphylaxis|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element has multiple occurrences to allow the recording of more than one manifestation per substance.
+      - It should be possible to record the absence of a reaction upon re-exposure to a substance, even when a prior adverse reaction event has been documented. Such instances may prompt further investigation to confirm or refute the previously assumed causal relationship.
+  - group: Adverse reaction risk summary
+    element: "Adverse reaction event summary: Severity of reaction"
     section: "3.1.3"
     page: 33
     kind: ncts
     ncts: https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-severity-1
     text: |
-       Adverse       Description         Clinical evaluation of the overall impact of a reaction
-       reaction                          event, taking into account all associated manifestations.
-       event
-       summary:      Use cases           Patient Summary
-       Severity of   Occurrence          Optional, single occurrence
-       reaction
-                     Data type           Coding
-                     Code system/value   The Adverse Reaction Severity value set published by the
-                     set                 NCTS is recommended for binding to this data element.
-                     Examples            SNOMED CT-AU:
-                                             •      255604002|Mild|
-                                             •      6736007|Moderate|
-                                             •      24484000|Severe|
-                     Alternative names   Severity
-                     Considerations      In clinical practice, severity is assessed based on the
-                                         impact of the identified manifestation/s, such as
-                                         distinguishing the relative impact of a mild, moderate, or
-                                         severe rash. The term 'severity' serves only as a qualifier
-                                         for the manifestation/s and is not meant to compare
-                                         impact or suggest equivalency between different
-                                         manifestations, such as between a severe rash and a
-                                         severe asthma attack.
+      Description: Clinical evaluation of the overall impact of a reaction event, taking into account all associated manifestations.
+      Code system/value set: The Adverse Reaction Severity value set published by the NCTS is recommended for binding to this data element.
+      Examples: SNOMED CT-AU:
+      - 255604002|Mild|
+      - 6736007|Moderate|
+      - 24484000|Severe|
+      Considerations: In clinical practice, severity is assessed based on the impact of the identified manifestation/s, such as distinguishing the relative impact of a mild, moderate, or severe rash. The term 'severity' serves only as a qualifier for the manifestation/s and is not meant to compare impact or suggest equivalency between different manifestations, such as between a severe rash and a severe asthma attack.
+  - group: Alcohol consumption summary
+    element: Overall status
+    section: "3.2.3"
+    page: 38
+    kind: proposed
+    resource: alcohol-overall-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/alcohol-intake-status-1
+    codes:
+      - {code: "783261004", display: Lifetime non-drinker}
+      - {code: "219006", display: Current drinker}
+      - {code: "82581004", display: Former drinker}
+    notes:
+      - "NCTS also publishes the Alcohol consumption status reference set (https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536871000036102), intended for this data element; its members are exactly R3's three codes."
+    text: |
+      Description: Statement about current consumption for all types of alcohol.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 783261004|Lifetime non-drinker|
+      - 219006|Current drinker|
+      - 82581004|Former drinker|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Blood pressure
+    element: Body position
+    section: "3.3.3"
+    page: 42
+    kind: proposed
+    resource: blood-pressure-body-position
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933705231000036103
+    codes:
+      - {code: "33586001", display: Sitting position}
+      - {code: "40199007", display: Supine body position}
+      - {code: "1240000", display: Prone body position}
+      - {code: "10904000", display: Standing}
+      - {code: "272580008", display: Semi-recumbent position}
+      - {code: "933652241000036101", display: Sitting reclined}
+      - {code: "414585002", display: Left lateral tilt}
+    text: |
+      Description: The position of the individual’s body at the time of measurement.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 33586001|Sitting position|
+      - 40199007|Supine body position|
+      - 1240000|Prone body position|
+      - 10904000| Standing|
+      - 272580008|Semi-recumbent position|
+      - 933652241000036101|Sitting reclined|
+      - 414585002|Left lateral tilt|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - In some situations, such as during the third trimester of pregnancy, recording a lying position with left lateral tilt may be necessary to relieve aortocaval compression and enable an accurate blood pressure measurement.
+  - group: Education summary
+    element: Highest level completed
+    section: "3.7.3"
+    page: 55
+    kind: examples
+    resource: education-highest-level-completed
+    ncts: null
+    classification:
+      system: https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions
+      source: "ABS 1272.0 Australian Standard Classification of Education (ASCED), 2001, Table 1 Level of Education classification (structures workbook released 29 September 2015)"
+    codes:
+      - {code: "11", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Doctorate degree, note: "ASCED Level of Education 11 |Doctoral Degree Level|."}
+      - {code: "12", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Master degree, note: "ASCED Level of Education 12 |Master Degree Level|."}
+      - {code: "2", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Graduate diploma or certificate, note: "ASCED Level of Education 2 |Graduate Diploma and Graduate Certificate Level|."}
+      - {code: "3", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Bachelor degree, note: "ASCED Level of Education 3 |Bachelor Degree Level|."}
+      - {code: "4", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Diploma or Advanced diploma, note: "ASCED Level of Education 4 |Advanced Diploma and Diploma Level|."}
+      - {code: "5", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: "Certificate I, II, III or IV", note: "ASCED Level of Education 5 |Certificate Level|."}
+      - {code: "6", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Junior or Senior secondary education, note: "ASCED Level of Education 6 |Secondary Education|."}
+      - {code: "7", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Primary education, note: "ASCED Level of Education 7 |Primary Education|."}
+      - {code: "8", system: "https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions", display: Pre-primary education, note: "ASCED Level of Education 8 |Pre-primary Education|."}
+    notes:
+      - "No THO or NCTS system URI exists for ASCED; the ABS Level of Education page URI was chosen as the system."
+      - "Each R3 label is coded at the ASCED level that matches it: narrow levels 11 and 12 for the two postgraduate degrees, broad levels 2 to 8 for the rest."
+    text: |
+      Description: A classification of the most advanced degree, certification or level of schooling an individual has obtained.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only
+      Examples: Australian Standard Classification of Education (ASCED):
+      - Doctorate degree
+      - Master degree
+      - Graduate diploma or certificate
+      - Bachelor degree
+      - Diploma or Advanced diploma
+      - Certificate I, II, III or IV
+      - Junior or Senior secondary education
+      - Primary education
+      - Pre-primary education
+      Note: The ASCED classification can provide further granularity if required.
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Encounter
+    element: Reason for encounter
+    section: "3.8.3"
+    page: 59
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1
+    text: |
+      Description: The reason for initiating a healthcare encounter or contact by an individual, as recorded by the clinician during or after the encounter.
+      Code system/value set: The Reason For Encounter value set published by the NCTS is recommended for binding to this data element. It is a broad SNOMED CT-AU value set including (most) procedures, clinical findings, situation with explicit context, and event concepts.
+      Examples: SNOMED CT-AU:
+      - 267036007|Dyspnoea|
+      - 30549001|Removal of suture|
+      - 171351004|Driving license medical examination|
+      - 183517000|Referral to paediatrician|
+      - 18876004|Pain in finger|
+      - 418399005|Motor vehicle accident|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Use to record one or more reasons an individual initiated a healthcare encounter, recorded by the clinician during or after the encounter.
+      - The reason may be for clinical, social, or administrative purposes.
+      - ‘Reason for Encounter’ is a common phrase used in clinical practice; however, the term is often used in one of two ways - one that refers to an administrative category for the provision of healthcare and the other that reflects clinical or social problems that motivate individuals to seek healthcare.
+      - Not to be used as a de facto diagnosis by the clinician or a conclusion at the end of an encounter.
+      - Not to be used as the ‘reason for booking’ of any healthcare encounter by the individual before the commencement of the encounter.
+  - group: Encounter
+    element: Modality
+    section: "3.8.3"
+    page: 60
+    kind: proposed
+    resource: encounter-modality
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933624761000036103
+    codes:
+      - {code: "1258986006", display: Face-to-face encounter}
+      - {code: "185317003", display: Telephone encounter}
+      - {code: "453131000124105", display: Videoconference encounter}
+      - {code: "445450000", display: Text messaging encounter}
+      - {code: "1479971000168109", display: Email encounter}
+    text: |
+      Description: The type of communication or method used to conduct the encounter.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 1258986006|Face-to-face encounter|
+      - 185317003|Telephone encounter|
+      - 453131000124105|Videoconference encounter|
+      - 445450000|Text messaging encounter|
+      - 1479971000168109|Email encounter|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Financial summary
+    element: Financial stability status
+    section: "3.11.3"
+    page: 66
+    kind: examples
+    resource: financial-stability-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933564161000036100
+    codes:
+      - {code: "933483611000036103", display: Financially stable}
+      - {code: "933483631000036107", display: Mild financial instability}
+      - {code: "933483641000036102", display: Moderate financial instability}
+      - {code: "933483651000036104", display: Severe financial instability}
+    text: |
+      Description: An assessment of the individual’s ability to consistently meet financial obligations without falling into financial distress.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU
+      - 933483611000036103|Financially stable|
+      - 933483631000036107|Mild financial instability|
+      - 933483641000036102|Moderate financial instability|
+      - 933483651000036104|Severe financial instability|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - The concept of ‘financial stability’ focuses on short to medium term consistency and balance, such as the availability of a steady income, manageable debt, and cash flow that ensure day-to-day financial operations remain stable. This contrasts with ‘financial security’ which is focused on long-term protection and resilience, ensuring financial well-being even in uncertain times.
+  - group: Food and nutrition summary
+    element: Food security status
+    section: "3.12.3"
+    page: 70
+    kind: examples
+    resource: food-security-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933586551000036103
+    codes:
+      - {code: "1507531000168108", display: Food secure}
+      - {code: "1479911000168101", display: Mild food insecurity}
+      - {code: "1479921000168108", display: Moderate food insecurity}
+      - {code: "1479931000168106", display: Severe food insecurity}
+    text: |
+      Description: Assessment about consistent and reliable access by the individual or their family to sufficient, affordable, nutritious, culturally suitable, and safe food obtained in socially acceptable ways.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU:
+      - 1507531000168108|Food secure|
+      - 1479911000168101|Mild food insecurity|
+      - 1479921000168108|Moderate food insecurity|
+      - 1479931000168106|Severe food insecurity|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element has been intentionally designed to record food security within the context of a health record, offering a strengths-based, longitudinal view of an individual’s usual state of wellbeing - emphasising stability, resilience, and the absence of unmet needs. This approach supports continuity of care, reduces unnecessary repetition of negative assessments, and enables clinicians to monitor changes over time within the broader context of health.
+        By contrast, food insecurity is typically recorded as a snapshot in risk assessments or reporting tools, which are designed to identify immediate problems, deficits or vulnerabilities that require intervention. These tools are usually point-in-time, problem-focused, and aligned with public health or service delivery objectives—such as identifying risk factors, quantifying unmet needs, or informing resource allocation.
+      - In practice, any risk assessment indicating the absence of food insecurity can be mapped to an equivalent term within this ‘Food security status’ data element. For example, a finding of no/absent food insecurity would be recorded as ‘Food secure’ within this data element.
+  - group: Functional ability
+    element: Activity name
+    section: "3.13.3"
+    page: 75
+    kind: examples
+    resource: functional-ability-activity-name
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933753141000036105
+    codes:
+      - {display: Rolling over in bed}
+      - {display: Transferring from bed to chair}
+      - {display: Brushing teeth}
+      - {display: Putting on shoes}
+      - {display: Menstrual care}
+      - {display: Washing clothes}
+      - {display: Using public transport}
+      - {display: Seeking a job}
+      - {display: Attending school}
+      - {display: Maintaining a job}
+      - {display: Withdraw money from an ATM}
+      - {display: Play sport}
+      - {display: Join a club}
+      - {display: Attend the theatre}
+      - {code: "129006008", display: Walking}
+      - {code: "129016000", display: Climbing stairs}
+      - {code: "129003000", display: Dressing}
+      - {code: "286852005", display: Washing self}
+      - {code: "12261009", display: Writing}
+      - {code: "87335007", display: Speaking}
+      - {code: "50360004", display: Reading}
+      - {code: "129011005", display: Shopping}
+      - {code: "129012003", display: Preparing meals}
+      - {code: "129014002", display: Doing housework}
+    text: |
+      Description: The name of the activity being assessed.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Rolling over in bed
+      - Transferring from bed to chair
+      - Brushing teeth
+      - Putting on shoes
+      - Menstrual care
+      - Washing clothes
+      - Using public transport
+      - Seeking a job
+      - Attending school
+      - Maintaining a job
+      - Withdraw money from an ATM
+      - Play sport
+      - Join a club
+      - Attend the theatre
+      SNOMED CT-AU:
+      - 129006008|Walking|
+      - 129016000|Climbing stairs|
+      - 129003000|Dressing|
+      - 286852005|Washing self|
+      - 12261009|Writing|
+      - 87335007|Speaking|
+      - 50360004|Reading|
+      - 129011005|Shopping|
+      - 129012003|Preparing meals|
+      - 129014002|Doing housework|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Functional ability
+    element: Ability
+    section: "3.13.3"
+    page: 77
+    kind: proposed
+    resource: functional-ability-ability
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933705241000036108
+    codes:
+      - {code: "371150009", display: Able}
+      - {code: "933652251000036103", display: Partially able}
+      - {code: "371151008", display: Unable}
+    text: |
+      Description: The assessed ability to perform the identified activity independently.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 371150009|Able|
+      - 933652251000036103|Partially able|
+      - 371151008|Unable|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Definitions:
+        - ‘Able’ - The individual can independently perform the entire activity at the time of assessment.
+        - ‘Partially able’ - The individual can independently perform part, but not all, of the activity at the time of assessment.
+        - ‘Unable’ - The individual cannot independently perform any part of the activity at the time of assessment.
+      - An individual may be able to independently perform the activity and still experience difficulty. The degree of difficulty is recorded separately using the ‘Difficulty’ data element.
+      - ‘Ability’ and ‘Difficulty’ represent complementary components of the functional ability assessment. Recording a value for ‘Difficulty’ is not applicable where ‘Ability’ has been recorded as ‘Unable’.
+  - group: Functional ability
+    element: Difficulty
+    section: "3.13.3"
+    page: 78
+    kind: proposed
+    resource: functional-ability-difficulty
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933754521000036106
+    codes:
+      - {display: No difficulty}
+      - {display: Mild difficulty}
+      - {display: Moderate difficulty}
+      - {display: Severe difficulty}
+    notes:
+      - "R3 gives these values as text only. The NCTS Difficulty reference set, intended for this data element, has SNOMED CT-AU concepts for them: 933754211000036102 |With no difficulty|, 933754231000036106 |With mild difficulty|, 933754221000036109 |With moderate difficulty|, 933754241000036101 |With severe difficulty|."
+    text: |
+      Description: The degree of challenge experienced by an individual when independently performing the activity.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following value set is proposed for binding to this data element:
+      - No difficulty
+      - Mild difficulty
+      - Moderate difficulty
+      - Severe difficulty
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Difficulty may be self-reported and/or observed during the assessment.
+      - Increased time or effort beyond that typically required to perform the activity without human assistance may indicate difficulty, even where assistive devices are used.
+      - Any degree of difficulty may affect the completeness, safety, or consistency of performance of the activity.
+      - Recording the degree of difficulty may support assessment of functional support or adaptation requirements.
+      - Definitions:
+        - ‘No difficulty’ - The individual experiences no difficulty when performing the activity.
+        - ‘Mild difficulty’ - The individual experiences a low degree of difficulty when performing the activity.
+        - ‘Moderate difficulty’ - The individual experiences a significant degree of difficulty when performing the activity.
+        - ‘Severe difficulty’ - The individual experiences a high degree of difficulty when performing the activity.
+      - ‘Ability’ and ‘Difficulty’ represent complementary components of the functional ability assessment. Recording a value for ‘Difficulty’ is not applicable where ‘Ability’ has previously been recorded as ‘Unable’.
+  - group: Goal
+    element: Goal name
+    section: "3.14.3"
+    page: 81
+    kind: examples
+    resource: goal-name
+    ncts: null
+    codes:
+      - {display: Reduce blood pressure to 125/85}
+      - {display: Improve diabetes control}
+      - {display: HbA1c less than 7.5}
+      - {display: "“Travel to London to visit son”"}
+      - {display: "“Lose 10kg before the wedding”"}
+      - {code: "1157021003", display: Blood oxygen pressure within reference range, note: "SNOMED CT-AU preferred term: Partial pressure of oxygen in blood within reference range."}
+      - {code: "123823007", display: Decreased blood oxygen pressure, note: "SNOMED CT-AU preferred term: Partial pressure of oxygen in blood below reference range."}
+      - {code: "123822002", display: Increased blood oxygen pressure, note: "SNOMED CT-AU preferred term: Partial pressure of oxygen in blood above reference range."}
+      - {code: "165679005", display: Haemoglobin A1c less than 7 percent indicating good diabetic control}
+      - {code: "444074000", display: Well controlled type 1 diabetes mellitus, note: "SNOMED CT-AU preferred term: Well controlled type 1 diabetes."}
+      - {code: "444110003", display: Well controlled type 2 diabetes mellitus, note: "SNOMED CT-AU preferred term: Well controlled type 2 diabetes."}
+      - {code: "89362005", display: Weight loss, note: "R3 code 89362005 is inactive in SNOMED CT-AU; replacement 262285001 |Weight loss|."}
+      - {code: "284979006", display: Able to put on footwear}
+      - {code: "284282006", display: Able to use scissor grip}
+      - {code: "285689000", display: Able to weight-bear on left leg}
+      - {code: "170805002", display: Wants to lose weight}
+    notes:
+      - "R3's SNOMED CT-AU examples 1157021003, 123823007 and 123822002 are partial pressure of oxygen in blood concepts, although the neighbouring text example is about blood pressure ('Reduce blood pressure to 125/85'); they are kept as printed."
+    text: |
+      Description: The name or focus of the goal or objective.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Reduce blood pressure to 125/85
+      - Improve diabetes control
+      - HbA1c less than 7.5
+      - “Travel to London to visit son”
+      - “Lose 10kg before the wedding”
+      SNOMED CT-AU:
+      - 1157021003|Blood oxygen pressure within reference range|
+      - 123823007|Decreased blood oxygen pressure|
+      - 123822002|Increased blood oxygen pressure|
+      - 165679005|Haemoglobin A1c less than 7 percent indicating good diabetic control|
+      - 444074000|Well controlled type 1 diabetes mellitus|
+      - 444110003|Well controlled type 2 diabetes mellitus|
+      - 89362005|Weight loss|
+      - 284979006|Able to put on footwear|
+      - 284282006|Able to use scissor grip|
+      - 285689000|Able to weight-bear on left leg|
+      - 170805002|Wants to lose weight|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Goal
+    element: Clinical indication
+    section: "3.14.3"
+    page: 82
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1
+    text: |
+      Description: The health issue, symptom, sign, problem, or diagnosis intended to be impacted by achieving the goal.
+      Code system/value set: The Clinical Condition value set published by the NCTS is recommended for binding to this data element. It includes all members of the Problem/Diagnosis reference set in SNOMED CT-AU and most subtypes of:
+      - 272379006|Event|
+      - 243796009|Situation with explicit context|
+      - 404684003|Clinical Finding|
+      Examples: SNOMED CT-AU:
+      - 195967001|Asthma|
+      - 46635009|Diabetes Mellitus Type 1|
+      - 102587001|Acute Chest Pain|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element has multiple occurrences to allow the recording of more than one clinical indication per goal.
+  - group: Goal
+    element: Initiator role
+    section: "3.14.3"
+    page: 83
+    kind: examples
+    resource: goal-initiator-role
+    ncts: null
+    codes:
+      - {display: Consumer}
+      - {display: Clinician}
+    text: |
+      Description: The role of the individual who originally set the goal.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Consumer
+      - Clinician
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Goal
+    element: Outcome
+    section: "3.14.3"
+    page: 84
+    kind: examples
+    resource: goal-outcome
+    ncts: null
+    codes:
+      - {display: Target weight achieved}
+      - {display: Target blood pressure achieved}
+      - {display: Able to walk 10m unassisted}
+      - {code: "390802008", display: Goal achieved}
+      - {code: "390801001", display: Goal not achieved}
+      - {code: "1162727003", display: Goal discontinued}
+      - {code: "706906006", display: No progress toward goal}
+      - {code: "443694000", display: Type 2 diabetes mellitus uncontrolled, note: "SNOMED CT-AU preferred term: Uncontrolled type 2 diabetes."}
+    text: |
+      Description: Single word, phrase or brief description which represents the final outcome achieved.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Target weight achieved
+      - Target blood pressure achieved
+      - Able to walk 10m unassisted
+      SNOMED CT-AU:
+      - 390802008|Goal achieved|
+      - 390801001|Goal not achieved|
+      - 1162727003|Goal discontinued|
+      - 706906006|No progress toward goal|
+      - 443694000|Type 2 diabetes mellitus uncontrolled|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
   - group: Problem/Diagnosis summary
     element: Status
     section: "3.34.3"
