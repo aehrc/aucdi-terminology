@@ -121,3 +121,11 @@ def test_compare_uses_expansion():
     assert compare(r3, vs, expand=lambda v: r3 | {(SNOMED, "9")}).only_ncts == [(SNOMED, "9")]
     assert compare(r3, vs, expand=lambda v: None).kind == "intensional"
     assert compare(r3, load("vs-alcohol.json"), expand=lambda v: 1 / 0).kind == "near"
+
+
+def test_value_set_refs_skips_implicit_code_system_valuesets():
+    vs = {"compose": {"include": [{"valueSet": [
+        "http://snomed.info/sct/32506021000036107?fhir_vs=refset/1",
+        "http://snomed.info/sct?fhir_vs",
+        "https://healthterminologies.gov.au/fhir/ValueSet/x"]}]}}
+    assert value_set_refs(vs) == ["https://healthterminologies.gov.au/fhir/ValueSet/x"]

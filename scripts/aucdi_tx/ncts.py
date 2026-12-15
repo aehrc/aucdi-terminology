@@ -146,6 +146,8 @@ def value_set_refs(vs: dict) -> list[str]:
         for inc in compose.get(part, []):
             for ref in inc.get("valueSet", []):
                 url = normalise(ref)[0]
+                if "?fhir_vs" in url:  # implicit code-system ValueSet: never copied
+                    continue
                 if url not in refs:
                     refs.append(url)
     return refs

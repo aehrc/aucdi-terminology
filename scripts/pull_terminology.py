@@ -50,6 +50,7 @@ class Outcome:
     not_found: list[str] = field(default_factory=list)
     drift: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
     kinds: dict[str, str] = field(default_factory=dict)  # output resource id -> provenance kind
 
 
@@ -74,6 +75,8 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         kw = {"fetch_post": expand_post} if expand_post else {}
         exp = expand_resource(vs, expand_base, **kw)
         if exp is None:
+            out.warnings.append(f"{vs.get('url') or vs.get('id')}: expansion on {expand_base} "
+                                "failed; treated as intensional")
             return None
         expansions[id(vs)] = exp
         return expansion_codes(exp)
@@ -206,7 +209,7 @@ def write(outcome: Outcome, root: Path) -> None:
 def report(out: Outcome) -> str:
     lines = ["Outcomes:"] + [f"  {LABELS[k]}: {n}" for k, n in sorted(Counter(out.kinds.values()).items())]
     for title, items in (("UNDECIDED (add to include or exclude in pull-config.json)", out.undecided),
-                         ("NOT FOUND in NCTS", out.not_found), ("Drift", out.drift), ("ERRORS", out.errors)):
+                         ("NOT FOUND in NCTS", out.not_found), ("Drift", out.drift), ("WARNINGS", out.warnings), ("ERRORS", out.errors)):
         if items:
             lines += ["", f"{title}:"] + [f"  {i}" for i in items]
     return "\n".join(lines)

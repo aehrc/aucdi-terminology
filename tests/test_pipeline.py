@@ -205,3 +205,15 @@ def test_plan_intensional_candidate_expanded_to_exact_copy():
     out = plan([status(NC + "status-refset")], ncts_for([cand]), CONFIG, IG, "2026-12-15",
                expand_post=post)
     assert out.kinds["problem-status"] != "exact-copy"
+
+
+def test_expansion_failure_is_warned():
+    cand = vs("status-refset")
+    cand["compose"] = {"include": [{"valueSet": ["http://snomed.info/sct?fhir_vs=refset/1"]}]}
+    cfg = {**CONFIG, "expandBase": "http://onto.test/fhir"}
+
+    def boom(url, body):
+        raise OSError("down")
+    out = plan([status(NC + "status-refset")], ncts_for([cand]), cfg, IG, "2026-12-15", expand_post=boom)
+    assert out.kinds["problem-status"] == "near" and out.warnings
+    assert not out.undecided
