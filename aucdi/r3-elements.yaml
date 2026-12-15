@@ -134,13 +134,13 @@ elements:
     page: 38
     kind: proposed
     resource: alcohol-overall-status
-    ncts: https://healthterminologies.gov.au/fhir/ValueSet/alcohol-intake-status-1
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536871000036102
     codes:
       - {code: "783261004", display: Lifetime non-drinker}
       - {code: "219006", display: Current drinker}
       - {code: "82581004", display: Former drinker}
     notes:
-      - "NCTS also publishes the Alcohol consumption status reference set (https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536871000036102), intended for this data element; its members are exactly R3's three codes."
+      - "NCTS also publishes Alcohol Intake Status (https://healthterminologies.gov.au/fhir/ValueSet/alcohol-intake-status-1), which adds 228276006 to R3's three codes."
     text: |
       Description: Statement about current consumption for all types of alcohol.
       Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
