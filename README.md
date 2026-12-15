@@ -6,22 +6,27 @@ and ValueSets, plus agreed NCTS resources that AUCDI references.
 
 ## Refreshing the content
 
-Needs a local clone of aucdi-ig (default `../aucdi-ig`, set in
-`pull-config.json`), SUSHI and Python 3.
+Needs `uv` (the script declares its dependencies). The input is the curated
+R3 data file `aucdi/r3-elements.yaml` (path set in `pull-config.json`).
 
 ```bash
-scripts/pull_terminology.py discover          # report what would be pulled; writes nothing
-scripts/pull_terminology.py pull              # write input/resources/ and input/pagecontent/sources.md
-scripts/pull_terminology.py discover r2       # use another branch/ref of aucdi-ig
+uv run scripts/pull_terminology.py discover   # report outcomes; calls NCTS, writes nothing
+uv run scripts/pull_terminology.py pull       # write the generated files
 ```
 
-Every NCTS resource the script finds must be listed under `include` or
-`exclude` in `pull-config.json`; `pull` refuses to run while any is
-undecided. `pin` fixes a version (canonical -> version); otherwise the latest
-active version is used. SNOMED CT and LOINC are excluded.
+Rules: NCTS ValueSets named by the data file are copied unchanged. Proposed or
+example values that match an NCTS candidate exactly become a copy; otherwise
+(including near matches) a draft ValueSet is created, with the differences
+described. Values lacking a SNOMED CT code go in the draft `aucdi-interim`
+CodeSystem. ValueSets referenced by copies must be listed under `include` or
+`exclude` in `pull-config.json`; `pull` refuses to run while any is undecided,
+not found, or the data file is invalid. `pin` fixes an NCTS version
+(canonical -> version); otherwise the latest active version is used.
 
-Everything in `input/resources/` and `input/pagecontent/sources.md` is
-generated: don't edit it by hand.
+Generated, do not edit by hand: `input/resources/`, `input/intro-notes/*-intro.md`
+and `input/pagecontent/coverage.md`.
+
+Tests: `uv run --with pytest --with pyyaml pytest`
 
 ## Building
 

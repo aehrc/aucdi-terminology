@@ -1,0 +1,156 @@
+import json
+from urllib.parse import quote, unquote
+
+import pytest
+
+from aucdi_tx.data import SNOMED, Code, Element
+from aucdi_tx.ncts import Ncts
+from pull_terminology import main, plan, write
+
+BASE = "http://ncts.test/fhir"
+NC = "https://healthterminologies.gov.au/fhir/ValueSet/"
+IG = {"version": "0.1.0", "publisher": "HL7 Australia"}
+
+
+def vs(rid, codes=None, refs=None, version="1.0.0"):
+    inc = []
+    if codes:
+        inc.append({"system": SNOMED, "concept": [{"code": c} for c in codes]})
+    if refs:
+        inc.append({"valueSet": refs})
+    return {"resourceType": "ValueSet", "id": rid, "url": NC + rid, "version": version,
+            "status": "active", "meta": {"versionId": "1"}, "text": {"div": "x"},
+            "compose": {"include": inc}}
+
+
+def fetcher(store):
+    def fetch(url):
+        if "?url=" in url:
+            path, q = url.split("?url=")
+            kind = path.rsplit("/", 1)[1]
+            canon = unquote(q)
+            return {"resourceType": "Bundle", "entry": [
+                {"resource": r} for r in store if r["url"] == canon
+                and r["resourceType"] == kind]}
+        rid = url.rsplit("/", 1)[1]
+        return next(r for r in store if r["id"] == rid)
+    return fetch
+
+
+def ncts_for(store, pins=None):
+    return Ncts(BASE, fetch=fetcher(store), pins=pins)
+
+
+def severity():
+    return Element(group="Adverse reaction", element="Severity", section="3.1.3", page=33,
+                   kind="ncts", text="t", ncts=NC + "severity-1", resource="severity-1")
+
+
+def status(ncts=None):
+    return Element(group="Problem", element="Status", section="3.34.3", page=176,
+                   kind="proposed", text="t", resource="problem-status", ncts=ncts,
+                   codes=[Code("Active", "55561003"), Code("Inactive", "73425007")])
+
+
+CONFIG = {"nctsBase": BASE, "include": {}, "exclude": {}, "sourceTitle": "R3"}
+
+
+def test_plan_seed_outcomes():
+    out = plan([severity(), status()], ncts_for([vs("severity-1", ["1"])]), CONFIG, IG, "2026-12-15")
+    assert not out.errors and not out.undecided and not out.not_found
+    cp = out.resources["ValueSet-severity-1"]
+    assert cp["url"] == NC + "severity-1" and cp["version"] == "1.0.0"
+    assert "meta" not in cp and "text" not in cp and cp["status"] == "active"
+    cr = out.resources["ValueSet-problem-status"]
+    assert cr["status"] == "draft"
+    assert "ValueSet-severity-1" in out.intros and "ValueSet-problem-status" in out.intros
+    assert "ValueSet-severity-1.html" in out.coverage
+
+
+def test_plan_exact_candidate_becomes_copy():
+    store = [vs("problem-status", ["55561003", "73425007"], version="2.0.0")]
+    out = plan([status(NC + "problem-status")], ncts_for(store), CONFIG, IG, "2026-12-15")
+    r = out.resources["ValueSet-problem-status"]
+    assert r["status"] == "active" and r["version"] == "2.0.0"
+    assert "Copied unchanged" in out.intros["ValueSet-problem-status"]
+
+
+def test_plan_near_candidate_is_created_with_diff():
+    store = [vs("cand", ["55561003", "999"])]
+    out = plan([status(NC + "cand")], ncts_for(store), CONFIG, IG, "2026-12-15")
+    r = out.resources["ValueSet-problem-status"]
+    assert r["status"] == "draft"
+    assert "73425007" in r["description"] and "999" in r["description"]
+    assert "999" in out.intros["ValueSet-problem-status"]
+
+
+def test_transitive_requires_decision():
+    ref = NC + "child"
+    store = [vs("severity-1", refs=[ref]), vs("child", ["5"])]
+    out = plan([severity()], ncts_for(store), CONFIG, IG, "d")
+    assert out.undecided == [ref]
+    cfg = {**CONFIG, "include": {ref: "ok"}}
+    out = plan([severity()], ncts_for(store), cfg, IG, "d")
+    assert not out.undecided and "ValueSet-child" in out.resources
+    assert "severity-1" in out.intros["ValueSet-child"]
+    cfg = {**CONFIG, "exclude": {ref: "no"}}
+    out = plan([severity()], ncts_for(store), cfg, IG, "d")
+    assert not out.undecided and "ValueSet-child" not in out.resources
+
+
+def test_not_found_and_id_mismatch_and_drift():
+    out = plan([severity()], ncts_for([]), CONFIG, IG, "d")
+    assert out.not_found == [NC + "severity-1"]
+    store = [vs("other", ["1"])]
+    store[0]["url"] = NC + "severity-1"
+    out = plan([severity()], ncts_for(store), CONFIG, IG, "d")
+    assert out.errors
+    store = [vs("severity-1", ["1"], version="1.0.0"), vs("sev2", ["1"], version="2.0.0")]
+    store[1]["url"] = NC + "severity-1"
+    cfg = {**CONFIG, "pin": {NC + "severity-1": "1.0.0"}}
+    out = plan([severity()], ncts_for(store, {NC + "severity-1": "1.0.0"}), cfg, IG, "d")
+    assert any("2.0.0" in d for d in out.drift)
+
+
+def test_drift_on_changed_outcome():
+    first = plan([severity(), status()], ncts_for([vs("severity-1", ["1"])]), CONFIG, IG, "d")
+    cfg = {**CONFIG, "previousCoverage": first.coverage}
+    store = [vs("severity-1", ["1"]), vs("problem-status", ["55561003", "73425007"])]
+    out = plan([severity(), status(NC + "problem-status")], ncts_for(store), cfg, IG, "d")
+    assert any("problem-status" in d for d in out.drift)
+
+
+def make_root(tmp_path):
+    (tmp_path / "aucdi").mkdir()
+    (tmp_path / "aucdi" / "r3.yaml").write_text(
+        "source: {title: R3}\nelements:\n"
+        "  - {group: G, element: E, section: '1', page: 1, kind: ncts, text: t,\n"
+        f"     ncts: {NC}severity-1}}\n")
+    (tmp_path / "pull-config.json").write_text(json.dumps(
+        {"nctsBase": BASE, "data": "aucdi/r3.yaml", "include": {}, "exclude": {}}))
+    (tmp_path / "sushi-config.yaml").write_text(
+        "version: 0.1.0\npublisher:\n  name: HL7 Australia\n")
+    for d in ("input/resources", "input/intro-notes", "input/pagecontent"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "input/resources/ValueSet-old.json").write_text("{}")
+    (tmp_path / "input/intro-notes/ValueSet-old-intro.md").write_text("x")
+    return tmp_path
+
+
+def test_pull_refuses_unknown_ncts(tmp_path):
+    root = make_root(tmp_path)
+    assert main(["pull"], root=root, fetch=fetcher([])) == 1
+    assert (root / "input/resources/ValueSet-old.json").exists()
+    assert not (root / "input/pagecontent/coverage.md").exists()
+
+
+def test_pull_removes_stale_outputs(tmp_path):
+    root = make_root(tmp_path)
+    assert main(["discover"], root=root, fetch=fetcher([vs("severity-1", ["1"])])) == 0
+    assert (root / "input/resources/ValueSet-old.json").exists()
+    assert main(["pull"], root=root, fetch=fetcher([vs("severity-1", ["1"])])) == 0
+    assert not (root / "input/resources/ValueSet-old.json").exists()
+    assert not (root / "input/intro-notes/ValueSet-old-intro.md").exists()
+    assert (root / "input/resources/ValueSet-severity-1.json").exists()
+    assert (root / "input/intro-notes/ValueSet-severity-1-intro.md").exists()
+    assert (root / "input/pagecontent/coverage.md").exists()

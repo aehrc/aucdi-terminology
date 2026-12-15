@@ -25,7 +25,8 @@ def version_key(v):
 
 
 def http_get_json(url):
-    req = urllib.request.Request(url, headers={"Accept": "application/fhir+json"})
+    req = urllib.request.Request(url, headers={"Accept": "application/fhir+json",
+                                                "User-Agent": "aucdi-terminology-pipeline"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return json.load(r)
 
