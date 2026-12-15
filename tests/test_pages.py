@@ -115,3 +115,28 @@ def test_intro_merged_copy_says_both():
     assert "R3 lists its own values for: Problem/Diagnosis · Status" in out
     assert "match this NCTS ValueSet exactly" in out
     assert "http://onto (SNOMED CT-AU 20261130)" in out
+
+
+def test_code_notes_name_their_code():
+    e = el(kind="proposed", notes=["elem note"],
+           codes=[Code("A", "1", note="code note"), Code("Free text", note="text note")])
+    out = intro_page({"id": "x-1"}, [e], Provenance("created"))
+    assert "- 1 \\|A\\|: code note" in out
+    assert "- \\|Free text\\|: text note" in out
+    assert "- elem note" in out
+
+
+def test_classification_in_provenance():
+    e = el(kind="examples", codes=[Code("Doc", "11", system="http://asced")],
+           classification={"system": "http://asced", "source": "ABS ASCED"})
+    out = intro_page({"id": "x-1"}, [e], Provenance("created"))
+    prov = out.split("## Provenance")[1].split("## ")[0]
+    assert "No FHIR CodeSystem backs `http://asced`; codes taken from ABS ASCED." in prov
+
+
+def test_near_from_expansion_records_snomed_version():
+    m = Match("near", [("http://snomed.info/sct", "2")], [], expanded=True)
+    out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=[Code("B", "2")])],
+                     Provenance("near", NCTS, "1", m, expand_base="http://onto",
+                                expand_version="20261130"))
+    assert "expanding the NCTS ValueSet on http://onto (SNOMED CT-AU 20261130)" in out

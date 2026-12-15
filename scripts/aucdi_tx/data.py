@@ -40,6 +40,12 @@ class Element:
         return f"{self.group} · {self.element}"
 
 
+def code_note(c: Code) -> str:
+    """A code-level note prefixed with the value it is about."""
+    head = f"{c.code} |{c.display}|" if c.code is not None else f"|{c.display}|"
+    return f"{head}: {c.note}"
+
+
 def interim_code(resource_id: str, display: str) -> str:
     """Code given in the interim CodeSystem to a value R3 prints without a valid code."""
     slug = re.sub(r"[^a-z0-9]+", "-", display.lower()).strip("-")

@@ -79,6 +79,10 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
                                 "failed; treated as intensional")
             return None
         expansions[id(vs)] = exp
+        used = snomed_version(exp)
+        if (vs.get("id") or "").startswith("sctau-reference-set-") and used != vs.get("version"):
+            out.warnings.append(f"{vs.get('url')}: expanded with SNOMED CT-AU {used}, but the NCTS "
+                                f"ValueSet is version {vs.get('version')}")
         return expansion_codes(exp)
 
     copy_els: dict[str, list] = {}   # output id -> elements using the copy
@@ -144,8 +148,11 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
                 continue
         res = build_valueset(rid, els, ig, match, cand)
         kind = "near" if match else "created"
+        exp = expansions.get(id(found[0])) if found and match and match.expanded else None
         prov = pages.Provenance(kind, cand, found[0].get("version") if found else None,
                                 match=match,
+                                expand_base=expand_base if exp else None,
+                                expand_version=snomed_version(exp) if exp else None,
                                 ncts_resource=({**found[0], "expansion": expansions[id(found[0])]}
                                                if found and id(found[0]) in expansions
                                                else found[0] if found else None))

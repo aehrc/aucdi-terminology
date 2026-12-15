@@ -225,3 +225,24 @@ def test_expansion_failure_is_warned():
     out = plan([status(NC + "status-refset")], ncts_for([cand]), cfg, IG, "2026-12-15", expand_post=boom)
     assert out.kinds["problem-status"] == "near" and out.warnings
     assert not out.undecided
+
+
+def refset_case(version):
+    cand = vs("sctau-reference-set-9", version="20261130")
+    cand["compose"] = {"include": [{"valueSet": ["http://snomed.info/sct?fhir_vs=refset/9"]}]}
+    exp = {"expansion": {"parameter": [{"name": "used-codesystem", "valueUri":
+           f"http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/{version}"}],
+           "contains": [{"system": SNOMED, "code": "55561003", "display": "Active"},
+                        {"system": SNOMED, "code": "1", "display": "One"}]}}
+    cfg = {**CONFIG, "expandBase": "http://onto.test/fhir"}
+    return plan([status(NC + "sctau-reference-set-9")], ncts_for([cand]), cfg, IG, "d",
+                expand_post=lambda url, body: exp)
+
+
+def test_near_from_expansion_records_version_and_warns_on_mismatch():
+    out = refset_case("20261130")
+    assert out.kinds["problem-status"] == "near" and not out.warnings
+    assert "(SNOMED CT-AU 20261130)" in out.intros["ValueSet-problem-status"]
+    out = refset_case("20260430")
+    assert len(out.warnings) == 1 and "20260430" in out.warnings[0] and "20261130" in out.warnings[0]
+    assert not getattr(out, "expansion_failed", [])

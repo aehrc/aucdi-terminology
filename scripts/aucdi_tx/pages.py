@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .data import Element
+from .data import Element, code_note
 from .ncts import Match
 
 INTERIM_PAGE = "CodeSystem-aucdi-interim.html"
@@ -88,27 +88,40 @@ def _expanded(prov: Provenance) -> str:
     return text + "."
 
 
+def _classification(elements: list[Element]) -> str:
+    cls = next((e.classification for e in elements if e.classification), None)
+    if not cls:
+        return ""
+    return f"\n\nNo FHIR CodeSystem backs `{cls['system']}`; codes taken from {_esc(cls['source'])}."
+
+
 def _provenance(elements: list[Element], prov: Provenance) -> str:
-    k = prov.kind
+    k, cls = prov.kind, _classification(elements)
     ref = _ncts_ref(prov)
     if k in ("ncts-copy", "exact-copy") and prov.named_by and prov.matched_by:
         return (f"Copied unchanged from NCTS {ref}. AUCDI Release 3 names this NCTS ValueSet "
                 f"for: {_esc('; '.join(prov.named_by))}. R3 lists its own values for: "
                 f"{_esc('; '.join(prov.matched_by))}; these match this NCTS ValueSet exactly."
-                + _expanded(prov))
+                + _expanded(prov) + cls)
     if k == "ncts-copy":
         return (f"Copied unchanged from NCTS {ref}. AUCDI Release 3 names this NCTS ValueSet "
-                "for the element(s) below.")
+                "for the element(s) below." + cls)
     if k == "exact-copy":
         return (f"Copied unchanged from NCTS {ref}. R3 lists its own values for the element(s) "
                 "below; they match this NCTS ValueSet exactly, so it is copied instead of "
-                "creating a draft ValueSet." + _expanded(prov))
+                "creating a draft ValueSet." + _expanded(prov) + cls)
     if k == "created":
-        return "Created for AUCDI Release 3 (draft, for terminologist review)."
+        return "Created for AUCDI Release 3 (draft, for terminologist review)." + cls
     if k == "near":
         head = ("Created for AUCDI Release 3 (draft, for terminologist review). "
                 f"The nearest NCTS candidate is {ref}.")
-        return head + "\n\n" + _near_table(elements, prov)
+        if prov.expand_base:
+            head += (" Its codes were obtained by expanding the NCTS ValueSet on "
+                     f"{prov.expand_base}")
+            if prov.expand_version:
+                head += f" (SNOMED CT-AU {prov.expand_version})"
+            head += "."
+        return head + cls + "\n\n" + _near_table(elements, prov)
     if k == "transitive":
         names = ", ".join(f"`{r}`" for r in prov.referenced_by)
         return f"Copied from NCTS because it is referenced by {names}."
@@ -124,7 +137,7 @@ def intro_page(resource: dict, elements: list[Element], prov: Provenance) -> str
     notes = []
     for e in elements:
         notes += e.notes
-        notes += [c.note for c in e.codes if c.note]
+        notes += [code_note(c) for c in e.codes if c.note]
     notes = list(dict.fromkeys(notes))
     if notes:
         out += ["## Notes", ""] + [f"- {md_cell(n)}" for n in notes] + [""]

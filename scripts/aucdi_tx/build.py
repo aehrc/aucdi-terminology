@@ -1,7 +1,7 @@
 """Build draft ValueSets and the interim CodeSystem for AUCDI R3."""
 from __future__ import annotations
 
-from .data import SNOMED, Element, interim_code
+from .data import SNOMED, Element, code_note, interim_code
 from .ncts import Match
 
 CANONICAL = "http://aucdi.au/fhir/terminology"
@@ -31,8 +31,8 @@ def describe(elements: list[Element], match: Match | None = None,
     notes: list[str] = []
     for e in elements:
         for c in e.codes:
-            if c.note and c.note not in notes:
-                notes.append(c.note)
+            if c.note and code_note(c) not in notes:
+                notes.append(code_note(c))
         for n in e.notes:
             if n not in notes:
                 notes.append(n)

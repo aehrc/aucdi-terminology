@@ -84,3 +84,10 @@ def test_describe_caps_near_match_code_lists():
     m = Match("near", only_r3=[], only_ncts=[(SNOMED, str(i)) for i in range(2000)])
     d = describe([el([Code("A", "1")])], m, "u")
     assert len(d) < 6000 and "and 1980 more (see the introduction page)" in d
+
+
+def test_describe_code_notes_name_their_code():
+    e = el([Code("Inactive", "73425007", note="not a status"), Code("Free", note="text only")])
+    d = describe([e])
+    assert "* 73425007 |Inactive|: not a status" in d
+    assert "* |Free|: text only" in d
