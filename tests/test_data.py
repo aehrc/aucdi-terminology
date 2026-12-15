@@ -13,13 +13,18 @@ def el(**kw):
 
 
 def test_load_seed_file():
-    source, elements = load(ROOT / "aucdi" / "r3-elements.yaml")
+    source, elements = load(ROOT / "tests" / "fixtures" / "seed.yaml")
     assert "title" in source
     assert len(elements) == 2
     ncts, proposed = elements
     assert ncts.kind == "ncts"
     assert ncts.resource == "adverse-reaction-severity-1"
     assert proposed.codes[0] == Code("Active", "55561003")
+    assert validate(elements) == []
+
+
+def test_live_data_file_validates():
+    _, elements = load(ROOT / "aucdi" / "r3-elements.yaml")
     assert validate(elements) == []
 
 

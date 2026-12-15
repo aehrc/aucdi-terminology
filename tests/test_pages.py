@@ -88,3 +88,10 @@ def test_markdown_escaping():
     out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=codes)],
                      Provenance("near", NCTS, "1", m, "d"))
     assert "A \\| B" in out
+
+
+def test_ncts_displays_read_expansion():
+    from aucdi_tx.pages import _ncts_displays
+    vs = {"expansion": {"contains": [{"system": "s", "code": "1", "display": "One",
+                                      "contains": [{"system": "s", "code": "2", "display": "Two"}]}]}}
+    assert _ncts_displays(vs) == {("s", "1"): "One", ("s", "2"): "Two"}

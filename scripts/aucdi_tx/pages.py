@@ -18,6 +18,7 @@ class Provenance:
     fetched: str | None = None
     referenced_by: list[str] = field(default_factory=list)
     ncts_resource: dict | None = None
+    expand_base: str | None = None  # set when matched by expanding the NCTS ValueSet
 
 
 def _esc(s: str) -> str:
@@ -43,6 +44,13 @@ def _ncts_ref(prov: Provenance) -> str:
 
 def _ncts_displays(vs: dict | None) -> dict[tuple, str]:
     out = {}
+
+    def walk(items):
+        for c in items:
+            if c.get("display"):
+                out[(c.get("system"), c["code"])] = c["display"]
+            walk(c.get("contains", []))
+    walk(((vs or {}).get("expansion") or {}).get("contains", []))
     for inc in ((vs or {}).get("compose") or {}).get("include", []):
         for c in inc.get("concept", []):
             if c.get("display"):
@@ -75,8 +83,11 @@ def _provenance(elements: list[Element], prov: Provenance) -> str:
     if k == "ncts-copy":
         return f"Copied unchanged from NCTS {ref} on {date}."
     if k == "exact-copy":
-        return (f"Copied unchanged from NCTS {ref} on {date}. R3 proposed these values, "
+        text = (f"Copied unchanged from NCTS {ref} on {date}. R3 proposed these values, "
                 "which match the NCTS ValueSet exactly.")
+        if prov.expand_base:
+            text += f" Matched by expanding the NCTS ValueSet on {prov.expand_base}."
+        return text
     if k == "created":
         return "Created for AUCDI Release 3 (draft, for terminologist review)."
     if k == "near":

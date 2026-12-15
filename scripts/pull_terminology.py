@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from aucdi_tx import data, pages  # noqa: E402
 from aucdi_tx.build import build_interim, build_valueset  # noqa: E402
-from aucdi_tx.ncts import Ncts, compare, value_set_refs, version_key  # noqa: E402
+from aucdi_tx.ncts import Ncts, compare, expand_resource, expansion_codes, value_set_refs, version_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = {"ncts-copy": "NCTS copy", "exact-copy": "NCTS copy (R3 values match exactly)",
@@ -62,15 +62,26 @@ def _previous_outcomes(text: str | None) -> dict[str, str]:
     return prev
 
 
-def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
+def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=None) -> Outcome:
     out = Outcome()
     groups = data.by_resource(elements)
     pins = config.get("pin", {})
 
+    expand_base = config.get("expandBase")
+    expansions: dict[int, dict] = {}  # id(valueset) -> expansion, for displays
+
+    def expand(vs):
+        kw = {"fetch_post": expand_post} if expand_post else {}
+        exp = expand_resource(vs, expand_base, **kw)
+        if exp is None:
+            return None
+        expansions[id(vs)] = exp
+        return expansion_codes(exp)
+
     copy_els: dict[str, list] = {}   # output id -> elements using the copy
     rmap, rkind = {}, {}             # element.resource -> output id / provenance kind
 
-    def copy(rid, canonical, kind, els, referenced_by=()):
+    def copy(rid, canonical, kind, els, referenced_by=(), expanded=False):
         found = ncts.find(canonical)
         if found is None:
             out.not_found.append(canonical)
@@ -94,7 +105,8 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
         copy_els[res["id"]] = els
         out.resources[stem] = res
         prov = pages.Provenance(kind, canonical, res.get("version"), fetched=today,
-                                referenced_by=list(referenced_by))
+                                referenced_by=list(referenced_by),
+                                expand_base=expand_base if expanded else None)
         out.intros[stem] = pages.intro_page(res, els, prov)
         out.kinds[res["id"]] = kind
         return res
@@ -111,17 +123,19 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
             out.not_found.append(cand)
         if found:
             r3 = {(c.system, c.code) for c in first.codes if c.code is not None}
-            match = compare(r3, found[0])
+            match = compare(r3, found[0], expand if expand_base else None)
             if match.kind == "exact" and any(c.code is None for c in first.codes):
                 match.kind = "near"
             if match.kind == "exact":
-                copy(rid, cand, "exact-copy", els)
+                copy(rid, cand, "exact-copy", els, expanded=match.expanded)
                 continue
         res = build_valueset(rid, els, ig, match, cand)
         kind = "near" if match else "created"
         prov = pages.Provenance(kind, cand, found[0].get("version") if found else None,
                                 match=match, fetched=today,
-                                ncts_resource=found[0] if found else None)
+                                ncts_resource=({**found[0], "expansion": expansions[id(found[0])]}
+                                               if found and id(found[0]) in expansions
+                                               else found[0] if found else None))
         out.resources[f"ValueSet-{rid}"] = res
         out.intros[f"ValueSet-{rid}"] = pages.intro_page(res, els, prov)
         out.kinds[rid] = rkind[rid] = kind

@@ -81,19 +81,62 @@ def compose_codes(vs: dict) -> set[tuple[str, str]] | None:
     return codes
 
 
+def http_post_json(url, body):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/fhir+json",
+                                          "Accept": "application/fhir+json",
+                                          "User-Agent": "aucdi-terminology-pipeline"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)
+
+
+def expand_resource(vs: dict, base: str, fetch_post=http_post_json) -> dict | None:
+    """Expand a ValueSet on a terminology server; the expansion element, or None on failure."""
+    body = {"resourceType": "Parameters", "parameter": [{"name": "valueSet", "resource": vs}]}
+    try:
+        res = fetch_post(f"{base.rstrip('/')}/ValueSet/$expand", body)
+    except Exception:
+        return None
+    if not isinstance(res, dict) or res.get("resourceType") == "OperationOutcome":
+        return None
+    exp = res.get("expansion")
+    return exp if isinstance(exp, dict) else None
+
+
+def expansion_codes(expansion: dict) -> set[tuple[str, str]]:
+    codes = set()
+
+    def walk(items):
+        for c in items:
+            if c.get("code") is not None and not c.get("abstract"):
+                codes.add((c.get("system"), c["code"]))
+            walk(c.get("contains", []))
+    walk(expansion.get("contains", []))
+    return codes
+
+
+def expand_codes(vs: dict, base: str, fetch_post=http_post_json) -> set[tuple[str, str]] | None:
+    """(system, code) pairs from expanding vs on the server at base; None on failure."""
+    exp = expand_resource(vs, base, fetch_post)
+    return None if exp is None else expansion_codes(exp)
+
+
 @dataclass
 class Match:
     kind: str  # "exact" | "near" | "intensional"
     only_r3: list
     only_ncts: list
+    expanded: bool = False  # NCTS codes came from a server expansion
 
 
-def compare(r3: set[tuple[str, str]], vs: dict) -> Match:
-    ncts = compose_codes(vs)
+def compare(r3: set[tuple[str, str]], vs: dict, expand=None) -> Match:
+    ncts, expanded = compose_codes(vs), False
+    if ncts is None and expand is not None:
+        ncts, expanded = expand(vs), True
     if ncts is None:
         return Match("intensional", [], [])
     only_r3, only_ncts = sorted(r3 - ncts), sorted(ncts - r3)
-    return Match("exact" if not only_r3 and not only_ncts else "near", only_r3, only_ncts)
+    return Match("exact" if not only_r3 and not only_ncts else "near", only_r3, only_ncts, expanded)
 
 
 def value_set_refs(vs: dict) -> list[str]:

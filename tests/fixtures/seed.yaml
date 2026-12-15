@@ -1,0 +1,20 @@
+source:
+  title: Fixture source
+elements:
+  - group: G
+    element: Severity
+    section: "1.1"
+    page: 1
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-severity-1
+    resource: adverse-reaction-severity-1
+    text: t
+  - group: G
+    element: Status
+    section: "1.2"
+    page: 2
+    kind: proposed
+    resource: problem-status
+    text: t
+    codes:
+      - {display: Active, code: "55561003"}

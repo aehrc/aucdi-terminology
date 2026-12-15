@@ -84,3 +84,40 @@ def test_value_set_refs_normalises_legacy():
         "http://example.org/ValueSet/plain",
         "https://healthterminologies.gov.au/fhir/ValueSet/legacy-two",
     ]
+
+
+EXP = {"resourceType": "ValueSet", "expansion": {"contains": [
+    {"system": SNOMED, "code": "1", "display": "One"},
+    {"system": SNOMED, "code": "2", "contains": [{"system": SNOMED, "code": "3"}]}]}}
+
+
+def test_expand_codes_nested_contains_and_request():
+    from aucdi_tx.ncts import expand_codes
+    seen = {}
+
+    def post(url, body):
+        seen["url"], seen["body"] = url, body
+        return EXP
+    vs = load("vs-intensional.json")
+    assert expand_codes(vs, "http://x/fhir/", post) == {(SNOMED, c) for c in "123"}
+    assert seen["url"] == "http://x/fhir/ValueSet/$expand"
+    assert seen["body"]["parameter"] == [{"name": "valueSet", "resource": vs}]
+
+
+def test_expand_codes_failure_is_none():
+    from aucdi_tx.ncts import expand_codes
+
+    def boom(url, body):
+        raise OSError("down")
+    assert expand_codes({}, "http://x", boom) is None
+    assert expand_codes({}, "http://x", lambda u, b: {"resourceType": "OperationOutcome"}) is None
+
+
+def test_compare_uses_expansion():
+    vs = load("vs-intensional.json")
+    r3 = {(SNOMED, c) for c in "123"}
+    m = compare(r3, vs, expand=lambda v: set(r3))
+    assert m.kind == "exact" and m.expanded
+    assert compare(r3, vs, expand=lambda v: r3 | {(SNOMED, "9")}).only_ncts == [(SNOMED, "9")]
+    assert compare(r3, vs, expand=lambda v: None).kind == "intensional"
+    assert compare(r3, load("vs-alcohol.json"), expand=lambda v: 1 / 0).kind == "near"

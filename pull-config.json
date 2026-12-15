@@ -1,5 +1,6 @@
 {
   "nctsBase": "https://api.healthterminologies.gov.au/integration/R4/fhir",
+  "expandBase": "https://r4.ontoserver.csiro.au/fhir",
   "include": {},
   "exclude": {
     "http://snomed.info/sct": "SNOMED CT is not pulled in.",
