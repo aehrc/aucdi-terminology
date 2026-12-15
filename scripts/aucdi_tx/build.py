@@ -1,19 +1,12 @@
 """Build draft ValueSets and the interim CodeSystem for AUCDI R3."""
 from __future__ import annotations
 
-import re
-
-from .data import SNOMED, Element
+from .data import SNOMED, Element, interim_code
 from .ncts import Match
 
 CANONICAL = "http://aucdi.au/fhir/terminology"
 INTERIM_URL = CANONICAL + "/CodeSystem/aucdi-interim"
 SCT_AU = "http://snomed.info/sct/32506021000036107"
-
-
-def interim_code(resource_id: str, display: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", display.lower()).strip("-")
-    return f"{resource_id}-{slug}"
 
 
 # The IG Publisher cannot put a description over 32767 characters in a spreadsheet cell.

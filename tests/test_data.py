@@ -78,3 +78,19 @@ def test_by_resource_groups_and_skips_none():
     a, b = el(element="A"), el(element="B")
     n = el(element="N", kind="none", resource=None, codes=[], reason="r")
     assert list(by_resource([a, n, b]).items()) == [("foo", [a, b])]
+
+
+def test_interim_code_collision_is_an_error():
+    e = el(codes=[Code("Partly able"), Code("Partly, able")])
+    errs = validate([e])
+    assert len(errs) == 1 and "foo-partly-able" in errs[0] and "G · E" in errs[0]
+    assert validate([el(codes=[Code("Partly able"), Code("Fully able")])]) == []
+
+
+def test_load_names_element_with_unknown_field(tmp_path):
+    import pytest
+    p = tmp_path / "d.yaml"
+    p.write_text("elements:\n  - {group: G, element: E, section: '1', page: 1, kind: none,\n"
+                 "     text: t, reason: r, bogus: 1}\n")
+    with pytest.raises(SystemExit, match="G · E"):
+        load(p)

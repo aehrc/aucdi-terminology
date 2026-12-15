@@ -1,6 +1,7 @@
 """Data file schema, loader and validator for the AUCDI R3 element list."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -39,6 +40,12 @@ class Element:
         return f"{self.group} · {self.element}"
 
 
+def interim_code(resource_id: str, display: str) -> str:
+    """Code given in the interim CodeSystem to a value R3 prints without a valid code."""
+    slug = re.sub(r"[^a-z0-9]+", "-", display.lower()).strip("-")
+    return f"{resource_id}-{slug}"
+
+
 def _code(raw: dict) -> Code:
     raw = dict(raw)
     if raw.get("code") is not None:
@@ -56,7 +63,10 @@ def load(path: Path) -> tuple[dict, list[Element]]:
         raw["section"] = str(raw["section"])
         if raw.get("kind") == "ncts" and not raw.get("resource") and raw.get("ncts"):
             raw["resource"] = raw["ncts"].rstrip("/").rsplit("/", 1)[-1]
-        elements.append(Element(**raw))
+        try:
+            elements.append(Element(**raw))
+        except TypeError as exc:
+            raise SystemExit(f"{raw.get('group')} · {raw.get('element')}: {exc}") from exc
     return data.get("source") or {}, elements
 
 
@@ -86,6 +96,16 @@ def validate(elements: list[Element]) -> list[str]:
                 f"{who}: classification {e.classification.get('system')} "
                 "set but codes use the default SNOMED system"
             )
+
+        if e.kind in CREATED_KINDS and e.resource:
+            seen: dict[str, str] = {}
+            for c in e.codes:
+                if c.code is None:
+                    code = interim_code(e.resource, c.display)
+                    if code in seen:
+                        errors.append(f"{who}: interim values {seen[code]!r} and {c.display!r} "
+                                      f"both get code {code}")
+                    seen[code] = c.display
 
     created: dict[str, list[Element]] = {}
     for e in elements:

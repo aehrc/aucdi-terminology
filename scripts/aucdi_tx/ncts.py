@@ -47,6 +47,9 @@ class Ncts:
 
     def _find(self, canonical, kind):
         bundle = self.fetch(f"{self.base}/{kind}?url={urllib.parse.quote(canonical, safe='')}")
+        if any(link.get("relation") == "next" for link in bundle.get("link", [])):
+            raise SystemExit(f"NCTS search for {canonical} returned more than one page "
+                             "(Bundle has a next link); paging is not supported")
         cands = [e["resource"] for e in bundle.get("entry", [])
                  if e.get("resource", {}).get("resourceType") == kind]
         if not cands:

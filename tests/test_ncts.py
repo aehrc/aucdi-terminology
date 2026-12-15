@@ -142,3 +142,13 @@ def test_expand_codes_rejects_truncated_or_paged():
     assert expand_codes({}, "b", lambda u, b: {"expansion": {"total": 1, "contains": one}}) == {(SNOMED, "1")}
     assert snomed_version({"parameter": [{"name": "used-codesystem", "valueUri":
         "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20260430"}]}) == "20260430"
+
+
+def test_find_refuses_paged_search_bundle():
+    import pytest
+
+    def f(url):
+        return {"resourceType": "Bundle", "link": [{"relation": "next", "url": "x"}],
+                "entry": [{"resource": {"resourceType": "ValueSet", "id": "a", "version": "1"}}]}
+    with pytest.raises(SystemExit, match="next"):
+        Ncts(BASE, fetch=f).find("http://x/ValueSet/a")
