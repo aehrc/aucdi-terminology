@@ -81,6 +81,9 @@ def compose_codes(vs: dict) -> set[tuple[str, str]] | None:
     return codes
 
 
+SNOMED_AU_VERSION = "http://snomed.info/sct|http://snomed.info/sct/32506021000036107"
+
+
 def http_post_json(url, body):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/fhir+json",
@@ -92,7 +95,9 @@ def http_post_json(url, body):
 
 def expand_resource(vs: dict, base: str, fetch_post=http_post_json) -> dict | None:
     """Expand a ValueSet on a terminology server; the expansion element, or None on failure."""
-    body = {"resourceType": "Parameters", "parameter": [{"name": "valueSet", "resource": vs}]}
+    body = {"resourceType": "Parameters", "parameter": [
+        {"name": "valueSet", "resource": vs},
+        {"name": "system-version", "valueUri": SNOMED_AU_VERSION}]}
     try:
         res = fetch_post(f"{base.rstrip('/')}/ValueSet/$expand", body)
     except Exception:
@@ -100,7 +105,27 @@ def expand_resource(vs: dict, base: str, fetch_post=http_post_json) -> dict | No
     if not isinstance(res, dict) or res.get("resourceType") == "OperationOutcome":
         return None
     exp = res.get("expansion")
-    return exp if isinstance(exp, dict) else None
+    if not isinstance(exp, dict):
+        return None
+    if exp.get("offset"):
+        return None  # a later page, not the whole expansion
+    if exp.get("total") is not None and exp["total"] > _count(exp.get("contains", [])):
+        return None  # truncated: classification would rest on partial data
+    return exp
+
+
+def _count(items) -> int:
+    return sum(1 for c in items if c.get("code") is not None) + sum(
+        _count(c.get("contains", [])) for c in items)
+
+
+def snomed_version(expansion: dict) -> str | None:
+    """Version of the SNOMED CT edition used, from expansion.parameter used-codesystem."""
+    for p in expansion.get("parameter", []):
+        v = p.get("valueUri") or ""
+        if p.get("name") == "used-codesystem" and v.startswith("http://snomed.info/sct|"):
+            return v.split("|", 1)[1].split("/version/")[-1]
+    return None
 
 
 def expansion_codes(expansion: dict) -> set[tuple[str, str]]:

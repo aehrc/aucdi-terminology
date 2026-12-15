@@ -101,7 +101,10 @@ def test_expand_codes_nested_contains_and_request():
     vs = load("vs-intensional.json")
     assert expand_codes(vs, "http://x/fhir/", post) == {(SNOMED, c) for c in "123"}
     assert seen["url"] == "http://x/fhir/ValueSet/$expand"
-    assert seen["body"]["parameter"] == [{"name": "valueSet", "resource": vs}]
+    assert seen["body"]["parameter"] == [
+        {"name": "valueSet", "resource": vs},
+        {"name": "system-version",
+         "valueUri": "http://snomed.info/sct|http://snomed.info/sct/32506021000036107"}]
 
 
 def test_expand_codes_failure_is_none():
@@ -129,3 +132,13 @@ def test_value_set_refs_skips_implicit_code_system_valuesets():
         "http://snomed.info/sct?fhir_vs",
         "https://healthterminologies.gov.au/fhir/ValueSet/x"]}]}}
     assert value_set_refs(vs) == ["https://healthterminologies.gov.au/fhir/ValueSet/x"]
+
+
+def test_expand_codes_rejects_truncated_or_paged():
+    from aucdi_tx.ncts import expand_codes, snomed_version
+    one = [{"system": SNOMED, "code": "1"}]
+    assert expand_codes({}, "b", lambda u, b: {"expansion": {"total": 5, "contains": one}}) is None
+    assert expand_codes({}, "b", lambda u, b: {"expansion": {"offset": 10, "contains": one}}) is None
+    assert expand_codes({}, "b", lambda u, b: {"expansion": {"total": 1, "contains": one}}) == {(SNOMED, "1")}
+    assert snomed_version({"parameter": [{"name": "used-codesystem", "valueUri":
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20260430"}]}) == "20260430"

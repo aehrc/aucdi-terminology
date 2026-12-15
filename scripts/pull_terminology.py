@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from aucdi_tx import data, pages  # noqa: E402
 from aucdi_tx.build import build_interim, build_valueset  # noqa: E402
-from aucdi_tx.ncts import Ncts, compare, expand_resource, expansion_codes, value_set_refs, version_key  # noqa: E402
+from aucdi_tx.ncts import Ncts, compare, expand_resource, expansion_codes, snomed_version, value_set_refs, version_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = {"ncts-copy": "NCTS copy", "exact-copy": "NCTS copy (R3 values match exactly)",
@@ -84,7 +84,7 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
     copy_els: dict[str, list] = {}   # output id -> elements using the copy
     rmap, rkind = {}, {}             # element.resource -> output id / provenance kind
 
-    def copy(rid, canonical, kind, els, referenced_by=(), expanded=False):
+    def copy(rid, canonical, kind, els, referenced_by=(), expanded=None):
         found = ncts.find(canonical)
         if found is None:
             out.not_found.append(canonical)
@@ -109,7 +109,8 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         out.resources[stem] = res
         prov = pages.Provenance(kind, canonical, res.get("version"), fetched=today,
                                 referenced_by=list(referenced_by),
-                                expand_base=expand_base if expanded else None)
+                                expand_base=expand_base if expanded is not None else None,
+                                expand_version=snomed_version(expanded) if expanded else None)
         out.intros[stem] = pages.intro_page(res, els, prov)
         out.kinds[res["id"]] = kind
         return res
@@ -130,7 +131,7 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
             if match.kind == "exact" and any(c.code is None for c in first.codes):
                 match.kind = "near"
             if match.kind == "exact":
-                copy(rid, cand, "exact-copy", els, expanded=match.expanded)
+                copy(rid, cand, "exact-copy", els, expanded=expansions.get(id(found[0])) if match.expanded else None)
                 continue
         res = build_valueset(rid, els, ig, match, cand)
         kind = "near" if match else "created"

@@ -18,6 +18,7 @@ class Provenance:
     fetched: str | None = None
     referenced_by: list[str] = field(default_factory=list)
     ncts_resource: dict | None = None
+    expand_version: str | None = None
     expand_base: str | None = None  # set when matched by expanding the NCTS ValueSet
 
 
@@ -86,7 +87,10 @@ def _provenance(elements: list[Element], prov: Provenance) -> str:
         text = (f"Copied unchanged from NCTS {ref} on {date}. R3 proposed these values, "
                 "which match the NCTS ValueSet exactly.")
         if prov.expand_base:
-            text += f" Matched by expanding the NCTS ValueSet on {prov.expand_base}."
+            text += f" Matched by expanding the NCTS ValueSet on {prov.expand_base}"
+            if prov.expand_version:
+                text += f" (SNOMED CT-AU {prov.expand_version})"
+            text += "."
         return text
     if k == "created":
         return "Created for AUCDI Release 3 (draft, for terminologist review)."

@@ -188,7 +188,9 @@ def test_transitive_followed_from_draft_status_copy():
 def test_plan_intensional_candidate_expanded_to_exact_copy():
     cand = vs("status-refset")
     cand["compose"] = {"include": [{"valueSet": ["http://snomed.info/sct?fhir_vs=refset/1"]}]}
-    exp = {"expansion": {"contains": [{"system": SNOMED, "code": "55561003", "display": "Active"},
+    exp = {"expansion": {"parameter": [{"name": "used-codesystem", "valueUri":
+        "http://snomed.info/sct|http://snomed.info/sct/32506021000036107/version/20260430"}],
+        "contains": [{"system": SNOMED, "code": "55561003", "display": "Active"},
                                       {"system": SNOMED, "code": "73425007"}]}}
     calls = []
 
@@ -200,11 +202,11 @@ def test_plan_intensional_candidate_expanded_to_exact_copy():
                expand_post=post)
     assert out.kinds["status-refset"] == "exact-copy"
     assert calls == ["http://onto.test/fhir/ValueSet/$expand"]
-    assert "expanding the NCTS ValueSet on http://onto.test/fhir" in out.intros["ValueSet-status-refset"]
+    assert "expanding the NCTS ValueSet on http://onto.test/fhir (SNOMED CT-AU 20260430)." in out.intros["ValueSet-status-refset"]
     # no expandBase -> as before
     out = plan([status(NC + "status-refset")], ncts_for([cand]), CONFIG, IG, "2026-12-15",
                expand_post=post)
-    assert out.kinds["problem-status"] != "exact-copy"
+    assert out.kinds["problem-status"] == "near"
 
 
 def test_expansion_failure_is_warned():
