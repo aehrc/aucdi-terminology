@@ -1,0 +1,20 @@
+{
+  "resourceType": "ValueSet",
+  "compose": {
+    "include": [
+      {
+        "valueSet": [
+          "https://healthterminologies.gov.au/integration/R4/fhir/ValueSet/legacy-one|1.0.0",
+          "http://example.org/ValueSet/plain"
+        ]
+      }
+    ],
+    "exclude": [
+      {
+        "valueSet": [
+          "https://www.healthterminologies.gov.au/integration/R4/fhir/ValueSet/legacy-two"
+        ]
+      }
+    ]
+  }
+}

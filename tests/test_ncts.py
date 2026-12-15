@@ -1,0 +1,82 @@
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+import pytest
+
+from aucdi_tx.data import SNOMED
+from aucdi_tx.ncts import Match, Ncts, compare, compose_codes, value_set_refs
+
+FIX = Path(__file__).parent / "fixtures" / "ncts"
+BASE = "http://ncts.test/fhir"
+CANON = "https://healthterminologies.gov.au/fhir/ValueSet/test-vs"
+
+
+def load(name):
+    return json.loads((FIX / name).read_text())
+
+
+def fake_fetch(url):
+    routes = {
+        f"{BASE}/ValueSet?url={quote(CANON, safe='')}": "search-test-vs.json",
+        f"{BASE}/ValueSet/a": "vs-a.json",
+        f"{BASE}/ValueSet/b": "vs-b.json",
+        f"{BASE}/ValueSet/c": "vs-c.json",
+    }
+    return load(routes.get(url, "search-empty.json"))
+
+
+def test_find_prefers_latest_active_and_pin():
+    res, versions = Ncts(BASE, fetch=fake_fetch).find(CANON)
+    assert res["version"] == "1.1.0"
+    assert "meta" not in res
+    assert versions == ["1.0.0", "1.1.0", "2.0.0"]
+    res, _ = Ncts(BASE, fetch=fake_fetch, pins={CANON: "1.0.0"}).find(CANON)
+    assert res["version"] == "1.0.0"
+    with pytest.raises(SystemExit):
+        Ncts(BASE, fetch=fake_fetch, pins={CANON: "9.9"}).find(CANON)
+
+
+def test_find_missing_returns_none():
+    assert Ncts(BASE, fetch=fake_fetch).find("http://nope/ValueSet/x") is None
+
+
+def test_find_caches():
+    calls = []
+
+    def f(url):
+        calls.append(url)
+        return fake_fetch(url)
+
+    n = Ncts(BASE, fetch=f)
+    n.find(CANON)
+    n.find(CANON)
+    assert len(calls) == 2
+
+
+def test_compose_codes_enumerated_and_intensional():
+    assert compose_codes(load("vs-alcohol.json")) == {
+        (SNOMED, c) for c in ("783261004", "219006", "82581004", "228276006")}
+    assert compose_codes(load("vs-intensional.json")) is None
+    assert compose_codes(load("vs-refs.json")) is None
+    vs = {"compose": {"include": [{"system": SNOMED, "concept": [{"code": "1"}]}],
+                      "exclude": [{"system": SNOMED, "concept": [{"code": "1"}]}]}}
+    assert compose_codes(vs) is None
+
+
+def test_compare_exact_near_intensional():
+    vs = load("vs-alcohol.json")
+    r3 = {(SNOMED, c) for c in ("783261004", "219006", "82581004")}
+    m = compare(r3, vs)
+    assert m == Match("near", [], [(SNOMED, "228276006")])
+    assert compare(r3 | {(SNOMED, "228276006")}, vs).kind == "exact"
+    assert compare(r3 | {(SNOMED, "5")}, vs).only_r3 == [(SNOMED, "5")]
+    assert compare(r3, load("vs-intensional.json")).kind == "intensional"
+
+
+def test_value_set_refs_normalises_legacy():
+    assert value_set_refs(load("vs-refs.json")) == [
+        "https://healthterminologies.gov.au/fhir/ValueSet/legacy-one",
+        "http://example.org/ValueSet/plain",
+        "https://healthterminologies.gov.au/fhir/ValueSet/legacy-two",
+    ]

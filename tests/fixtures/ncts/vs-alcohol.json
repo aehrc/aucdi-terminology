@@ -1,0 +1,24 @@
+{
+  "resourceType": "ValueSet",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "783261004"
+          },
+          {
+            "code": "219006"
+          },
+          {
+            "code": "82581004"
+          },
+          {
+            "code": "228276006"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "ValueSet",
+        "id": "a",
+        "url": "https://healthterminologies.gov.au/fhir/ValueSet/test-vs",
+        "version": "1.0.0",
+        "status": "active"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ValueSet",
+        "id": "b",
+        "url": "https://healthterminologies.gov.au/fhir/ValueSet/test-vs",
+        "version": "2.0.0",
+        "status": "retired"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ValueSet",
+        "id": "c",
+        "url": "https://healthterminologies.gov.au/fhir/ValueSet/test-vs",
+        "version": "1.1.0",
+        "status": "active"
+      }
+    }
+  ]
+}

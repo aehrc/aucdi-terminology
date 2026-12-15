@@ -1,0 +1,22 @@
+{
+  "resourceType": "ValueSet",
+  "id": "a",
+  "url": "https://healthterminologies.gov.au/fhir/ValueSet/test-vs",
+  "version": "1.0.0",
+  "status": "active",
+  "meta": {
+    "versionId": "9"
+  },
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1"
+          }
+        ]
+      }
+    ]
+  }
+}
