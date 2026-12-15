@@ -12,10 +12,14 @@ input/pagecontent/coverage.md.
 Usage:
   scripts/pull_terminology.py discover   # report only; network calls, writes nothing
   scripts/pull_terminology.py pull       # write the generated files
+  scripts/pull_terminology.py pull --allow-expansion-failures
 
-`pull` refuses to run while there are errors, NCTS resources not found, or
+`pull` refuses to run while there are errors, NCTS resources not found,
 referenced NCTS ValueSets that are in neither `include` nor `exclude` of
-pull-config.json. `pin` maps canonical -> version (otherwise latest active).
+pull-config.json, or failed expansions (pass --allow-expansion-failures to
+write anyway). `pin` maps canonical -> version (otherwise latest active).
+Drift (outcome changes per element, resource version changes, additions and
+removals against the files in input/resources) is reported, not blocking.
 """
 from __future__ import annotations
 
@@ -51,16 +55,44 @@ class Outcome:
     drift: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    expansion_failed: list[str] = field(default_factory=list)  # blocks pull unless allowed
     kinds: dict[str, str] = field(default_factory=dict)  # output resource id -> provenance kind
 
 
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+
+
 def _previous_outcomes(text: str | None) -> dict[str, str]:
+    """Outcome cell per data element ("group · element") from a previous coverage page."""
     prev = {}
     for line in (text or "").splitlines():
-        m = re.match(r"\|.*\]\(ValueSet-([^)]+)\.html\) \| (.*) \|\s*$", line)
-        if m:
-            prev[m.group(1)] = m.group(2)
+        cells = _cells(line) if line.startswith("|") else []
+        if len(cells) >= 5 and cells[0] != "Data group" and not set(cells[0]) <= {"-", " "}:
+            prev[f"{cells[0]} · {cells[1]}"] = cells[-1]
     return prev
+
+
+def _versions(res_dir: Path) -> dict[str, str]:
+    """url -> version of the resources currently in input/resources."""
+    out = {}
+    for p in sorted(res_dir.glob("*.json")):
+        try:
+            r = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("url"):
+            out[r["url"]] = r.get("version")
+    return out
+
+
+def version_drift(previous: dict[str, str], resources: dict[str, dict]) -> list[str]:
+    now = {r["url"]: r.get("version") for r in resources.values()}
+    drift = [f"{u}: version {previous[u]} -> {now[u]}" for u in sorted(now)
+             if u in previous and previous[u] != now[u]]
+    drift += [f"{u}: added (version {now[u]})" for u in sorted(now) if u not in previous]
+    drift += [f"{u}: removed (was version {previous[u]})" for u in sorted(previous) if u not in now]
+    return drift
 
 
 def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=None) -> Outcome:
@@ -75,8 +107,8 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         kw = {"fetch_post": expand_post} if expand_post else {}
         exp = expand_resource(vs, expand_base, **kw)
         if exp is None:
-            out.warnings.append(f"{vs.get('url') or vs.get('id')}: expansion on {expand_base} "
-                                "failed; treated as intensional")
+            out.expansion_failed.append(f"{vs.get('url') or vs.get('id')}: expansion on "
+                                        f"{expand_base} failed; treated as intensional")
             return None
         expansions[id(vs)] = exp
         used = snomed_version(exp)
@@ -217,10 +249,11 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         out.coverage += "\n## Referenced value sets also copied\n\n" + "\n".join(
             f"- [{pages.md_cell(r.get('title') or rid)}](ValueSet-{rid}.html)" for rid, r in trans) + "\n"
     prev = _previous_outcomes(config.get("previousCoverage"))
-    for rid, k in out.kinds.items():
-        old = prev.get(rid)
-        if old and old != pages.md_cell(LABELS[k]):
-            out.drift.append(f"{rid}: outcome was {old!r}, now {LABELS[k]!r}")
+    for e in elements:
+        now = LABELS[rkind[e.resource]] if e.kind != "none" and e.resource in rkind else e.reason or ""
+        old = prev.get(f"{pages.md_cell(e.group)} · {pages.md_cell(e.element)}")
+        if old is not None and old != pages.md_cell(now):
+            out.drift.append(f"{e.label}: outcome was {old!r}, now {now!r}")
     return out
 
 
@@ -240,13 +273,15 @@ def write(outcome: Outcome, root: Path) -> None:
 def report(out: Outcome) -> str:
     lines = ["Outcomes:"] + [f"  {LABELS[k]}: {n}" for k, n in sorted(Counter(out.kinds.values()).items())]
     for title, items in (("UNDECIDED (add to include or exclude in pull-config.json)", out.undecided),
-                         ("NOT FOUND in NCTS", out.not_found), ("Drift", out.drift), ("WARNINGS", out.warnings), ("ERRORS", out.errors)):
+                         ("NOT FOUND in NCTS", out.not_found), ("Drift", out.drift), ("WARNINGS", out.warnings),
+                         ("EXPANSION FAILURES (pull refuses unless --allow-expansion-failures)", out.expansion_failed),
+                         ("ERRORS", out.errors)):
         if items:
             lines += ["", f"{title}:"] + [f"  {i}" for i in items]
     return "\n".join(lines)
 
 
-def main(argv, root: Path = ROOT, fetch=None) -> int:
+def main(argv, root: Path = ROOT, fetch=None, expand_post=None) -> int:
     if not argv or argv[0] not in ("discover", "pull"):
         print(__doc__)
         return 2
@@ -261,11 +296,17 @@ def main(argv, root: Path = ROOT, fetch=None) -> int:
     errors = data.validate(elements)
     out = Outcome(errors=errors) if errors else plan(
         elements, Ncts(config["nctsBase"], pins=config.get("pin"), **kw), config, ig,
-        date.today().isoformat())
+        date.today().isoformat(), expand_post=expand_post)
+    if not errors:
+        out.drift += version_drift(_versions(root / "input" / "resources"), out.resources)
     print(report(out))
     if argv[0] == "pull":
         if out.errors or out.undecided or out.not_found:
             print("\nNot writing: resolve the items above first.")
+            return 1
+        if out.expansion_failed and "--allow-expansion-failures" not in argv[1:]:
+            print("\nNot writing: expansions failed (see above); rerun when the expansion "
+                  "server is available, or pass --allow-expansion-failures.")
             return 1
         write(out, root)
         print(f"\nWrote {len(out.resources)} resources and {len(out.intros)} intros.")

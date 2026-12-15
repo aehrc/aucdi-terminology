@@ -20,7 +20,10 @@ example values that match an NCTS candidate exactly become a copy; otherwise
 described. Values lacking a SNOMED CT code go in the draft `aucdi-interim`
 CodeSystem. ValueSets referenced by copies must be listed under `include` or
 `exclude` in `pull-config.json`; `pull` refuses to run while any is undecided,
-not found, or the data file is invalid. `pin` fixes an NCTS version
+not found, or the data file is invalid. It also refuses when an expansion on
+`expandBase` fails (pass `--allow-expansion-failures` to write anyway). Drift
+(outcome changes per element, version changes, added and removed resources)
+is reported but does not block. `pin` fixes an NCTS version
 (canonical -> version); otherwise the latest active version is used.
 
 Generated, do not edit by hand: `input/resources/`, `input/intro-notes/*-intro.md`

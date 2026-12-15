@@ -115,9 +115,20 @@ def test_not_found_and_id_mismatch_and_drift():
 def test_drift_on_changed_outcome():
     first = plan([severity(), status()], ncts_for([vs("severity-1", ["1"])]), CONFIG, IG, "d")
     cfg = {**CONFIG, "previousCoverage": first.coverage}
-    store = [vs("severity-1", ["1"]), vs("problem-status", ["55561003", "73425007"])]
-    out = plan([severity(), status(NC + "problem-status")], ncts_for(store), cfg, IG, "d")
-    assert any("problem-status" in d for d in out.drift)
+    # the exact NCTS match has an id different from the data-file resource id
+    store = [vs("severity-1", ["1"]), vs("ncts-status", ["55561003", "73425007"])]
+    out = plan([severity(), status(NC + "ncts-status")], ncts_for(store), cfg, IG, "d")
+    assert "ValueSet-ncts-status" in out.resources
+    assert [d for d in out.drift if "Problem · Status" in d] == [
+        "Problem · Status: outcome was 'Created (draft)', now 'NCTS copy (R3 values match exactly)'"]
+    assert not any("Severity" in d for d in out.drift)
+
+
+def test_drift_reads_old_coverage_format():
+    old = ("| Data group | Element | R3 says | Resource | Outcome |\n| --- | --- | --- | --- | --- |\n"
+           "| Adverse reaction | Severity | some \\| text | [severity-1](ValueSet-severity-1.html) | NCTS copy |\n")
+    out = plan([severity()], ncts_for([vs("severity-1", ["1"])]), {**CONFIG, "previousCoverage": old}, IG, "d")
+    assert out.drift == ["Adverse reaction · Severity: outcome was 'NCTS copy', now 'NCTS copy (named by R3)'"]
 
 
 def make_root(tmp_path):
@@ -223,8 +234,44 @@ def test_expansion_failure_is_warned():
     def boom(url, body):
         raise OSError("down")
     out = plan([status(NC + "status-refset")], ncts_for([cand]), cfg, IG, "2026-12-15", expand_post=boom)
-    assert out.kinds["problem-status"] == "near" and out.warnings
+    assert out.kinds["problem-status"] == "near" and out.expansion_failed
     assert not out.undecided
+
+
+def test_pull_refuses_on_expansion_failure_unless_allowed(tmp_path, capsys):
+    root = make_root(tmp_path)
+    (root / "aucdi" / "r3.yaml").write_text(
+        "source: {title: R3}\nelements:\n"
+        "  - {group: G, element: E, section: '1', page: 1, kind: proposed, text: t, resource: r,\n"
+        f"     ncts: {NC}refset, codes: [{{code: '1', display: One}}]}}\n")
+    cfg = json.loads((root / "pull-config.json").read_text())
+    (root / "pull-config.json").write_text(json.dumps({**cfg, "expandBase": "http://onto.test/fhir"}))
+    cand = vs("refset")
+    cand["compose"] = {"include": [{"valueSet": ["http://snomed.info/sct?fhir_vs=refset/1"]}]}
+
+    def boom(url, body):
+        raise OSError("down")
+    assert main(["pull"], root=root, fetch=fetcher([cand]), expand_post=boom) == 1
+    assert "--allow-expansion-failures" in capsys.readouterr().out
+    assert (root / "input/resources/ValueSet-old.json").exists()
+    assert main(["pull", "--allow-expansion-failures"], root=root, fetch=fetcher([cand]),
+                expand_post=boom) == 0
+    assert (root / "input/resources/ValueSet-r.json").exists()
+
+
+def test_version_changes_additions_and_removals_reported(tmp_path, capsys):
+    root = make_root(tmp_path)
+    (root / "input/resources/ValueSet-old.json").write_text(json.dumps(
+        {"resourceType": "ValueSet", "url": NC + "gone", "version": "3"}))
+    (root / "input/resources/ValueSet-severity-1.json").write_text(json.dumps(
+        {"resourceType": "ValueSet", "url": NC + "severity-1", "version": "0.9.0"}))
+    assert main(["discover"], root=root, fetch=fetcher([vs("severity-1", ["1"])])) == 0
+    text = capsys.readouterr().out
+    assert f"{NC}severity-1: version 0.9.0 -> 1.0.0" in text
+    assert f"{NC}gone: removed (was version 3)" in text
+    (root / "input/resources/ValueSet-severity-1.json").unlink()
+    assert main(["discover"], root=root, fetch=fetcher([vs("severity-1", ["1"])])) == 0
+    assert f"{NC}severity-1: added (version 1.0.0)" in capsys.readouterr().out
 
 
 def refset_case(version):
