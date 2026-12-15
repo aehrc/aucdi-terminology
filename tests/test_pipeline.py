@@ -172,9 +172,15 @@ def test_ncts_and_proposed_sharing_one_copy_merge():
     assert not out.errors and list(out.resources) == ["ValueSet-severity-1"]
     intro = out.intros["ValueSet-severity-1"]
     assert "Severity" in intro and "Status" in intro
-    assert "Copied unchanged" in intro and "match the NCTS ValueSet exactly" not in intro
+    assert "Copied unchanged" in intro
+    assert "names this NCTS ValueSet for: Adverse reaction · Severity." in intro
+    assert "R3 lists its own values for: Problem · Status" in intro
+    assert "| Problem | Status |" in out.coverage and "NCTS copy (named by R3)" in out.coverage
+    assert "NCTS copy (R3 values match exactly)" in out.coverage
     out = plan([p, severity()], ncts_for(store), CONFIG, IG, "d")
-    assert "match the NCTS ValueSet exactly" not in out.intros["ValueSet-severity-1"]
+    intro = out.intros["ValueSet-severity-1"]
+    assert "names this NCTS ValueSet for: Adverse reaction · Severity." in intro
+    assert "R3 lists its own values for: Problem · Status" in intro
 
 
 def test_transitive_followed_from_draft_status_copy():

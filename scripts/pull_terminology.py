@@ -36,7 +36,7 @@ from aucdi_tx.build import build_interim, build_valueset  # noqa: E402
 from aucdi_tx.ncts import Ncts, compare, expand_resource, expansion_codes, snomed_version, value_set_refs, version_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-LABELS = {"ncts-copy": "NCTS copy", "exact-copy": "NCTS copy (R3 values match exactly)",
+LABELS = {"ncts-copy": "NCTS copy (named by R3)", "exact-copy": "NCTS copy (R3 values match exactly)",
           "created": "Created (draft)", "near": "Created (draft); nearest NCTS differs",
           "transitive": "NCTS copy (referenced)"}
 
@@ -82,6 +82,7 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         return expansion_codes(exp)
 
     copy_els: dict[str, list] = {}   # output id -> elements using the copy
+    copy_info: dict[str, dict] = {}  # output id -> {"named", "matched" labels, "expanded"}
     rmap, rkind = {}, {}             # element.resource -> output id / provenance kind
 
     def copy(rid, canonical, kind, els, referenced_by=(), expanded=None):
@@ -106,11 +107,19 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
             if out.kinds[res["id"]] == "ncts-copy":
                 kind = "ncts-copy"
         copy_els[res["id"]] = els
+        info = copy_info.setdefault(res["id"], {"named": [], "matched": [], "expanded": None})
+        if rid and kind in ("ncts-copy", "exact-copy"):
+            side = "named" if rkind[rid] == "ncts-copy" else "matched"
+            info[side] += [e.label for e in groups[rid] if e.label not in info[side]]
+        if expanded is not None:
+            info["expanded"] = expanded
+        expanded = info["expanded"]
         out.resources[stem] = res
-        prov = pages.Provenance(kind, canonical, res.get("version"), fetched=today,
+        prov = pages.Provenance(kind, canonical, res.get("version"),
                                 referenced_by=list(referenced_by),
                                 expand_base=expand_base if expanded is not None else None,
-                                expand_version=snomed_version(expanded) if expanded else None)
+                                expand_version=snomed_version(expanded) if expanded else None,
+                                named_by=info["named"], matched_by=info["matched"])
         out.intros[stem] = pages.intro_page(res, els, prov)
         out.kinds[res["id"]] = kind
         return res
@@ -136,7 +145,7 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         res = build_valueset(rid, els, ig, match, cand)
         kind = "near" if match else "created"
         prov = pages.Provenance(kind, cand, found[0].get("version") if found else None,
-                                match=match, fetched=today,
+                                match=match,
                                 ncts_resource=({**found[0], "expansion": expansions[id(found[0])]}
                                                if found and id(found[0]) in expansions
                                                else found[0] if found else None))
@@ -176,7 +185,7 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         if stem:
             out.intros[stem] = pages.intro_page(out.resources[stem], [],
                                                 pages.Provenance("transitive", ref, out.resources[stem].get("version"),
-                                                                 fetched=today, referenced_by=by))
+                                                                 referenced_by=by))
 
     labels = {rid: LABELS[k] for rid, k in rkind.items()}
     run = {"date": today, "nctsBase": config.get("nctsBase", ""), "source_title": config.get("sourceTitle", "")}

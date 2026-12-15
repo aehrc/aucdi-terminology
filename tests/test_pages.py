@@ -13,10 +13,10 @@ def el(**kw):
 
 
 def test_intro_ncts_copy():
-    out = intro_page({"id": "x-1"}, [el()],
-                     Provenance("ncts-copy", NCTS, "1.2.0", fetched="2026-12-15"))
+    out = intro_page({"id": "x-1"}, [el()], Provenance("ncts-copy", NCTS, "1.2.0"))
     assert "## Provenance" in out
-    assert f"Copied unchanged from NCTS `{NCTS}|1.2.0` on 2026-12-15." in out
+    assert f"Copied unchanged from NCTS `{NCTS}|1.2.0`." in out
+    assert "AUCDI Release 3 names this NCTS ValueSet for the element(s) below." in out
     assert "## Used by AUCDI Release 3" in out
     assert "- Problem/Diagnosis · Status (section 4.1, page 12)" in out
 
@@ -30,7 +30,7 @@ def test_intro_near_table():
     m = Match("near", [("http://snomed.info/sct", "2")],
               [("http://snomed.info/sct", "3"), ("http://snomed.info/sct", "4")])
     out = intro_page({"id": "x-1"}, [e],
-                     Provenance("near", NCTS, "1.0", m, "2026-12-15", ncts_resource=ncts_vs))
+                     Provenance("near", NCTS, "1.0", m, ncts_resource=ncts_vs))
     assert "| Code | Display | In R3 | In NCTS |" in out
     assert "| 2 | Beta | yes | no |" in out
     assert "| 3 | Gamma | no | yes |" in out
@@ -41,10 +41,10 @@ def test_intro_near_table():
 def test_intro_intensional_and_others():
     m = Match("intensional", [], [])
     out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=[Code("A", "1")])],
-                     Provenance("near", NCTS, "1", m, "2026-12-15"))
+                     Provenance("near", NCTS, "1", m))
     assert "defined by rules" in out and "manual comparison" in out
-    out = intro_page({"id": "x-1"}, [el()], Provenance("exact-copy", NCTS, "1", fetched="d"))
-    assert "match the NCTS ValueSet exactly" in out
+    out = intro_page({"id": "x-1"}, [el()], Provenance("exact-copy", NCTS, "1"))
+    assert "match this NCTS ValueSet exactly" in out
     out = intro_page({"id": "x-1"}, [el()], Provenance("created"))
     assert "Created for AUCDI Release 3 (draft, for terminologist review)." in out
     out = intro_page({"id": "x-1"}, [el()], Provenance("transitive", referenced_by=["a", "b"]))
@@ -86,7 +86,7 @@ def test_markdown_escaping():
     codes = [Code("A | B", "9")]
     m = Match("near", [("http://snomed.info/sct", "9")], [])
     out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=codes)],
-                     Provenance("near", NCTS, "1", m, "d"))
+                     Provenance("near", NCTS, "1", m))
     assert "A \\| B" in out
 
 
@@ -95,3 +95,23 @@ def test_ncts_displays_read_expansion():
     vs = {"expansion": {"contains": [{"system": "s", "code": "1", "display": "One",
                                       "contains": [{"system": "s", "code": "2", "display": "Two"}]}]}}
     assert _ncts_displays(vs) == {("s", "1"): "One", ("s", "2"): "Two"}
+
+
+def test_intros_carry_no_date():
+    m = Match("near", [("http://snomed.info/sct", "2")], [])
+    e = el(kind="proposed", codes=[Code("B", "2")])
+    for prov in (Provenance("ncts-copy", NCTS, "1"), Provenance("exact-copy", NCTS, "1"),
+                 Provenance("near", NCTS, "1", m)):
+        out = intro_page({"id": "x-1"}, [e], prov)
+        assert " on 20" not in out and "fetched" not in out
+
+
+def test_intro_merged_copy_says_both():
+    a, b = el(element="Severity"), el(element="Status", kind="proposed", codes=[Code("A", "1")])
+    prov = Provenance("ncts-copy", NCTS, "1", named_by=[a.label], matched_by=[b.label],
+                      expand_base="http://onto", expand_version="20261130")
+    out = intro_page({"id": "x-1"}, [a, b], prov).split("## Notes")[0].split("## Used")[0]
+    assert "names this NCTS ValueSet for: Problem/Diagnosis · Severity." in out
+    assert "R3 lists its own values for: Problem/Diagnosis · Status" in out
+    assert "match this NCTS ValueSet exactly" in out
+    assert "http://onto (SNOMED CT-AU 20261130)" in out

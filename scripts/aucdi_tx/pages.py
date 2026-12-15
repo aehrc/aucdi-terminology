@@ -15,11 +15,12 @@ class Provenance:
     ncts_url: str | None = None
     ncts_version: str | None = None
     match: Match | None = None
-    fetched: str | None = None
     referenced_by: list[str] = field(default_factory=list)
     ncts_resource: dict | None = None
     expand_version: str | None = None
     expand_base: str | None = None  # set when matched by expanding the NCTS ValueSet
+    named_by: list[str] = field(default_factory=list)    # copies: elements naming the NCTS ValueSet
+    matched_by: list[str] = field(default_factory=list)  # copies: elements whose values match exactly
 
 
 def _esc(s: str) -> str:
@@ -78,25 +79,35 @@ def _near_table(elements: list[Element], prov: Provenance) -> str:
     return "\n".join(lines)
 
 
+def _expanded(prov: Provenance) -> str:
+    if not prov.expand_base:
+        return ""
+    text = f" Matched by expanding the NCTS ValueSet on {prov.expand_base}"
+    if prov.expand_version:
+        text += f" (SNOMED CT-AU {prov.expand_version})"
+    return text + "."
+
+
 def _provenance(elements: list[Element], prov: Provenance) -> str:
     k = prov.kind
-    ref, date = _ncts_ref(prov), prov.fetched
+    ref = _ncts_ref(prov)
+    if k in ("ncts-copy", "exact-copy") and prov.named_by and prov.matched_by:
+        return (f"Copied unchanged from NCTS {ref}. AUCDI Release 3 names this NCTS ValueSet "
+                f"for: {_esc('; '.join(prov.named_by))}. R3 lists its own values for: "
+                f"{_esc('; '.join(prov.matched_by))}; these match this NCTS ValueSet exactly."
+                + _expanded(prov))
     if k == "ncts-copy":
-        return f"Copied unchanged from NCTS {ref} on {date}."
+        return (f"Copied unchanged from NCTS {ref}. AUCDI Release 3 names this NCTS ValueSet "
+                "for the element(s) below.")
     if k == "exact-copy":
-        text = (f"Copied unchanged from NCTS {ref} on {date}. R3 proposed these values, "
-                "which match the NCTS ValueSet exactly.")
-        if prov.expand_base:
-            text += f" Matched by expanding the NCTS ValueSet on {prov.expand_base}"
-            if prov.expand_version:
-                text += f" (SNOMED CT-AU {prov.expand_version})"
-            text += "."
-        return text
+        return (f"Copied unchanged from NCTS {ref}. R3 lists its own values for the element(s) "
+                "below; they match this NCTS ValueSet exactly, so it is copied instead of "
+                "creating a draft ValueSet." + _expanded(prov))
     if k == "created":
         return "Created for AUCDI Release 3 (draft, for terminologist review)."
     if k == "near":
         head = ("Created for AUCDI Release 3 (draft, for terminologist review). "
-                f"The nearest NCTS candidate is {ref}, fetched {date}.")
+                f"The nearest NCTS candidate is {ref}.")
         return head + "\n\n" + _near_table(elements, prov)
     if k == "transitive":
         names = ", ".join(f"`{r}`" for r in prov.referenced_by)
