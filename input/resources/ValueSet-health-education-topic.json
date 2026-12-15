@@ -1,0 +1,34 @@
+{
+  "resourceType": "ValueSet",
+  "id": "health-education-topic",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/health-education-topic",
+  "version": "0.1.0",
+  "name": "HealthEducationTopic",
+  "title": "Health education Education topic",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Health education \u00b7 Education topic (section 3.18.3, page 97)\n\n* SNOMED CT-AU preferred term: Low FODMAP diet education, guidance and counselling.\n* SNOMED CT-AU preferred term: Education about self management of diabetes.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1308221000168108",
+            "display": "Low FODMAP diet advice"
+          },
+          {
+            "code": "698610002",
+            "display": "Education about self-management of diabetes mellitus"
+          },
+          {
+            "code": "225323000",
+            "display": "Smoking cessation education"
+          }
+        ],
+        "version": "http://snomed.info/sct/32506021000036107"
+      }
+    ]
+  }
+}

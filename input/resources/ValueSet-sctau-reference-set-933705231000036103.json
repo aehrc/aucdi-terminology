@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "id": "sctau-reference-set-933705231000036103",
+  "url": "https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933705231000036103",
+  "version": "20261130",
+  "name": "sctau-reference-set-933705231000036103",
+  "title": "Blood pressure body position reference set",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-11-30",
+  "publisher": "Australian Digital Health Agency",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "email",
+          "value": "help@digitalhealth.gov.au"
+        }
+      ]
+    }
+  ],
+  "description": "Terminology is provided to record an individuals body position at the time of blood pressure measurement. This reference set is applicable for use in the 'Body position' data element, within the Blood pressure data group from the AUCDI specification as part of the Sparked Accelerator program.",
+  "copyright": "Copyright 2019 Australian Digital Health Agency. This content contains information which is protected by copyright. All Rights Reserved. No part of this work may be reproduced or used in any form or by any means - graphic, electronic, or mechanical, including photocopying, recording, taping, or information storage and retrieval systems - without the permission of the Australian Digital Health Agency.",
+  "compose": {
+    "include": [
+      {
+        "valueSet": [
+          "http://snomed.info/sct/32506021000036107?fhir_vs=refset/933705231000036103"
+        ]
+      }
+    ]
+  }
+}

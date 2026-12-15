@@ -1,0 +1,37 @@
+{
+  "resourceType": "ValueSet",
+  "id": "vaccination-sequence",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/vaccination-sequence",
+  "version": "0.1.0",
+  "name": "VaccinationSequence",
+  "title": "Vaccination Sequence",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Vaccination \u00b7 Sequence (section 3.44.3, page 226)\n\n* R3 allows this data element to be a CodeableConcept, a positive integer or a string; the examples are kept as text values.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/ncdhc-dose-sequence-number-1`: only in R3: none; only in NCTS: http://snomed.info/sct|255216001, http://snomed.info/sct|70905002, http://snomed.info/sct|81170007",
+  "compose": {
+    "include": [
+      {
+        "system": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+        "concept": [
+          {
+            "code": "vaccination-sequence-second",
+            "display": "Second"
+          },
+          {
+            "code": "vaccination-sequence-booster",
+            "display": "Booster"
+          },
+          {
+            "code": "vaccination-sequence-2",
+            "display": "2"
+          },
+          {
+            "code": "vaccination-sequence-2-of-3",
+            "display": "2 of 3"
+          }
+        ]
+      }
+    ]
+  }
+}

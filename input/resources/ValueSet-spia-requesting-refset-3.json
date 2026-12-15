@@ -1,0 +1,56 @@
+{
+  "resourceType": "ValueSet",
+  "id": "spia-requesting-refset-3",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/tools/StructureDefinition/web-source",
+      "valueUrl": "https://api.healthterminologies.gov.au/integration/R4/fhir/ValueSet/spia-requesting-refset-3"
+    }
+  ],
+  "url": "https://www.rcpa.edu.au/fhir/ValueSet/spia-requesting-refset-3",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:1.2.36.1.2001.1004.300.100.1000"
+    }
+  ],
+  "version": "3.4.1",
+  "name": "spia-requesting-refset",
+  "title": "RCPA - SPIA Requesting Pathology Terminology Reference Set",
+  "status": "active",
+  "experimental": false,
+  "date": "2025-09-30",
+  "publisher": "Australian Digital Health Agency",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "email",
+          "value": "help@digitalhealth.gov.au"
+        }
+      ]
+    }
+  ],
+  "description": "Standard codes for use in requesting pathology tests in Australia. Content is derived from the RCPA Standardised Pathology Informatics in Australia (SPIA) Guidelines (https://www.rcpa.edu.au/Library/Practising-Pathology/PTIS/SPIA-Terminology-Reference).",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "AU",
+          "display": "Australia"
+        }
+      ]
+    }
+  ],
+  "copyright": "Copyright \u00a9 2017 - 2025 RCPA. All rights reserved.\n\nThis material contains information which is protected by copyright. You may download, display, print and reproduce any material for your personal, non-commercial use or use within your organisation subject to the following terms and conditions:\n\n1. The material may not be copied, reproduced, communicated or displayed, in whole or in part, for profit or commercial gain.\n2. Any copy, reproduction or communication must include this RCPA copyright notice in full.\n3. No changes may be made to the wording of the Standards and Guidelines, terminology reference sets and information models including commentary, tables or diagrams. Excerpts from the Standards and Guidelines, terminology reference sets and information models may be used. References and acknowledgments must be maintained in any reproduction or copy in full or part of the material.\n\nApart from any use as permitted under the Copyright Act 1968 or as set out above, all other rights are reserved. Requests and inquiries concerning reproduction and rights should be addressed to RCPA, 207 Albion St, Surry Hills, NSW 2010, Australia.\n\nThis resource includes SNOMED Clinical Terms\u2122 (SNOMED CT\u00ae) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT\u00ae, was originally created by The College of American Pathologists. \u201cSNOMED\u201d and \u201cSNOMED CT\u201d are registered trademarks of the IHTSDO. The rights to use and implement or implementation of SNOMED CT content are limited to the extent it is necessary to allow for the end use of this material. No further rights are granted in respect of the International Release and no further use of any SNOMED CT content by any other party is permitted.",
+  "compose": {
+    "include": [
+      {
+        "valueSet": [
+          "http://snomed.info/sct/32506021000036107?fhir_vs=refset/1072351000168102"
+        ]
+      }
+    ]
+  }
+}

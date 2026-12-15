@@ -1,0 +1,54 @@
+{
+  "resourceType": "ValueSet",
+  "id": "psychosocial-therapy-type",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/psychosocial-therapy-type",
+  "version": "0.1.0",
+  "name": "PsychosocialTherapyType",
+  "title": "Psychosocial therapy Therapy type",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Psychosocial therapy \u00b7 Therapy type (section 3.36.3, page 186)",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1037611000168108",
+            "display": "Mindfulness-based cognitive therapy"
+          },
+          {
+            "code": "405780009",
+            "display": "Dialectical behaviour therapy"
+          },
+          {
+            "code": "228574008",
+            "display": "Assertiveness training"
+          },
+          {
+            "code": "702471009",
+            "display": "Functional family therapy"
+          },
+          {
+            "code": "171006007",
+            "display": "Grieving counselling"
+          },
+          {
+            "code": "24172008",
+            "display": "Crisis intervention"
+          },
+          {
+            "code": "21065008",
+            "display": "Music therapy"
+          },
+          {
+            "code": "228559006",
+            "display": "Social skills training"
+          }
+        ],
+        "version": "http://snomed.info/sct/32506021000036107"
+      }
+    ]
+  }
+}

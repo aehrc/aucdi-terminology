@@ -1,0 +1,59 @@
+{
+  "resourceType": "ValueSet",
+  "id": "tobacco-smoking-type",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/tobacco-smoking-type",
+  "version": "0.1.0",
+  "name": "TobaccoSmokingType",
+  "title": "Tobacco smoking summary Per type: Type",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Tobacco smoking summary \u00b7 Per type: Type (section 3.42.3, page 218)\n\n* SNOMED CT-AU preferred term: Smoking pipe.\n* R3's text examples end with list punctuation ('Roll-your-own cigarettes,', 'Kreteks, or', 'Waterpipe (\u2026, etc).'), which is left out of the values.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933893201000036105`: only in R3: none; only in NCTS: http://snomed.info/sct|722495000",
+  "compose": {
+    "include": [
+      {
+        "system": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+        "concept": [
+          {
+            "code": "tobacco-smoking-type-roll-your-own-cigarettes",
+            "display": "Roll-your-own cigarettes"
+          },
+          {
+            "code": "tobacco-smoking-type-cigarillos",
+            "display": "Cigarillos"
+          },
+          {
+            "code": "tobacco-smoking-type-bidis",
+            "display": "Bidis"
+          },
+          {
+            "code": "tobacco-smoking-type-kreteks",
+            "display": "Kreteks"
+          },
+          {
+            "code": "tobacco-smoking-type-waterpipe-includes-hookah-shisha-bong-narguileh-hubble-bubble-etc",
+            "display": "Waterpipe (includes hookah, shisha, bong, narguileh, hubble-bubble, etc)"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "722496004",
+            "display": "Cigarette"
+          },
+          {
+            "code": "722497008",
+            "display": "Cigar"
+          },
+          {
+            "code": "35001000087102",
+            "display": "Smoking Pipe"
+          }
+        ],
+        "version": "http://snomed.info/sct/32506021000036107"
+      }
+    ]
+  }
+}

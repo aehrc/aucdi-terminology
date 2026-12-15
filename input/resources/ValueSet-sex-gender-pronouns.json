@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "id": "sex-gender-pronouns",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/sex-gender-pronouns",
+  "version": "0.1.0",
+  "name": "SexGenderPronouns",
+  "title": "Sex and gender summary Pronoun/s",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Sex and gender summary \u00b7 Pronoun/s (section 3.40.3, page 208)\n\n* R3's examples end with list punctuation ('she/her/hers/herself;', 'they/them/their/theirs/themselves; or'), which is left out of the values. The third example, 'xe/xem/xyr, ze/hir/hirs, and ey/em/eir', names three groups of pronouns and is kept as one value as printed.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1`: only in R3: none; only in NCTS: http://loinc.org|LA29518-0, http://loinc.org|LA29519-8, http://loinc.org|LA29520-6, http://terminology.hl7.org/CodeSystem/data-absent-reason|asked-declined, http://terminology.hl7.org/CodeSystem/data-absent-reason|asked-unknown, http://terminology.hl7.org/CodeSystem/data-absent-reason|not-asked, http://terminology.hl7.org/CodeSystem/data-absent-reason|unknown",
+  "compose": {
+    "include": [
+      {
+        "system": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+        "concept": [
+          {
+            "code": "sex-gender-pronouns-she-her-hers-herself",
+            "display": "she/her/hers/herself"
+          },
+          {
+            "code": "sex-gender-pronouns-they-them-their-theirs-themselves",
+            "display": "they/them/their/theirs/themselves"
+          },
+          {
+            "code": "sex-gender-pronouns-xe-xem-xyr-ze-hir-hirs-and-ey-em-eir",
+            "display": "xe/xem/xyr, ze/hir/hirs, and ey/em/eir"
+          }
+        ]
+      }
+    ]
+  }
+}

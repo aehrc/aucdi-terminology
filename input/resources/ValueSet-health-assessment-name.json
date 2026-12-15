@@ -1,0 +1,70 @@
+{
+  "resourceType": "ValueSet",
+  "id": "health-assessment-name",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/health-assessment-name",
+  "version": "0.1.0",
+  "name": "HealthAssessmentName",
+  "title": "Health assessment Assessment name",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Health assessment \u00b7 Assessment name (section 3.17.3, page 93)\n\n* SNOMED CT-AU preferred term: Alcohol use disorders identification test.\n* SNOMED CT-AU preferred term: Edinburgh postnatal depression scale.\n* SNOMED CT-AU preferred term: Adverse Childhood Experience questionnaire.\n* SNOMED CT-AU preferred term: Type 1 hypersensitivity skin test.\n* SNOMED CT-AU preferred term: Review of medicine.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933823411000036102`: only in R3: http://snomed.info/sct|103737001, http://snomed.info/sct|1538921000168108, http://snomed.info/sct|182770003, http://snomed.info/sct|182836005, http://snomed.info/sct|252515007, http://snomed.info/sct|404932006, http://snomed.info/sct|427247008, http://snomed.info/sct|852831000000108; only in NCTS: http://snomed.info/sct|1003471000, http://snomed.info/sct|1003686001, http://snomed.info/sct|1024441000168103, http://snomed.info/sct|1024451000168101, http://snomed.info/sct|1024461000168104, http://snomed.info/sct|1024471000168105, http://snomed.info/sct|1024481000168108, http://snomed.info/sct|1024491000168106, http://snomed.info/sct|1024501000168104, http://snomed.info/sct|1024511000168101, http://snomed.info/sct|1024521000168108, http://snomed.info/sct|1024591000168105, http://snomed.info/sct|1024601000168103, http://snomed.info/sct|1027681000168104, http://snomed.info/sct|1027691000168101, http://snomed.info/sct|1027701000168101, http://snomed.info/sct|1031401000124103, http://snomed.info/sct|1031411000124100, http://snomed.info/sct|1031421000124108, http://snomed.info/sct|1032991000168105 and 1415 more (see the introduction page)",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "273265007",
+            "display": "AUDIT - Alcohol use disorders identification test"
+          },
+          {
+            "code": "273441006",
+            "display": "Edinburgh postnatal depression scale (assessment scale)"
+          },
+          {
+            "code": "715816003",
+            "display": "ACE (Adverse Childhood Experience) questionnaire"
+          },
+          {
+            "code": "273617000",
+            "display": "Mini-mental state examination"
+          },
+          {
+            "code": "404932006",
+            "display": "Timed up and go mobility test"
+          },
+          {
+            "code": "427247008",
+            "display": "Hearing assessment"
+          },
+          {
+            "code": "252515007",
+            "display": "Allergy skin test"
+          },
+          {
+            "code": "1538921000168108",
+            "display": "Aged care assessment"
+          },
+          {
+            "code": "182770003",
+            "display": "Pre-anaesthetic assessment"
+          },
+          {
+            "code": "182836005",
+            "display": "Medication review"
+          },
+          {
+            "code": "852831000000108",
+            "display": "Assessment of medical fitness to drive"
+          },
+          {
+            "code": "103737001",
+            "display": "Pre-employment medical examination"
+          }
+        ],
+        "version": "http://snomed.info/sct/32506021000036107"
+      }
+    ]
+  }
+}

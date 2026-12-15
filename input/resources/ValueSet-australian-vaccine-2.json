@@ -1,0 +1,53 @@
+{
+  "resourceType": "ValueSet",
+  "id": "australian-vaccine-2",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/tools/StructureDefinition/web-source",
+      "valueUrl": "https://api.healthterminologies.gov.au/integration/R4/fhir/ValueSet/australian-vaccine-2"
+    }
+  ],
+  "url": "https://healthterminologies.gov.au/fhir/ValueSet/australian-vaccine-2",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:1.2.36.1.2001.1004.201.10064"
+    }
+  ],
+  "version": "2.0.1",
+  "name": "AustralianVaccine",
+  "title": "Australian Vaccine",
+  "status": "active",
+  "experimental": false,
+  "date": "2020-05-31",
+  "publisher": "Australian Digital Health Agency",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "email",
+          "value": "help@digitalhealth.gov.au"
+        }
+      ]
+    }
+  ],
+  "description": "The Australian Vaccine value set includes all Australian Medicines Terminology vaccine product concepts and Australian Immunisation Register vaccine codes that are available for recording a vaccine product.",
+  "copyright": "Copyright \u00a9 2018 Australian Digital Health Agency - All rights reserved. Except for the material identified below, this content is licensed under a Creative Commons Attribution 4.0 International License. See https://creativecommons.org/licenses/by/4.0/. \n\nThis resource includes SNOMED Clinical Terms\u2122 (SNOMED CT\u00ae) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT\u00ae, was originally created by The College of American Pathologists. \u201cSNOMED\u201d and \u201cSNOMED CT\u201d are registered trademarks of the IHTSDO. \n\nThe rights to use and implement or implementation of SNOMED CT content are limited to the extent it is necessary to allow for the end use of this material.  No further rights are granted in respect of the International Release and no further use of any SNOMED CT content by any other party is permitted. \n\nThis resource also includes material from the \u2018Australian Immunisation Register Vaccine Code Formats last updated: 17 September 2018 \u2019 \u00a9 Commonwealth of Australia, represented by the Department of Human Services https://www.humanservices.gov.au/organisations/health-professionals/enablers/air-vaccine-code-formats. Licensed under https://creativecommons.org/licenses/by/3.0/au).  \n\nAll copies of this resource must include this copyright statement and all information contained in this statement.",
+  "compose": {
+    "include": [
+      {
+        "system": "https://www.humanservices.gov.au/organisations/health-professionals/enablers/air-vaccine-code-formats"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "filter": [
+          {
+            "property": "constraint",
+            "op": "=",
+            "value": "^1156291000168106|Vaccine reference set|"
+          }
+        ]
+      }
+    ]
+  }
+}

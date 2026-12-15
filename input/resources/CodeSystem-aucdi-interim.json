@@ -1,0 +1,296 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "aucdi-interim",
+  "url": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+  "version": "0.1.0",
+  "name": "AucdiInterim",
+  "title": "AUCDI interim codes",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Interim codes for AUCDI Release 3 values that have no SNOMED CT code yet. Draft for terminologist review.",
+  "content": "complete",
+  "caseSensitive": true,
+  "concept": [
+    {
+      "code": "billing-guidance-dva",
+      "display": "DVA"
+    },
+    {
+      "code": "billing-guidance-medicare",
+      "display": "Medicare"
+    },
+    {
+      "code": "billing-guidance-private",
+      "display": "Private"
+    },
+    {
+      "code": "billing-guidance-private-health-insurance",
+      "display": "Private health insurance"
+    },
+    {
+      "code": "functional-ability-activity-name-attend-the-theatre",
+      "display": "Attend the theatre"
+    },
+    {
+      "code": "functional-ability-activity-name-attending-school",
+      "display": "Attending school"
+    },
+    {
+      "code": "functional-ability-activity-name-brushing-teeth",
+      "display": "Brushing teeth"
+    },
+    {
+      "code": "functional-ability-activity-name-join-a-club",
+      "display": "Join a club"
+    },
+    {
+      "code": "functional-ability-activity-name-maintaining-a-job",
+      "display": "Maintaining a job"
+    },
+    {
+      "code": "functional-ability-activity-name-menstrual-care",
+      "display": "Menstrual care"
+    },
+    {
+      "code": "functional-ability-activity-name-play-sport",
+      "display": "Play sport"
+    },
+    {
+      "code": "functional-ability-activity-name-putting-on-shoes",
+      "display": "Putting on shoes"
+    },
+    {
+      "code": "functional-ability-activity-name-rolling-over-in-bed",
+      "display": "Rolling over in bed"
+    },
+    {
+      "code": "functional-ability-activity-name-seeking-a-job",
+      "display": "Seeking a job"
+    },
+    {
+      "code": "functional-ability-activity-name-transferring-from-bed-to-chair",
+      "display": "Transferring from bed to chair"
+    },
+    {
+      "code": "functional-ability-activity-name-using-public-transport",
+      "display": "Using public transport"
+    },
+    {
+      "code": "functional-ability-activity-name-washing-clothes",
+      "display": "Washing clothes"
+    },
+    {
+      "code": "functional-ability-activity-name-withdraw-money-from-an-atm",
+      "display": "Withdraw money from an ATM"
+    },
+    {
+      "code": "functional-ability-difficulty-mild-difficulty",
+      "display": "Mild difficulty"
+    },
+    {
+      "code": "functional-ability-difficulty-moderate-difficulty",
+      "display": "Moderate difficulty"
+    },
+    {
+      "code": "functional-ability-difficulty-no-difficulty",
+      "display": "No difficulty"
+    },
+    {
+      "code": "functional-ability-difficulty-severe-difficulty",
+      "display": "Severe difficulty"
+    },
+    {
+      "code": "goal-initiator-role-clinician",
+      "display": "Clinician"
+    },
+    {
+      "code": "goal-initiator-role-consumer",
+      "display": "Consumer"
+    },
+    {
+      "code": "goal-name-hba1c-less-than-7-5",
+      "display": "HbA1c less than 7.5"
+    },
+    {
+      "code": "goal-name-improve-diabetes-control",
+      "display": "Improve diabetes control"
+    },
+    {
+      "code": "goal-name-lose-10kg-before-the-wedding",
+      "display": "\u201cLose 10kg before the wedding\u201d"
+    },
+    {
+      "code": "goal-name-reduce-blood-pressure-to-125-85",
+      "display": "Reduce blood pressure to 125/85"
+    },
+    {
+      "code": "goal-name-travel-to-london-to-visit-son",
+      "display": "\u201cTravel to London to visit son\u201d"
+    },
+    {
+      "code": "goal-outcome-able-to-walk-10m-unassisted",
+      "display": "Able to walk 10m unassisted"
+    },
+    {
+      "code": "goal-outcome-target-blood-pressure-achieved",
+      "display": "Target blood pressure achieved"
+    },
+    {
+      "code": "goal-outcome-target-weight-achieved",
+      "display": "Target weight achieved"
+    },
+    {
+      "code": "health-issue-name-can-t-walk-the-length-of-the-driveway",
+      "display": "Can\u2019t walk the length of the driveway"
+    },
+    {
+      "code": "health-issue-name-financial-strain",
+      "display": "Financial strain"
+    },
+    {
+      "code": "health-issue-name-need-to-sleep-upright-in-a-chair-to-prevent-reflux",
+      "display": "Need to sleep upright in a chair to prevent reflux"
+    },
+    {
+      "code": "health-issue-name-partner-is-undergoing-chemotherapy",
+      "display": "Partner is undergoing chemotherapy"
+    },
+    {
+      "code": "implanted-device-type-name-aneurysm-clip",
+      "display": "Aneurysm clip"
+    },
+    {
+      "code": "implanted-device-type-name-bone-fixation-devices-such-as-screws-or-plates",
+      "display": "Bone fixation devices such as screws or plates"
+    },
+    {
+      "code": "implanted-device-type-name-breast-implant",
+      "display": "Breast implant"
+    },
+    {
+      "code": "implanted-device-type-name-cardiac-pacemaker-device",
+      "display": "Cardiac pacemaker, device"
+    },
+    {
+      "code": "implanted-device-type-name-central-intravenous-catheter",
+      "display": "Central intravenous catheter"
+    },
+    {
+      "code": "implanted-device-type-name-cochlear-implant",
+      "display": "Cochlear implant"
+    },
+    {
+      "code": "implanted-device-type-name-coronary-stent",
+      "display": "Coronary stent"
+    },
+    {
+      "code": "implanted-device-type-name-deep-brain-electrical-stimulation-system-lead",
+      "display": "Deep brain electrical stimulation system lead"
+    },
+    {
+      "code": "implanted-device-type-name-deep-brain-electrical-stimulation-system-pulse-generator",
+      "display": "Deep brain electrical stimulation system pulse generator"
+    },
+    {
+      "code": "implanted-device-type-name-femoral-head-prosthesis",
+      "display": "Femoral head prosthesis"
+    },
+    {
+      "code": "implanted-device-type-name-implantable-cardioverter-defibrillator",
+      "display": "Implantable cardioverter defibrillator"
+    },
+    {
+      "code": "implanted-device-type-name-spinal-cord-stimulator",
+      "display": "Spinal cord stimulator"
+    },
+    {
+      "code": "implanted-device-type-name-vascular-stent",
+      "display": "Vascular stent"
+    },
+    {
+      "code": "lmp-certainty-certain",
+      "display": "Certain"
+    },
+    {
+      "code": "lmp-certainty-uncertain",
+      "display": "Uncertain"
+    },
+    {
+      "code": "physical-assistance-type-toileting",
+      "display": "Toileting"
+    },
+    {
+      "code": "physical-assistance-type-transfer-from-wheelchair-to-car",
+      "display": "Transfer from wheelchair to car"
+    },
+    {
+      "code": "physical-assistance-type-use-of-a-communication-device",
+      "display": "Use of a communication device"
+    },
+    {
+      "code": "physical-assistance-type-washing-hair",
+      "display": "Washing hair"
+    },
+    {
+      "code": "sex-gender-pronouns-she-her-hers-herself",
+      "display": "she/her/hers/herself"
+    },
+    {
+      "code": "sex-gender-pronouns-they-them-their-theirs-themselves",
+      "display": "they/them/their/theirs/themselves"
+    },
+    {
+      "code": "sex-gender-pronouns-xe-xem-xyr-ze-hir-hirs-and-ey-em-eir",
+      "display": "xe/xem/xyr, ze/hir/hirs, and ey/em/eir"
+    },
+    {
+      "code": "substance-use-overall-status-current-drug-user",
+      "display": "Current drug-user"
+    },
+    {
+      "code": "substance-use-overall-status-former-user-of-substance",
+      "display": "Former user of substance"
+    },
+    {
+      "code": "substance-use-overall-status-lifetime-non-user-of-substance",
+      "display": "Lifetime non-user of substance"
+    },
+    {
+      "code": "tobacco-smoking-type-bidis",
+      "display": "Bidis"
+    },
+    {
+      "code": "tobacco-smoking-type-cigarillos",
+      "display": "Cigarillos"
+    },
+    {
+      "code": "tobacco-smoking-type-kreteks",
+      "display": "Kreteks"
+    },
+    {
+      "code": "tobacco-smoking-type-roll-your-own-cigarettes",
+      "display": "Roll-your-own cigarettes"
+    },
+    {
+      "code": "tobacco-smoking-type-waterpipe-includes-hookah-shisha-bong-narguileh-hubble-bubble-etc",
+      "display": "Waterpipe (includes hookah, shisha, bong, narguileh, hubble-bubble, etc)"
+    },
+    {
+      "code": "vaccination-sequence-2",
+      "display": "2"
+    },
+    {
+      "code": "vaccination-sequence-2-of-3",
+      "display": "2 of 3"
+    },
+    {
+      "code": "vaccination-sequence-booster",
+      "display": "Booster"
+    },
+    {
+      "code": "vaccination-sequence-second",
+      "display": "Second"
+    }
+  ]
+}

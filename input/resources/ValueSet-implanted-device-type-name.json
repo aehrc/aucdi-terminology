@@ -1,0 +1,73 @@
+{
+  "resourceType": "ValueSet",
+  "id": "implanted-device-type-name",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/implanted-device-type-name",
+  "version": "0.1.0",
+  "name": "ImplantedDeviceTypeName",
+  "title": "Implanted medical device summary Device type name",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Implanted medical device summary \u00b7 Device type name (section 3.21.3, page 109)\n\n* R3 prints 304120007|Cardiac pacemaker, device| and 468063009|Vascular stent|, but in SNOMED CT-AU these codes are 304120007 |Total hip replacement prosthesis| and 468063009 |Coated femoral stem prosthesis, modular|. The two values are kept as text only so that the ValueSet does not carry the wrong concepts.\n* R3 prints 467259007|Implantable cardioverter defibrillator|, 304120005|Cochlear implant| and 257256004|Breast implant|. These codes are not SNOMED CT concepts (not found in SNOMED CT-AU or the International Edition), so the three values are kept as text only.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+        "concept": [
+          {
+            "code": "implanted-device-type-name-aneurysm-clip",
+            "display": "Aneurysm clip"
+          },
+          {
+            "code": "implanted-device-type-name-femoral-head-prosthesis",
+            "display": "Femoral head prosthesis"
+          },
+          {
+            "code": "implanted-device-type-name-coronary-stent",
+            "display": "Coronary stent"
+          },
+          {
+            "code": "implanted-device-type-name-bone-fixation-devices-such-as-screws-or-plates",
+            "display": "Bone fixation devices such as screws or plates"
+          },
+          {
+            "code": "implanted-device-type-name-spinal-cord-stimulator",
+            "display": "Spinal cord stimulator"
+          },
+          {
+            "code": "implanted-device-type-name-deep-brain-electrical-stimulation-system-lead",
+            "display": "Deep brain electrical stimulation system lead"
+          },
+          {
+            "code": "implanted-device-type-name-deep-brain-electrical-stimulation-system-pulse-generator",
+            "display": "Deep brain electrical stimulation system pulse generator"
+          },
+          {
+            "code": "implanted-device-type-name-central-intravenous-catheter",
+            "display": "Central intravenous catheter"
+          },
+          {
+            "code": "implanted-device-type-name-cardiac-pacemaker-device",
+            "display": "Cardiac pacemaker, device"
+          },
+          {
+            "code": "implanted-device-type-name-implantable-cardioverter-defibrillator",
+            "display": "Implantable cardioverter defibrillator"
+          },
+          {
+            "code": "implanted-device-type-name-vascular-stent",
+            "display": "Vascular stent"
+          },
+          {
+            "code": "implanted-device-type-name-cochlear-implant",
+            "display": "Cochlear implant"
+          },
+          {
+            "code": "implanted-device-type-name-breast-implant",
+            "display": "Breast implant"
+          }
+        ]
+      }
+    ]
+  }
+}

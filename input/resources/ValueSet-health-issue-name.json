@@ -1,0 +1,59 @@
+{
+  "resourceType": "ValueSet",
+  "id": "health-issue-name",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/health-issue-name",
+  "version": "0.1.0",
+  "name": "HealthIssueName",
+  "title": "Health issue Issue name",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Health issue \u00b7 Issue name (section 3.19.3, page 101)",
+  "compose": {
+    "include": [
+      {
+        "system": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+        "concept": [
+          {
+            "code": "health-issue-name-financial-strain",
+            "display": "Financial strain"
+          },
+          {
+            "code": "health-issue-name-can-t-walk-the-length-of-the-driveway",
+            "display": "Can\u2019t walk the length of the driveway"
+          },
+          {
+            "code": "health-issue-name-need-to-sleep-upright-in-a-chair-to-prevent-reflux",
+            "display": "Need to sleep upright in a chair to prevent reflux"
+          },
+          {
+            "code": "health-issue-name-partner-is-undergoing-chemotherapy",
+            "display": "Partner is undergoing chemotherapy"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "315018008",
+            "display": "Dizzy spells"
+          },
+          {
+            "code": "36163009",
+            "display": "Night pain"
+          },
+          {
+            "code": "301345002",
+            "display": "Difficulty sleeping"
+          },
+          {
+            "code": "15936461000119100",
+            "display": "Stressful work schedule"
+          }
+        ],
+        "version": "http://snomed.info/sct/32506021000036107"
+      }
+    ]
+  }
+}

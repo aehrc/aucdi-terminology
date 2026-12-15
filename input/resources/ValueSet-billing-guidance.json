@@ -1,0 +1,37 @@
+{
+  "resourceType": "ValueSet",
+  "id": "billing-guidance",
+  "url": "http://aucdi.au/fhir/terminology/ValueSet/billing-guidance",
+  "version": "0.1.0",
+  "name": "BillingGuidance",
+  "title": "Medical imaging request Billing guidance",
+  "status": "draft",
+  "experimental": false,
+  "publisher": "HL7 Australia",
+  "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Medical imaging request \u00b7 Billing guidance (section 3.27.3, page 141); Pathology test request \u00b7 Billing guidance (section 3.30.3, page 160); Service request \u00b7 Billing guidance (section 3.39.3, page 202)",
+  "compose": {
+    "include": [
+      {
+        "system": "http://aucdi.au/fhir/terminology/CodeSystem/aucdi-interim",
+        "concept": [
+          {
+            "code": "billing-guidance-private",
+            "display": "Private"
+          },
+          {
+            "code": "billing-guidance-medicare",
+            "display": "Medicare"
+          },
+          {
+            "code": "billing-guidance-dva",
+            "display": "DVA"
+          },
+          {
+            "code": "billing-guidance-private-health-insurance",
+            "display": "Private health insurance"
+          }
+        ]
+      }
+    ]
+  }
+}
