@@ -207,7 +207,9 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
                                                                  referenced_by=by))
 
     labels = {rid: LABELS[k] for rid, k in rkind.items()}
-    run = {"date": today, "nctsBase": config.get("nctsBase", ""), "source_title": config.get("sourceTitle", "")}
+    run = {"date": today, "nctsBase": config.get("nctsBase", ""), "source_title": config.get("sourceTitle", ""),
+           "expandBase": expand_base,
+           "snomedVersion": ", ".join(sorted({v for v in map(snomed_version, expansions.values()) if v}))}
     out.coverage = pages.coverage_page(elements, labels, run, rmap)
     trans = [(rid, r) for rid, k in out.kinds.items() if k == "transitive"
              for r in [out.resources[f"ValueSet-{rid}"]]]

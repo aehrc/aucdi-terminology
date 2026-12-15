@@ -66,17 +66,26 @@ def test_intro_quotes_r3_text():
 
 def test_coverage_lists_none_elements():
     els = [el(), el(element="Other", kind="none", resource=None, ncts=None,
-                    reason="No value set proposed")]
-    out = coverage_page(els, {"x-1": "ncts-copy"},
-                        {"date": "2026-12-15", "nctsBase": "https://tx/fhir", "source_title": "R3 doc"})
-    assert "| Data group | Element | R3 says | Resource | Outcome |" in out
-    assert "[x-1](ValueSet-x-1.html)" in out and "ncts-copy" in out
-    assert "No value set proposed" in out
+                    reason="No value set proposed"),
+           el(element="Third", kind="examples", resource="y", ncts=None, codes=[Code("A", "1")])]
+    run = {"date": "2026-12-15", "nctsBase": "https://tx/fhir", "source_title": "R3 doc",
+           "expandBase": "https://onto/fhir", "snomedVersion": "20261130"}
+    out = coverage_page(els, {"x-1": "NCTS copy (named by R3)", "y": "Created (draft)"}, run)
+    assert "| Data group | Element | R3 kind | Section | Page | Resource | Outcome |" in out
+    assert "| Problem/Diagnosis | Status | NCTS recommended | 4.1 | 12 | [x-1](ValueSet-x-1.html) | NCTS copy (named by R3) |" in out
+    assert "| Problem/Diagnosis | Other | no agreed terminology | 4.1 | 12 | — | No value set proposed |" in out
+    assert "| examples |" in out
+    assert "Status of the problem." not in out
+    assert "- NCTS copy (named by R3): 1" in out and "- Created (draft): 1" in out
+    assert "- No ValueSet: 1" in out
     assert "2026-12-15" in out and "https://tx/fhir" in out and "R3 doc" in out
+    assert "- Expansion server: https://onto/fhir" in out
+    assert "- SNOMED CT-AU version used in expansions: 20261130" in out
 
 
 def test_coverage_missing_outcome_dash():
     out = coverage_page([el()], {}, {"date": "d", "nctsBase": "b", "source_title": "s"})
+    assert "- Expansion server: none" in out
     assert "| — |" in out
 
 

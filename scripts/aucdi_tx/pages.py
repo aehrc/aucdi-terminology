@@ -184,23 +184,36 @@ def interim_page(cs: dict, groups: dict[str, list[Element]], titles: dict[str, s
     return "\n".join(out)
 
 
+KIND_LABELS = {"ncts": "NCTS recommended", "proposed": "proposed", "examples": "examples",
+               "none": "no agreed terminology"}
+NO_VALUESET = "No ValueSet"
+
+
 def coverage_page(elements: list[Element], outcome_by_resource: dict[str, str],
                   run: dict, stems: dict[str, str] | None = None) -> str:
-    out = ["| Data group | Element | R3 says | Resource | Outcome |",
-           "| --- | --- | --- | --- | --- |"]
+    rows, counts = [], {}
     for e in elements:
         if e.kind == "none" or not e.resource:
-            res, outcome = "—", md_cell(e.reason or "")
+            res, outcome, label = "—", md_cell(e.reason or ""), NO_VALUESET
         else:
             res = f"[{md_cell(e.resource)}](ValueSet-{(stems or {}).get(e.resource, e.resource)}.html)"
-            outcome = md_cell(outcome_by_resource.get(e.resource, "—"))
-        out.append(f"| {md_cell(e.group)} | {md_cell(e.element)} | {md_cell(e.text)} "
-                   f"| {res} | {outcome} |")
+            label = outcome_by_resource.get(e.resource, "—")
+            outcome = md_cell(label)
+        counts[label] = counts.get(label, 0) + 1
+        rows.append(f"| {md_cell(e.group)} | {md_cell(e.element)} | {KIND_LABELS.get(e.kind, e.kind)} "
+                    f"| {md_cell(e.section)} | {e.page} | {res} | {outcome} |")
+    out = ["## Outcomes", "", "Number of R3 data elements with each outcome:", ""]
+    out += [f"- {md_cell(k)}: {n}" for k, n in sorted(counts.items())]
+    out += ["", "## Data elements", "",
+            "| Data group | Element | R3 kind | Section | Page | Resource | Outcome |",
+            "| --- | --- | --- | --- | --- | --- | --- |"] + rows
     out += ["", "## Run details", "",
             f"- Date: {run['date']}",
             f"- NCTS server: {run['nctsBase']}",
+            f"- Expansion server: {run.get('expandBase') or 'none'}",
+            f"- SNOMED CT-AU version used in expansions: {run.get('snomedVersion') or 'none'}",
             f"- Source: {run['source_title']}"]
     if any(c.code is None for e in elements for c in e.codes):
-        out += ["", f"Values without a SNOMED CT code are held in the "
-                    f"[interim CodeSystem]({INTERIM_PAGE})."]
+        out += ["", "Values R3 prints as text only, or with codes that are not valid concepts, "
+                    f"are held in the [interim CodeSystem]({INTERIM_PAGE})."]
     return "\n".join(out) + "\n"
