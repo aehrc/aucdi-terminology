@@ -154,3 +154,32 @@ def test_pull_removes_stale_outputs(tmp_path):
     assert (root / "input/resources/ValueSet-severity-1.json").exists()
     assert (root / "input/intro-notes/ValueSet-severity-1-intro.md").exists()
     assert (root / "input/pagecontent/coverage.md").exists()
+
+
+def test_exact_copy_with_different_id_links_to_ncts_stem():
+    store = [vs("ncts-status", ["55561003", "73425007"])]
+    out = plan([status(NC + "ncts-status")], ncts_for(store), CONFIG, IG, "d")
+    assert not out.errors
+    assert "ValueSet-ncts-status" in out.resources and "ValueSet-problem-status" not in out.resources
+    assert "(ValueSet-ncts-status.html)" in out.coverage
+    assert "ValueSet-problem-status.html" not in out.coverage
+
+
+def test_ncts_and_proposed_sharing_one_copy_merge():
+    store = [vs("severity-1", ["55561003", "73425007"])]
+    p = status(NC + "severity-1")
+    out = plan([severity(), p], ncts_for(store), CONFIG, IG, "d")
+    assert not out.errors and list(out.resources) == ["ValueSet-severity-1"]
+    intro = out.intros["ValueSet-severity-1"]
+    assert "Severity" in intro and "Status" in intro
+    assert "Copied unchanged" in intro and "match the NCTS ValueSet exactly" not in intro
+    out = plan([p, severity()], ncts_for(store), CONFIG, IG, "d")
+    assert "match the NCTS ValueSet exactly" not in out.intros["ValueSet-severity-1"]
+
+
+def test_transitive_followed_from_draft_status_copy():
+    ref = NC + "child"
+    r = vs("severity-1", refs=[ref])
+    r["status"] = "draft"
+    out = plan([severity()], ncts_for([r]), CONFIG, IG, "d")
+    assert out.undecided == [ref]

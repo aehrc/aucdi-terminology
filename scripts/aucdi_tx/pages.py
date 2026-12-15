@@ -111,14 +111,14 @@ def intro_page(resource: dict, elements: list[Element], prov: Provenance) -> str
 
 
 def coverage_page(elements: list[Element], outcome_by_resource: dict[str, str],
-                  run: dict) -> str:
+                  run: dict, stems: dict[str, str] | None = None) -> str:
     out = ["| Data group | Element | R3 says | Resource | Outcome |",
            "| --- | --- | --- | --- | --- |"]
     for e in elements:
         if e.kind == "none" or not e.resource:
             res, outcome = "—", md_cell(e.reason or "")
         else:
-            res = f"[{md_cell(e.resource)}](ValueSet-{e.resource}.html)"
+            res = f"[{md_cell(e.resource)}](ValueSet-{(stems or {}).get(e.resource, e.resource)}.html)"
             outcome = md_cell(outcome_by_resource.get(e.resource, "—"))
         out.append(f"| {md_cell(e.group)} | {md_cell(e.element)} | {md_cell(e.text)} "
                    f"| {res} | {outcome} |")

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
@@ -50,7 +50,7 @@ class Outcome:
     not_found: list[str] = field(default_factory=list)
     drift: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
-    kinds: dict[str, str] = field(default_factory=dict)  # resource id -> provenance kind
+    kinds: dict[str, str] = field(default_factory=dict)  # output resource id -> provenance kind
 
 
 def _previous_outcomes(text: str | None) -> dict[str, str]:
@@ -67,6 +67,9 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
     groups = data.by_resource(elements)
     pins = config.get("pin", {})
 
+    copy_els: dict[str, list] = {}   # output id -> elements using the copy
+    rmap, rkind = {}, {}             # element.resource -> output id / provenance kind
+
     def copy(rid, canonical, kind, els, referenced_by=()):
         found = ncts.find(canonical)
         if found is None:
@@ -74,14 +77,21 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
             return None
         res, versions = found
         res = {k: v for k, v in res.items() if k != "text"}
-        if kind != "transitive" and res.get("id") != rid:
+        if kind == "ncts-copy" and res.get("id") != rid:
             out.errors.append(f"{canonical}: NCTS id {res.get('id')!r} differs from "
                               f"resource {rid!r} in the data file")
         newer = [v for v in versions if canonical in pins
                  and version_key(v) > version_key(pins[canonical])]
-        if newer:
+        if newer and f"ValueSet-{res['id']}" not in out.resources:
             out.drift.append(f"{canonical}: pinned {pins[canonical]}, NCTS has newer {', '.join(newer)}")
         stem = f"ValueSet-{res['id']}"
+        if rid:
+            rmap[rid], rkind[rid] = res["id"], kind
+        if res["id"] in copy_els:  # same NCTS copy reached from several resources
+            els = copy_els[res["id"]] + [e for e in els if e not in copy_els[res["id"]]]
+            if out.kinds[res["id"]] == "ncts-copy":
+                kind = "ncts-copy"
+        copy_els[res["id"]] = els
         out.resources[stem] = res
         prov = pages.Provenance(kind, canonical, res.get("version"), fetched=today,
                                 referenced_by=list(referenced_by))
@@ -114,7 +124,8 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
                                 ncts_resource=found[0] if found else None)
         out.resources[f"ValueSet-{rid}"] = res
         out.intros[f"ValueSet-{rid}"] = pages.intro_page(res, els, prov)
-        out.kinds[rid] = kind
+        out.kinds[rid] = rkind[rid] = kind
+        rmap[rid] = rid
         interim += [(rid, c.display) for c in first.codes if c.code is None]
     if interim:
         cs = build_interim(interim, ig)
@@ -124,7 +135,8 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
 
     # Follow value set references of copies; each must be included or excluded.
     refd: dict[str, list[str]] = {}
-    queue = [r for r in out.resources.values() if r.get("status") != "draft"]
+    queue = [r for r in out.resources.values()
+             if out.kinds.get(r["id"]) in ("ncts-copy", "exact-copy")]
     while queue:
         res = queue.pop(0)
         for ref in value_set_refs(res):
@@ -148,18 +160,19 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str) -> Outcome:
                                                 pages.Provenance("transitive", ref, out.resources[stem].get("version"),
                                                                  fetched=today, referenced_by=by))
 
-    labels = {rid: LABELS[k] for rid, k in out.kinds.items()}
+    labels = {rid: LABELS[k] for rid, k in rkind.items()}
     run = {"date": today, "nctsBase": config.get("nctsBase", ""), "source_title": config.get("sourceTitle", "")}
-    out.coverage = pages.coverage_page(elements, labels, run)
+    out.coverage = pages.coverage_page(elements, labels, run, rmap)
     trans = [(rid, r) for rid, k in out.kinds.items() if k == "transitive"
              for r in [out.resources[f"ValueSet-{rid}"]]]
     if trans:
         out.coverage += "\n## Referenced value sets also copied\n\n" + "\n".join(
             f"- [{pages.md_cell(r.get('title') or rid)}](ValueSet-{rid}.html)" for rid, r in trans) + "\n"
-    for rid, label in labels.items():
-        old = _previous_outcomes(config.get("previousCoverage")).get(rid)
-        if old and old != pages.md_cell(label):
-            out.drift.append(f"{rid}: outcome was {old!r}, now {label!r}")
+    prev = _previous_outcomes(config.get("previousCoverage"))
+    for rid, k in out.kinds.items():
+        old = prev.get(rid)
+        if old and old != pages.md_cell(LABELS[k]):
+            out.drift.append(f"{rid}: outcome was {old!r}, now {LABELS[k]!r}")
     return out
 
 
