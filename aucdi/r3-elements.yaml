@@ -1099,32 +1099,593 @@ elements:
       - 26643006|Oral route|
       - 6064005|Topical route|
       Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Pathology test request
+    element: Test name
+    section: "3.30.3"
+    page: 156
+    kind: ncts
+    ncts: https://www.rcpa.edu.au/fhir/ValueSet/spia-requesting-refset-3
+    text: |
+      Description: The name of the test requested.
+      Code system/value set: The RCPA - SPIA Requesting Pathology Terminology Reference Set published by the NCTS is recommended for binding to this data element. It includes standard codes for use in requesting pathology tests in Australia, based on the SPIA Requesting Pathology Reference Set (v3.1).
+      Examples: SNOMED CT-AU:
+      - 121302000|3-Methyl,4-hydroxymandelate measurement|
+      - 113075003|Serum creatinine|
+      - 413450008|Adenovirus nucleic acid assay|
+      - 767002|White blood cell count|
+      - 26604007|Full blood count|
+      - 167995008|Sputum microscopy|
+      - 302792004|Sperm count|
+      - 171149006|Screening for malignant neoplasm of cervix|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Pathology test request
+    element: Fasting status
+    section: "3.30.3"
+    page: 157
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/pathology-fasting-status-1
+    text: |
+      Description: Recommendation related to the fasting state of the patient at the time of specimen collection.
+      Code system/value set: The Pathology Fasting Status value set published by the NCTS is recommended for binding to this data element.
+      Examples: SNOMED CT-AU:
+      - 440565004|Not fasting|
+      - 16985007|Fasting|
+  - group: Pathology test request
+    element: Clinical indication
+    section: "3.30.3"
+    page: 157
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/reason-for-request-1
+    text: |
+      Description: The symptom, sign or diagnosis that prompts the need for the requested service.
+      Code system/value set: The Reason for Request value set published by the NCTS is recommended for binding to this data element. It is a broad reference set including clinical findings, procedures, situation with explicit context, and event concepts.
+      Examples: SNOMED CT-AU:
+      - 29857009|Chest pain|
+      - 44054006|Type 2 diabetes mellitus|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element allows multiple occurrences to enable the user to record more than one response if required.
+  - group: Pathology test request
+    element: Urgency
+    section: "3.30.3"
+    page: 158
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/service-request-urgency-1
+    text: |
+      Description: Recommended priority level for delivery of the service.
+      Code system/value set: The Service Request Urgency value set published by the NCTS is recommended for binding to this data element.
+      Examples: SNOMED CT-AU:
+      - 25876001|Emergency|
+      - 103391001|Urgent|
+      - 50811001|Routine|
+      Considerations: Specific definitions of emergency and urgent will vary between clinical contexts, clinical systems, and the nature of the request itself, so have not been defined in this data group. If more precise timing is required, use the 'Service timing' data element.
+  - group: Pathology test request
+    element: Billing guidance
+    section: "3.30.3"
+    page: 160
+    kind: examples
+    resource: billing-guidance
+    ncts: null
+    codes:
+      - {display: Private}
+      - {display: Medicare}
+      - {display: DVA}
+      - {display: Private health insurance}
+    text: |
+      Description: A recommendation from the requester to the receiver regarding the payment method for the service.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Private
+      - Medicare
+      - DVA
+      - Private health insurance
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Clinicians may suggest a billing recommendation in specific circumstances, such as advising bulk billing for a patient experiencing financial hardship.
+  - group: Physical assistance
+    element: Assistance type
+    section: "3.32.3"
+    page: 165
+    kind: examples
+    resource: physical-assistance-type
+    ncts: null
+    codes:
+      - {display: Washing hair}
+      - {display: Toileting}
+      - {display: Transfer from wheelchair to car}
+      - {display: Use of a communication device}
+      - {code: "464338006", display: Assistive bathing sponge}
+      - {code: "710803000", display: Assistance with mobility}
+    notes:
+      - "R3's SNOMED CT-AU example 464338006 |Assistive bathing sponge| is a physical object (a device), not a type of physical assistance; it is kept as printed."
+    text: |
+      Description: Name of the specific type of physical support or help required.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Washing hair
+      - Toileting
+      - Transfer from wheelchair to car
+      - Use of a communication device
+      SNOMED CT-AU:
+      - 464338006|Assistive bathing sponge|
+      - 710803000|Assistance with mobility|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Pregnancy assertion
+    element: Pregnancy assertion
+    section: "3.33.3"
+    page: 169
+    kind: proposed
+    resource: pregnancy-assertion
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933600501000036107
+    codes:
+      - {code: "77386006", display: Pregnant}
+      - {code: "60001007", display: Not pregnant}
+    text: |
+      Description: A statement or declaration about the pregnancy status of an individual at a specified point in time.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 77386006|Pregnant|
+      - 60001007|Not pregnant|
+  - group: Problem/Diagnosis summary
+    element: Problem/Diagnosis name
+    section: "3.34.3"
+    page: 172
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1
+    text: |
+      Description: Identification of the problem or diagnosis by name.
+      Code system/value set: The Clinical Condition value set published by the NCTS is recommended for binding to this data element. It includes all members of the Problem/Diagnosis reference set in SNOMED CT-AU and includes (most) subtypes of:
+      - 272379006|Event|
+      - 243796009|Situation with explicit context|
+      - 404684003|Clinical Finding|
+      Examples: SNOMED CT-AU:
+      - 195967001|Asthma|
+      - 46635009|Diabetes Mellitus Type 1|
+      - 11687002|Gestational diabetes mellitus|
+      - 34430009|Rupture of uterus|
+      - 13746004|Bipolar disorder|
+      - 307608006|Ewing's sarcoma of bone|
+      - 254837009|Malignant neoplasm of breast|
+      - 44465007|Sprain of ankle|
+      - 112981000119107|Bilateral osteoarthritis of knees|
+      - 238575004|Allergic contact dermatitis|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Problem/Diagnosis summary
+    element: Body site
+    section: "3.34.3"
+    page: 173
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/body-site-1
+    text: |
+      Description: The anatomical location or body structure where the problem or diagnosis is manifested including laterality.
+      Code system/value set: The Body Site value set published by the NCTS is recommended for binding to this data element. It is a subset of the SNOMED CT-AU Body structure hierarchy and includes anatomical structures (including acquired structures) with laterality, but excludes morphologic abnormalities and cellular or intercellular structures.
+      Examples: SNOMED CT-AU:
+      - 761920005|Bone structure of shaft of right humerus|
+      - 51636004|Left ankle|
+      - 38033009|Amputation stump|
+      - 110501003|Upper outer quadrant of left breast|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Specification of ‘Body site’ is recommended when it is necessary to provide additional clarity about the Problem/Diagnosis and the ‘Problem/Diagnosis name’ does not include or imply a specific body site.
+      - This data element has multiple occurrences to allow the recording of more than one body site for each problem or diagnosis - for example, to record multiple skin sites affected by a rash.
   - group: Problem/Diagnosis summary
     element: Status
     section: "3.34.3"
     page: 176
     kind: proposed
     resource: problem-diagnosis-status
-    ncts: null
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933600511000036109
     codes:
       - {code: "55561003", display: Active}
       - {code: "73425007", display: Inactive}
     text: |
-       Status         Description         A clinical assertion whether a problem or diagnosis is
-                                          currently active or inactive.
-                      Use cases           Core, Patient Summary
-                      Occurrence          Optional, single occurrence
-                      Data type           Coding
-                      Code system/value   There is currently no published NCTS SNOMED CT-AU
-                      set                 value set for this data element; however, the following
-                                          SNOMED CT-AU value set is proposed for binding to this
-                                          data element:
-                                              •    55561003|Active|
-                                              •    73425007|Inactive|
-                      Alternative names   Clinical status
-                      Considerations      Definitions:
-                                              •    ‘Active’ - a current, ongoing health condition that
-                                                   requires active treatment or management.
-                                              •    ‘Inactive’ - a health condition that has resolved, is
-                                                   in remission, or no longer requires active
-                                                   treatment or management.
+      Description: A clinical assertion whether a problem or diagnosis is currently active or inactive.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 55561003|Active|
+      - 73425007|Inactive|
+      Considerations: Definitions:
+      - ‘Active’ - a current, ongoing health condition that requires active treatment or management.
+      - ‘Inactive’ - a health condition that has resolved, is in remission, or no longer requires active treatment or management.
+  - group: Procedure
+    element: Procedure name
+    section: "3.35.3"
+    page: 180
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/procedure-1
+    text: |
+      Description: Identification of the procedure by name.
+      Code system/value set: The Procedure value set published by the NCTS is recommended for binding to this data element. It includes all Procedure concepts within SNOMED CT-AU. Groupers that are considered artefacts of the terminology and not useful for clinical records are excluded.
+      Examples: SNOMED CT-AU:
+      - 232722009|Coronary artery bypass grafts x 4|
+      - 1424371000168108|Implantation of continuous glucose monitoring system|
+      - 54866009|Initial implantation of cardiac single-chamber device|
+      - 312681000|Bone density scan|
+      - 239592001|Forefoot amputation|
+      - 34309001|Drainage of tonsil|
+      - 307998000|Excision of pigmented skin lesion|
+      - 428923005|Radiotherapy to breast|
+      - 229488002|Lymphoedema massage|
+      - 386565009|Postural drainage therapy|
+      - 182531007|Dressing of wound|
+      - 312733004|Debridement of foot ulcer|
+      - 229412005|Mobilisation of thoracic spine|
+      - 305105009|Therapeutic hip adductor stretching|
+      - 397964005|Bronchial suction via tracheostomy|
+      - 1234817009|Changing of drainage bag|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Procedure
+    element: Clinical indication
+    section: "3.35.3"
+    page: 181
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1
+    text: |
+      Description: The clinical symptom, sign or diagnosis that necessitates the procedure.
+      Code system/value set: The Reason For Encounter value set published by the NCTS is recommended for binding to this data element. It is a broad reference set including (most) clinical findings, situation with explicit context, and event concepts.
+      Examples: SNOMED CT-AU:
+      - 102587001|Acute Chest Pain|
+      - 59848001|Obstructive jaundice|
+      - 33261009|Abscess of tonsil|
+      - 80201000119103|Atypical pigmented lesion|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element has multiple occurrences to allow the recording of more than one clinical indication per procedure.
+  - group: Procedure
+    element: Body site
+    section: "3.35.3"
+    page: 181
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/body-site-1
+    text: |
+      Description: The anatomical location or body structure where the procedure was performed.
+      Code system/value set: The Body Site value set published by the NCTS is recommended for binding to this data element. It is a subset of the SNOMED CT-AU Body structure hierarchy and includes anatomical structures (including acquired structures) with laterality but excludes morphologic abnormalities and cellular or intercellular structures.
+      Examples: SNOMED CT-AU:
+      - 761920005|Bone structure of shaft of right humerus|
+      - 51636004|Left ankle|
+      - 38033009|Amputation stump|
+      - 110501003|Upper outer quadrant of left breast|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Specification of ‘Body site’ is only required when the ‘Procedure name’ does not include or imply a specific body site.
+      - This data element has multiple occurrences to allow the recording of more than one body site for each named procedure - for example, to record multiple related skin sites requiring excision of pigmented lesions in one procedure.
+  - group: Psychosocial therapy
+    element: Therapy type
+    section: "3.36.3"
+    page: 186
+    kind: examples
+    resource: psychosocial-therapy-type
+    ncts: null
+    codes:
+      - {code: "1037611000168108", display: Mindfulness-based cognitive therapy}
+      - {code: "405780009", display: Dialectical behaviour therapy}
+      - {code: "228574008", display: Assertiveness training}
+      - {code: "702471009", display: Functional family therapy}
+      - {code: "171006007", display: Grieving counselling}
+      - {code: "24172008", display: Crisis intervention}
+      - {code: "21065008", display: Music therapy}
+      - {code: "228559006", display: Social skills training}
+    text: |
+      Description: Name of the type of therapy.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU:
+      - 1037611000168108|Mindfulness-based cognitive therapy|
+      - 405780009|Dialectical behaviour therapy|
+      - 228574008|Assertiveness training|
+      - 702471009|Functional family therapy|
+      - 171006007|Grieving counselling|
+      - 24172008|Crisis intervention|
+      - 21065008|Music therapy|
+      - 228559006|Social skills training|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Pulse
+    element: Regularity
+    section: "3.37.3"
+    page: 190
+    kind: proposed
+    resource: pulse-regularity
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933703601000036108
+    codes:
+      - {code: "271636001", display: Pulse regular}
+      - {code: "61086009", display: Pulse irregular}
+      - {code: "271637005", display: Pulse irregularly irregular}
+      - {code: "271638000", display: Pulse regularly irregular}
+    notes:
+      - "R3 prints 271637005 |Pulse irregularly irregular| and 271638000 |Pulse regularly irregular| as sub-items of 61086009 |Pulse irregular|; all four are values of the value set."
+    text: |
+      Description: An assessment of the consistency of the intervals between successive pulse beats.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following proposed SNOMED CT-AU value set is proposed for binding to this data element:
+      - 271636001|Pulse regular|
+      - 61086009|Pulse irregular|
+        - 271637005|Pulse irregularly irregular|
+        - 271638000|Pulse regularly irregular|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Service request
+    element: Service name
+    section: "3.39.3"
+    page: 198
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/procedure-1
+    text: |
+      Description: The name of the service requested.
+      Code system/value set: The Procedure value set published by the NCTS is recommended for binding to this data element. It is a value set containing a broad range of procedures and clinical interventions that can be associated with a person.
+      Examples: SNOMED CT-AU:
+      - 183681001|Arrange Meals on Wheels|
+      - 385765002|Hospice care management|
+      - 164783007|Ambulatory blood pressure recording|
+      - 444638005|Screening for skin cancer|
+      - 103750000|Sleep apnoea assessment|
+      - 439740005|Postoperative follow-up visit|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Service request
+    element: Clinical indication
+    section: "3.39.3"
+    page: 199
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/reason-for-request-1
+    text: |
+      Description: The symptom, sign or diagnosis that prompts the need for the requested service.
+      Code system/value set: The Reason for Request value set published by the NCTS is recommended for binding to this data element. It is a broad reference set including clinical findings, procedures, situation with explicit context, and event concepts.
+      Examples: SNOMED CT-AU:
+      - 46635009|Type 1 diabetes mellitus|
+      - 87433001|Pulmonary emphysema|
+      - 418399005|Motor vehicle accident|
+      - 275109007|FH: Bowel cancer|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element has multiple occurrences to allow the recording of more than one clinical indication per service request.
+  - group: Service request
+    element: Urgency
+    section: "3.39.3"
+    page: 200
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/service-request-urgency-1
+    text: |
+      Description: Recommended priority level for delivery of the service.
+      Code system/value set: The Service Request Urgency value set published by the NCTS is recommended for binding to this data element.
+      Examples: SNOMED CT-AU:
+      - 25876001|Emergency|
+      - 103391001|Urgent|
+      - 50811001|Routine|
+      Considerations:
+      - Specific definitions of emergency and urgent will vary between clinical contexts, clinical systems, and the nature of the request itself.
+      - If more precise timing is required, use the ‘Timing’ data element.
+  - group: Service request
+    element: Billing guidance
+    section: "3.39.3"
+    page: 202
+    kind: examples
+    resource: billing-guidance
+    ncts: null
+    codes:
+      - {display: Private}
+      - {display: Medicare}
+      - {display: DVA}
+      - {display: Private health insurance}
+    text: |
+      Description: A recommendation from the requester to the receiver regarding the payment method for the service.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Private
+      - Medicare
+      - DVA
+      - Private health insurance
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Clinicians may suggest a billing recommendation in specific circumstances, such as advising bulk billing for a patient experiencing financial hardship.
+  - group: Sex and gender summary
+    element: Sex assigned at birth
+    section: "3.40.3"
+    page: 206
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/biological-sex-1
+    text: |
+      Description: The sex of an individual, as determined by inspection of external genitalia or diagnostic testing at birth or early infancy.
+      Code system/value set: The Biological Sex value set published by the NCTS is recommended for binding to this data element. It includes SNOMED CT-AU concepts that represent the biological sex of an individual.
+      Examples: SNOMED CT-AU:
+      - 248152002|Female|
+      - 32570681000036106|Indeterminate|
+      - 32570691000036108|Intersex|
+      - 248153007|Male|
+      Considerations:
+      - The code value ‘Indeterminate’ will usually only be recorded at birth or in early infancy as a temporary value until further investigation, including diagnostic testing, enables one of the other three values to be assigned.
+      - The term ‘Sex assigned at birth’ usually reflects the clinical observation of the infant’s external genitalia made at birth by the clinician, as recorded in the infant’s birth record.
+      - ‘Sex assigned at birth’ is assumed to be reliable in the majority of births and will not change unless an error is determined by subsequent testing. Any error in ‘Sex assigned at birth’ should be corrected as a new version.
+      - The ‘Sex assigned at birth’ in a birth record is usually the source of information for the ‘Sex’ or ‘Birth sex’ on the infant’s original Birth Certificate document. However, as the ‘Sex’ can be legally changed on birth certificates and other official documents, birth certificates should not be considered to be an equivalent of ‘Sex assigned at birth’.
+      - Other designations related to sex, such as types of ‘Legal sex’, can change throughout the individual’s lifetime and can differ from ‘Sex assigned at birth’.
+  - group: Sex and gender summary
+    element: Gender identity
+    section: "3.40.3"
+    page: 207
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/gender-identity-response-1
+    text: |
+      Description: The individual’s internal perception of their gender.
+      Code system/value set: The Gender Identity Response value set published by the NCTS is recommended for binding to this data element. It includes SNOMED CT-AU concepts that may be used to represent a response for an individual’s gender.
+      Examples: SNOMED CT-AU:
+      - 446151000124109|Identifies as male gender|
+      - 446141000124107|Identifies as female gender|
+      - 33791000087105|Identifies as nonbinary gender|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Sex and gender summary
+    element: Pronoun/s
+    section: "3.40.3"
+    page: 208
+    kind: examples
+    resource: sex-gender-pronouns
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1
+    codes:
+      - {display: she/her/hers/herself}
+      - {display: they/them/their/theirs/themselves}
+      - {display: "xe/xem/xyr, ze/hir/hirs, and ey/em/eir"}
+    notes:
+      - "R3's examples end with list punctuation ('she/her/hers/herself;', 'they/them/their/theirs/themselves; or'), which is left out of the values. The third example, 'xe/xem/xyr, ze/hir/hirs, and ey/em/eir', names three groups of pronouns and is kept as one value as printed."
+    text: |
+      Description: Pronouns specified by the individual.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - she/her/hers/herself;
+      - they/them/their/theirs/themselves; or
+      - xe/xem/xyr, ze/hir/hirs, and ey/em/eir
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - To be used when speaking directly to the individual or referring to the individual in written documentation.
+      - This data element has multiple occurrences to allow the recording of more than one group of pronouns to be used.
+  - group: Substance use summary
+    element: Substance name
+    section: "3.41.3"
+    page: 212
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/substance-1
+    text: |
+      Description: The name of the substance or class of substance.
+      Code system/value set: The Substance value set published by the NCTS is recommended for binding to this data element.
+      Examples:
+      - Hairspray
+      - Anabolic steroids
+      - Crystal meth
+      - “Nangs”
+      SNOMED CT-AU:
+      - 387085005|Cocaine|
+      - 229006007 |Hallucinogenic mushrooms|
+      - 398705004|Cannabis|
+      - 387494007|Codeine|
+      - 387264003|Diazepam|
+      - 31086004|Petrol|
+      - 412231002|Kava extract|
+      - 55452001|Oxycodone|
+      - 373492002|Fentanyl|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Substance use summary
+    element: Overall status
+    section: "3.41.3"
+    page: 213
+    kind: proposed
+    resource: substance-use-overall-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536911000036100
+    codes:
+      - {display: Lifetime non-user of substance}
+      - {display: Current drug-user}
+      - {display: Former user of substance}
+    notes:
+      - "R3 prints 32506021000036107|Lifetime non-user of substance|, 90000000000020700|Current drug-user| and 900000000000207008|Former user of substance|. This is an error in R3: 32506021000036107 and 900000000000207008 are SNOMED CT module concepts (|SNOMED Clinical Terms Australian extension| and |SNOMED CT core|), and 90000000000020700 is not a SNOMED CT concept (not found in SNOMED CT-AU or the International Edition). The three values are kept as text only."
+      - "Likely intended SNOMED CT-AU concepts: 1479901000168104 |Lifetime non-user of substance|, 417284009 |Current substance user| and 44870007 |Former substance user|. The NCTS Substance use status reference set has 1479901000168104, 44870007 and 361055000 |Misuser of substance|."
+    text: |
+      Description: Statement about current use of the substance, for all forms and all routes of administration.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 32506021000036107|Lifetime non-user of substance|
+      - 90000000000020700|Current drug-user|
+      - 900000000000207008|Former user of substance|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - It is not expected that clinicians will need to record ‘Lifetime non-user’ against one or more substances as part of routine clinical documentation, as it typically provides limited clinical value. However, in certain situations, recording ‘non-use’ as a clinically relevant negative may be important—for instance, to confirm that a patient who uses one substance is not using a related or commonly associated one.
+  - group: Tobacco smoking summary
+    element: Overall status
+    section: "3.42.3"
+    page: 217
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/smoking-status-1
+    text: |
+      Description: Statement about current smoking habits for all types of tobacco.
+      Code system/value set: The Smoking Status value set published by the NCTS is recommended for binding to this data element. It includes concepts from SNOMED CT-AU that may be used to represent an individual’s current behaviour of tobacco smoking.
+      Examples: SNOMED CT-AU:
+      - 266919005|Lifetime non-smoker|
+      - 77176002|Current smoker|
+      - 8517006|Former smoker|
+      Considerations: Some proposed value sets for ‘Smoking status’ also include values such as ‘Occasional smoker’ or ‘Heavy tobacco smoker’. However, these values represent complementary data elements about the frequency of smoking or the amount smoked. In this context, these values relate to other clinical concepts which may be represented in future releases for this data group.
+  - group: Tobacco smoking summary
+    element: "Per type: Type"
+    section: "3.42.3"
+    page: 218
+    kind: examples
+    resource: tobacco-smoking-type
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933893201000036105
+    codes:
+      - {display: Roll-your-own cigarettes}
+      - {display: Cigarillos}
+      - {display: Bidis}
+      - {display: Kreteks}
+      - {display: "Waterpipe (includes hookah, shisha, bong, narguileh, hubble-bubble, etc)"}
+      - {code: "722496004", display: Cigarette}
+      - {code: "722497008", display: Cigar}
+      - {code: "35001000087102", display: Smoking Pipe, note: "SNOMED CT-AU preferred term: Smoking pipe."}
+    notes:
+      - "R3's text examples end with list punctuation ('Roll-your-own cigarettes,', 'Kreteks, or', 'Waterpipe (…, etc).'), which is left out of the values."
+    text: |
+      Description: The type of tobacco smoked by the individual.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Roll-your-own cigarettes,
+      - Cigarillos,
+      - Bidis,
+      - Kreteks, or
+      - Waterpipe (includes hookah, shisha, bong, narguileh, hubble-bubble, etc).
+      SNOMED CT-AU
+      - 722496004|Cigarette|
+      - 722497008|Cigar|
+      - 35001000087102|Smoking Pipe|
+  - group: Tobacco smoking summary
+    element: "Per type: Status"
+    section: "3.42.3"
+    page: 219
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/smoking-status-1
+    text: |
+      Description: Statement about current smoking behaviour for the specified ‘Type’ of tobacco.
+      Code system/value set: The Smoking Status value set published by the NCTS is recommended for binding to this data element. It includes concepts from SNOMED CT-AU that may be used to represent an individual’s current behaviour of tobacco smoking for the selected type of tobacco.
+      Examples: SNOMED CT-AU:
+      - 266919005|Lifetime non-smoker|
+      - 77176002|Current Smoker|
+      - 8517006|Ex Smoker|
+      Considerations: Some proposed value sets for ‘Smoking status’ also include values such as ‘Occasional smoker’ or ‘Heavy tobacco smoker’. However, these values are not included in this value set as they represent complementary data elements about the frequency of smoking, or the amount smoked.
+  - group: Vaccination
+    element: Vaccine name
+    section: "3.44.3"
+    page: 226
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/australian-vaccine-2
+    text: |
+      Description: The name of the vaccine.
+      Code system/value set: The Australian Vaccine value set published by the NCTS is recommended for binding to this data element. It includes all Australian Medicines Terminology vaccine product concepts and Australian Immunisation Register vaccine codes available for recording a vaccine product.
+      Examples: SNOMED CT-AU:
+      - 709541000168107|Fluvax 2015|
+      - 831021000168104|measles + mumps + rubella live vaccine|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Vaccination
+    element: Sequence
+    section: "3.44.3"
+    page: 226
+    kind: examples
+    resource: vaccination-sequence
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/ncdhc-dose-sequence-number-1
+    codes:
+      - {display: Second}
+      - {display: Booster}
+      - {display: "2"}
+      - {display: 2 of 3}
+    notes:
+      - "R3 allows this data element to be a CodeableConcept, a positive integer or a string; the examples are kept as text values."
+    text: |
+      Description: The sequence of the vaccine administration within a series of administrations.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Second
+      - Booster
+      - 2
+      - 2 of 3
+  - group: Vaping summary
+    element: Overall status
+    section: "3.45.3"
+    page: 230
+    kind: proposed
+    resource: vaping-overall-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933652051000036109
+    codes:
+      - {code: "1137690000", display: Lifetime non-user of vapes}
+      - {code: "722499006", display: Current vape user}
+      - {code: "35361000087100", display: Former vape user}
+    text: |
+      Description: Statement about an individual’s current use of vaping devices.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 1137690000|Lifetime non-user of vapes|
+      - 722499006|Current vape user|
+      - 35361000087100|Former vape user|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
