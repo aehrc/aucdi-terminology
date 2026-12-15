@@ -16,8 +16,18 @@ def interim_code(resource_id: str, display: str) -> str:
     return f"{resource_id}-{slug}"
 
 
+# The IG Publisher cannot put a description over 32767 characters in a spreadsheet cell.
+MAX_NOTES_CHARS = 3000
+
+
+MAX_LISTED_CODES = 20
+
+
 def _fmt(items) -> str:
-    return ", ".join(f"{s}|{c}" for s, c in items) or "none"
+    shown = ", ".join(f"{s}|{c}" for s, c in items[:MAX_LISTED_CODES]) or "none"
+    if len(items) > MAX_LISTED_CODES:
+        shown += f" and {len(items) - MAX_LISTED_CODES} more (see the introduction page)"
+    return shown
 
 
 def describe(elements: list[Element], match: Match | None = None,
@@ -35,7 +45,16 @@ def describe(elements: list[Element], match: Match | None = None,
                 notes.append(n)
     if notes:
         lines.append("")
-        lines += [f"* {n}" for n in notes]
+        kept, size = [], 0
+        for n in notes:
+            if size + len(n) > MAX_NOTES_CHARS and kept:
+                break
+            kept.append(n)
+            size += len(n)
+        lines += [f"* {n}" for n in kept]
+        if len(kept) < len(notes):
+            lines.append(f"* {len(notes) - len(kept)} further notes are on the "
+                         "introduction page for this ValueSet.")
     if match is not None and match.kind == "near":
         lines += ["", f"Nearly matches NCTS `{ncts_ref}`: only in R3: "
                       f"{_fmt(match.only_r3)}; only in NCTS: {_fmt(match.only_ncts)}"]

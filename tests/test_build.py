@@ -70,3 +70,17 @@ def test_build_interim_dedup_sorted():
     assert cs["status"] == "draft" and cs["content"] == "complete"
     assert cs["caseSensitive"] is True and cs["version"] == "0.1.0"
     assert [c["code"] for c in cs["concept"]] == ["r-a-two", "r-b-one"]
+
+
+def test_describe_caps_notes_to_stay_under_spreadsheet_cell_limit():
+    codes = [Code(f"v{i}", str(i), note="n" * 200 + str(i)) for i in range(500)]
+    d = describe([el(codes)])
+    assert len(d) < 6000
+    assert "further notes are on the introduction page" in d
+    assert "n" * 200 + "0" in d
+
+
+def test_describe_caps_near_match_code_lists():
+    m = Match("near", only_r3=[], only_ncts=[(SNOMED, str(i)) for i in range(2000)])
+    d = describe([el([Code("A", "1")])], m, "u")
+    assert len(d) < 6000 and "and 1980 more (see the introduction page)" in d
