@@ -541,6 +541,564 @@ elements:
       - 706906006|No progress toward goal|
       - 443694000|Type 2 diabetes mellitus uncontrolled|
       Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Health assessment
+    element: Assessment name
+    section: "3.17.3"
+    page: 93
+    kind: examples
+    resource: health-assessment-name
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933823411000036102
+    codes:
+      - {code: "273265007", display: AUDIT - Alcohol use disorders identification test, note: "SNOMED CT-AU preferred term: Alcohol use disorders identification test."}
+      - {code: "273441006", display: Edinburgh postnatal depression scale (assessment scale), note: "SNOMED CT-AU preferred term: Edinburgh postnatal depression scale."}
+      - {code: "715816003", display: ACE (Adverse Childhood Experience) questionnaire, note: "SNOMED CT-AU preferred term: Adverse Childhood Experience questionnaire."}
+      - {code: "273617000", display: Mini-mental state examination}
+      - {code: "404932006", display: Timed up and go mobility test}
+      - {code: "427247008", display: Hearing assessment}
+      - {code: "252515007", display: Allergy skin test, note: "SNOMED CT-AU preferred term: Type 1 hypersensitivity skin test."}
+      - {code: "1538921000168108", display: Aged care assessment}
+      - {code: "182770003", display: Pre-anaesthetic assessment}
+      - {code: "182836005", display: Medication review, note: "SNOMED CT-AU preferred term: Review of medicine."}
+      - {code: "852831000000108", display: Assessment of medical fitness to drive}
+      - {code: "103737001", display: Pre-employment medical examination}
+    text: |
+      Description: The name of the health assessment instrument.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU
+      - 273265007|AUDIT - Alcohol use disorders identification test|
+      - 273441006|Edinburgh postnatal depression scale (assessment scale)|
+      - 715816003|ACE (Adverse Childhood Experience) questionnaire|
+      - 273617000|Mini-mental state examination|
+      - 404932006|Timed up and go mobility test|
+      - 427247008|Hearing assessment|
+      - 252515007|Allergy skin test|
+      - 1538921000168108|Aged care assessment|
+      - 182770003|Pre-anaesthetic assessment|
+      - 182836005|Medication review|
+      - 852831000000108|Assessment of medical fitness to drive|
+      - 103737001|Pre-employment medical examination|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - The name may represent a formal title or a generic description of the assessment instrument used.
+  - group: Health assessment
+    element: Clinical indication
+    section: "3.17.3"
+    page: 94
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1
+    text: |
+      Description: The health issue, symptom, sign, problem or diagnosis that prompted the health assessment.
+      Code system/value set: The Clinical Condition value set published by the NCTS is recommended for binding to this data element. It includes all members of the Problem/Diagnosis reference set in SNOMED CT-AU and most subtypes of:
+      - 272379006|Event|
+      - 243796009|Situation with explicit context|
+      - 404684003|Clinical Finding|
+      Examples: SNOMED CT-AU:
+      - 195967001|Asthma|
+      - 46635009|Diabetes Mellitus Type 1|
+      - 102587001|Acute Chest Pain|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element has multiple occurrences to allow the recording of more than one clinical indication per health issue.
+  - group: Health education
+    element: Education topic
+    section: "3.18.3"
+    page: 97
+    kind: examples
+    resource: health-education-topic
+    ncts: null
+    codes:
+      - {code: "1308221000168108", display: Low FODMAP diet advice, note: "SNOMED CT-AU preferred term: Low FODMAP diet education, guidance and counselling."}
+      - {code: "698610002", display: Education about self-management of diabetes mellitus, note: "SNOMED CT-AU preferred term: Education about self management of diabetes."}
+      - {code: "225323000", display: Smoking cessation education}
+    text: |
+      Description: Name of the topic of health education.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU
+      - 1308221000168108|Low FODMAP diet advice|
+      - 698610002|Education about self-management of diabetes mellitus|
+      - 225323000|Smoking cessation education|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Health issue
+    element: Issue name
+    section: "3.19.3"
+    page: 101
+    kind: examples
+    resource: health-issue-name
+    ncts: null
+    codes:
+      - {display: Financial strain}
+      - {display: Can’t walk the length of the driveway}
+      - {display: Need to sleep upright in a chair to prevent reflux}
+      - {display: Partner is undergoing chemotherapy}
+      - {code: "315018008", display: Dizzy spells}
+      - {code: "36163009", display: Night pain}
+      - {code: "301345002", display: Difficulty sleeping}
+      - {code: "15936461000119100", display: Stressful work schedule}
+    text: |
+      Description: The name of the concern or worry.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Financial strain
+      - Can’t walk the length of the driveway
+      - Need to sleep upright in a chair to prevent reflux
+      - Partner is undergoing chemotherapy
+      SNOMED CT-AU:
+      - 315018008|Dizzy spells|
+      - 36163009|Night pain|
+      - 301345002|Difficulty sleeping|
+      - 15936461000119100|Stressful work schedule|
+  - group: Housing summary
+    element: Housing stability status
+    section: "3.20.3"
+    page: 105
+    kind: examples
+    resource: housing-stability-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933586511000036102
+    codes:
+      - {code: "1472091000168102", display: Stable housing}
+      - {code: "933483581000036105", display: Mild housing instability}
+      - {code: "933483591000036107", display: Moderate housing instability}
+      - {code: "933483601000036100", display: Severe housing instability}
+    text: |
+      Description: An assessment of the extent of consistency and continuity of housing over time.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU:
+      - 1472091000168102|Stable housing|
+      - 933483581000036105|Mild housing instability|
+      - 933483591000036107|Moderate housing instability|
+      - 933483601000036100|Severe housing instability|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element primarily focuses on whether individuals or households can remain in one location without frequent moves, which can be disruptive and indicative of financial or social instability.
+  - group: Implanted medical device summary
+    element: Device type name
+    section: "3.21.3"
+    page: 109
+    kind: examples
+    resource: implanted-device-type-name
+    ncts: null
+    codes:
+      - {display: Aneurysm clip}
+      - {display: Femoral head prosthesis}
+      - {display: Coronary stent}
+      - {display: Bone fixation devices such as screws or plates}
+      - {display: Spinal cord stimulator}
+      - {display: Deep brain electrical stimulation system lead}
+      - {display: Deep brain electrical stimulation system pulse generator}
+      - {display: Central intravenous catheter}
+      - {display: "Cardiac pacemaker, device"}
+      - {display: Implantable cardioverter defibrillator}
+      - {display: Vascular stent}
+      - {display: Cochlear implant}
+      - {display: Breast implant}
+    notes:
+      - "R3 prints 304120007|Cardiac pacemaker, device| and 468063009|Vascular stent|, but in SNOMED CT-AU these codes are 304120007 |Total hip replacement prosthesis| and 468063009 |Coated femoral stem prosthesis, modular|. The two values are kept as text only so that the ValueSet does not carry the wrong concepts."
+      - "R3 prints 467259007|Implantable cardioverter defibrillator|, 304120005|Cochlear implant| and 257256004|Breast implant|. These codes are not SNOMED CT concepts (not found in SNOMED CT-AU or the International Edition), so the three values are kept as text only."
+    text: |
+      Description: Name of the implanted medical device category.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Aneurysm clip
+      - Femoral head prosthesis
+      - Coronary stent
+      - Bone fixation devices such as screws or plates
+      - Spinal cord stimulator
+      - Deep brain electrical stimulation system lead
+      - Deep brain electrical stimulation system pulse generator
+      - Central intravenous catheter
+      SNOMED CT-AU:
+      - 304120007|Cardiac pacemaker, device|
+      - 467259007|Implantable cardioverter defibrillator|
+      - 468063009|Vascular stent|
+      - 304120005|Cochlear implant|
+      - 257256004|Breast implant|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Use to record a clinically recognisable name that describes the general device group, such as a ‘cardiac pacemaker’.
+  - group: Implanted medical device summary
+    element: Implantation status
+    section: "3.21.3"
+    page: 109
+    kind: proposed
+    resource: implanted-device-implantation-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933650421000036106
+    codes:
+      - {code: "397578001", display: Device in situ}
+      - {code: "1371712001", display: Device removed}
+    text: |
+      Description: Assertion about whether any devices of this type are currently in situ.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following proposed SNOMED CT-AU value set is recommended for binding to this data element:
+      - 397578001|Device in situ|
+      - 1371712001|Device removed|
+  - group: Implanted medical device summary
+    element: Body site
+    section: "3.21.3"
+    page: 110
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/body-site-1
+    text: |
+      Description: Identification of the body structure or anatomical region providing overall anatomical context for implants of the identified device type.
+      Code system/value set: The Body Site value set published by the NCTS is recommended for binding to this data element. It is a subset of the SNOMED CT-AU Body structure hierarchy and includes anatomical structures (including acquired structures) with laterality, but excludes morphologic abnormalities and cellular or intercellular structures.
+      Examples: SNOMED CT-AU:
+      - 362907004|Left hip joint structure|
+      - 362908009|Right hip joint structure|
+      - 73056007|Structure of right breast|
+      - 80248007|Structure of left breast|
+      - 771318003|Structure of left half of chest wall|
+      - 771319006|Structure of right half of chest wall|
+      Considerations: This data element is used to distinguish different implant summary records for the same or similar ‘Device type name’ where they relate to different but equivalent body sites, for example separate left and right hip replacements. It also supports continuity of implant history at the same general ‘Body site’, even where the precise ‘Implant body site’ varies slightly between procedures, for example across successive replacement devices implanted at slightly different locations over time.
+      This data element is optional and may be omitted where the precise ‘Implant body site’ recorded within the ‘Implanted device event summary’ group provides sufficient detail without further qualification.
+  - group: Implanted medical device summary
+    element: "Specific implanted device details: Implanted device name"
+    section: "3.21.3"
+    page: 111
+    kind: none
+    reason: "R3 states there is currently no agreed national terminology to represent all medical devices. It mentions the Global Medical Device Nomenclature (GMDN), used by the TGA to classify and identify medical devices for inclusion in the ARTG, but does not recommend it for binding."
+    text: |
+      Description: The precise name of the implanted medical device.
+      Code system/value set: There is currently no agreed national terminology to represent all medical devices.
+      The Global Medical Device Nomenclature (GMDN) system is used by the Therapeutic Goods Administration (TGA) in Australia to classify and identify medical devices for inclusion in the Australian Register of Therapeutic Goods (ARTG).
+      Examples:
+      - Pacemaker:
+        - Edora 8 SR-T (single-chamber, rate-adaptive)
+        - Advisa SR MRI SureScan pacemaker
+      - Acetabular component:
+        - Cemented Polyethylene Cup
+        - Polyethylene cemented acetabular component
+      - Femoral head prosthesis:
+        - Modular prosthesis femoral head
+        - Cobalt Chrome Femoral Head
+      - Endovascular stent graft:
+        - Zenith Fenestrated AAA Endovascular Graft Distal Body
+      Considerations:
+      - This data element should be used to record a human readable description for the implanted medical device, such as a brand name or product name.
+      - Further detail about the implanted device may be recorded using the nested ‘Medical device’ data group.
+  - group: Implanted medical device summary
+    element: "Specific implanted device details: Device implantation status"
+    section: "3.21.3"
+    page: 111
+    kind: proposed
+    resource: implanted-device-implantation-status
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933650421000036106
+    codes:
+      - {code: "397578001", display: Device in situ}
+      - {code: "1371712001", display: Device removed}
+    text: |
+      Description: Assertion about whether the identified device is currently in situ.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following SNOMED CT-AU value set is proposed for binding to this data element:
+      - 397578001|Device in situ|
+      - 1371712001|Device removed|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Definitions:
+        - ‘Device in situ’ - The identified device is currently inserted or implanted in the body.
+        - ‘Device removed’ - The identified device has been removed from the body.
+  - group: Implanted medical device summary
+    element: "Specific implanted device details: Implant body site"
+    section: "3.21.3"
+    page: 112
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/body-site-1
+    text: |
+      Description: Identification of the specific body structure or anatomical location where an individual device was implanted for this implant event.
+      Code system/value set: The Body Site value set published by the NCTS is recommended for binding to this data element. It is a subset of the SNOMED CT-AU Body structure hierarchy and includes anatomical structures (including acquired structures) with laterality, but excludes morphologic abnormalities and cellular or intercellular structures.
+      Examples:
+      - 5cm below clavicle, mid clavicular line
+      SNOMED CT-AU:
+      - 110494001|Upper inner quadrant of right breast|
+      - 773967001|Structure of head of right femur|
+      - 90219004|Coronary sinus|
+      - 11279006|Circle of Willis|
+      - 59438005|Anterior descending branch of left coronary artery|
+      - 48345005|Superior vena cava|
+      - 110682001|Structure of right basal nucleus|
+      - 68505006|Structure of left lower quadrant of abdomen|
+      - 280398008|Dorsal extradural space|
+  - group: Last Menstrual Period (LMP) assertion
+    element: Certainty
+    section: "3.22.3"
+    page: 117
+    kind: proposed
+    resource: lmp-certainty
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/ncdhc-certainty-of-menstrual-cycle-1
+    codes:
+      - {display: Certain}
+      - {display: Uncertain}
+    notes:
+      - "R3 gives these values as text only. The NCTS NCDHC Certainty Of Menstrual Cycle value set (status draft), which covers the certainty of the last menstrual period, has SNOMED CT-AU concepts for them: 17162000 |Certain|, 64957009 |Uncertain|."
+    text: |
+      Description: The level of certainty that the recorded ‘Date of onset’ accurately represents the onset of the last menstrual period.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element; however, the following value set is proposed for binding to this data element:
+      - Certain
+      - Uncertain
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Definitions:
+        - ‘Certain’ - The recorded date is considered to accurately represent the onset of the last menstrual period.
+        - ‘Uncertain’ - The recorded date may not accurately represent the onset of the last menstrual period.
+  - group: Medical device
+    element: Device name
+    section: "3.25.3"
+    page: 125
+    kind: none
+    reason: "R3 states there is currently no agreed national terminology to represent all medical devices. It mentions the Global Medical Device Nomenclature (GMDN), used by the TGA to classify and identify medical devices for inclusion in the ARTG, and AS/NZS ISO 9999 for assistive products, but recommends neither for binding."
+    text: |
+      Description: The name of the medical device.
+      Code system/value set: There is currently no agreed national terminology to represent all medical devices.
+      The Global Medical Device Nomenclature (GMDN) system is used by the Therapeutic Goods Administration (TGA) in Australia to classify and identify medical devices for inclusion in the Australian Register of Therapeutic Goods (ARTG).
+      AS/NZS ISO 9999 specifies a classification and terminology of assistive products used to support function and reduce disability.
+      Examples:
+      - Pacemaker:
+        - Single-chamber cardiac pacemaker (implantable)
+        - Pacemaker, implantable, single‑chamber, MRI‑conditional
+      - Acetabular component:
+        - Acetabular cup, polyethylene, cemented fixation
+        - Acetabular cup, cemented
+      - Endovascular stent graft:
+        - Zenith Fenestrated AAA Endovascular Graft - Graft, vascular, synthetic
+      - Shower chair:
+        - Shower chair, static
+        - Shower chair, wheeled, bariatric
+      - Walking stick:
+        - Medline aluminium offset walking cane (black)
+        - Walking cane, Medline, aluminium offset, height adjustable
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This name should be as precise as possible, sourced from an authoritative knowledge base where available. If the device has a UDI, the ‘Device name’ must be the name recorded in the associated UDI database entry. Where the device is not listed in a device registry, the name must clearly and unambiguously identify the device.
+      - Where a device name has already been recorded in the parent data group, such as the ‘Functional ability’ or ‘Implanted medical device summary’ the same value may be repeated in this data element. Alternatively, this data element may be used to record a more precise or structured device name than is represented in the parent data group.
+  - group: Medical equipment supply
+    element: Equipment type
+    section: "3.26.3"
+    page: 130
+    kind: examples
+    resource: medical-equipment-type
+    ncts: null
+    codes:
+      - {code: "363753007", display: Crutches, note: "R3 code 363753007 is inactive in SNOMED CT-AU; replacement 74566002 |Crutch|."}
+      - {code: "6012004", display: Hearing aid}
+      - {code: "360008003", display: Commode}
+      - {code: "701154000", display: Sleep apnoea pillow}
+      - {code: "182578008", display: Forearm brace}
+      - {code: "468664004", display: Enteral feeding pump}
+    text: |
+      Description: Name of the type of equipment.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU:
+      - 363753007|Crutches|
+      - 6012004|Hearing aid|
+      - 360008003|Commode|
+      - 701154000|Sleep apnoea pillow|
+      - 182578008|Forearm brace|
+      - 468664004|Enteral feeding pump|
+      Considerations: Use of a clinical terminology is recommended whenever possible. Free text entry should be allowed only when an appropriate coded value is not available.
+  - group: Medical imaging request
+    element: Test name
+    section: "3.27.3"
+    page: 135
+    kind: ncts
+    resource: ranzcr-radiology-referral-1
+    ncts: https://ranzcr.com/fhir/ValueSet/radiology-referral-1
+    text: |
+      Description: The name of the test requested.
+      Code system/value set: The RANZCR Radiology Referral value set published by the NCTS is recommended for binding to this data element. It includes standard codes for use in requesting medical imaging tests in Australia, based on RANZCR requirements.
+      Examples: SNOMED CT- AU:
+      - 268445003|Obstetric ultrasound|
+      - 55501000|CT of kidneys|
+      - 426908009|X-ray of left foot|
+      - 16554361000119106|PET CT of brain|
+      - 723686008|MRI guided biopsy of prostate|
+      - 314635004|Magnetic resonance cholangiopancreatography|
+      - 24623002|Screening mammography|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Medical imaging request
+    element: Modality
+    section: "3.27.3"
+    page: 136
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/diagnostic-imaging-modality-1
+    notes:
+      - "R3 example 1651007|Mammography| is not a SNOMED CT concept; it is probably 71651007 |Mammography| with the first digit lost."
+    text: |
+      Description: The type of device, process or method used to acquire or produce the image or data.
+      Code system/value set: The Diagnostic Imaging Modality value set published by the NCTS is recommended for binding to this data element.
+      Examples: SNOMED CT-AU:
+      - 77477000|Computed tomography|
+      - 113091000|Magnetic resonance imaging|
+      - 168537006|Plain x-ray|
+      - 16310003|Ultrasound|
+      - 1651007|Mammography|
+      - 44491008|Fluoroscopy|
+      - 312681000|Bone density scan|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Medical imaging request
+    element: Target body site
+    section: "3.27.3"
+    page: 136
+    kind: examples
+    resource: imaging-target-body-site
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/imaging-anatomic-region-of-interest-1
+    codes:
+      - {code: "305002009", display: Hip joint cavity, note: "SNOMED CT-AU preferred term: Structure of hip joint cavity."}
+      - {code: "78067005", display: Placental structure}
+      - {code: "57034009", display: Structure of aortic arch}
+      - {code: "1354735001", display: Structure of bone of left ninth rib}
+      - {code: "80248007", display: Structure of left breast}
+      - {code: "1268766000", display: Vascular structure of right kidney}
+      - {code: "81745001", display: Eye structure, note: "SNOMED CT-AU preferred term: Structure of eye proper."}
+      - {code: "362908009", display: Right hip joint structure, note: "SNOMED CT-AU preferred term: Structure of right hip joint."}
+      - {code: "9736006", display: Structure of right wrist}
+      - {code: "89837001", display: Urinary bladder structure, note: "SNOMED CT-AU preferred term: Structure of urinary bladder."}
+      - {code: "264051006", display: Gastrojejunal junction}
+    text: |
+      Description: Identification of the area of the body targeted for the imaging test, including laterality.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples: SNOMED CT-AU:
+      - 305002009|Hip joint cavity|
+      - 78067005|Placental structure|
+      - 57034009|Structure of aortic arch|
+      - 1354735001|Structure of bone of left ninth rib|
+      - 80248007|Structure of left breast|
+      - 1268766000|Vascular structure of right kidney|
+      - 81745001|Eye structure|
+      - 362908009|Right hip joint structure|
+      - 9736006|Structure of right wrist|
+      - 89837001|Urinary bladder structure|
+      - 264051006|Gastrojejunal junction|
+      Considerations:
+      - Coding with a terminology is recommended, including the use of terms precoordinated with laterality where relevant. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element allows multiple occurrences to enable the user to record more than one body site for the selected modality if required.
+  - group: Medical imaging request
+    element: Contrast use
+    section: "3.27.3"
+    page: 137
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/diagnostic-imaging-contrast-use-1
+    text: |
+      Description: Recommendation related to use of contrast as a component of the imaging test.
+      Code system/value set: The Diagnostic Imaging Contrast Use value set published by the NCTS is recommended to binding to this data element.
+      Examples: SNOMED CT-AU:
+      - 719259006|Imaging procedure without contrast|
+      - 1753581000168106|Imaging procedure with contrast|
+      Considerations: Use this data element to communicate whether contrast is required or should be avoided in the specific clinical scenario. This is particularly important where contrast use is optional or not routinely administered, or where contrast should be avoided due to a known risk of adverse reaction. Details of the risk or adverse reaction would typically be recorded elsewhere in the health record or provided in supplementary information accompanying the request.
+  - group: Medical imaging request
+    element: Clinical indication
+    section: "3.27.3"
+    page: 138
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/reason-for-request-1
+    text: |
+      Description: The symptom, sign or diagnosis that prompts the need for the requested service.
+      Code system/value set: The Reason for Request value set published by the NCTS is recommended for binding to this data element. It is a broad reference set including clinical findings, procedures, situation with explicit context, and event concepts.
+      Examples: SNOMED CT-AU:
+      - 267039000|Swollen ankle|
+      - 316761000119109|Pain of left forearm|
+      - 64766004|Ulcerative colitis|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - This data element allows multiple occurrences to enable the user to record more than one response if required.
+  - group: Medical imaging request
+    element: Urgency
+    section: "3.27.3"
+    page: 139
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/service-request-urgency-1
+    text: |
+      Description: Recommended priority level for delivery of the service.
+      Code system/value set: The Service Request Urgency value set published by the NCTS is recommended for binding to this data element.
+      Examples: SNOMED CT
+      - 25876001|Emergency|
+      - 103391001|Urgent|
+      - 50811001|Routine|
+      Considerations:
+      - Specific definitions of emergency and urgent will vary between clinical contexts, clinical systems, and the nature of the request itself.
+      - If more precise timing is required, use the ‘Service timing’ data element.
+  - group: Medical imaging request
+    element: Billing guidance
+    section: "3.27.3"
+    page: 141
+    kind: examples
+    resource: billing-guidance
+    ncts: null
+    codes:
+      - {display: Private}
+      - {display: Medicare}
+      - {display: DVA}
+      - {display: Private health insurance}
+    text: |
+      Description: A recommendation from the requester to the receiver regarding the payment method for the service.
+      Code system/value set: There is currently no published NCTS SNOMED CT-AU value set for this data element. Example values are provided for guidance only.
+      Examples:
+      - Private
+      - Medicare
+      - DVA
+      - Private health insurance
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Clinicians may suggest a billing recommendation in specific circumstances, such as advising bulk billing for a patient experiencing financial hardship.
+  - group: Medication use statement
+    element: Medication name
+    section: "3.28.3"
+    page: 145
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1
+    text: |
+      Description: Name of the medication.
+      Code system/value set: The Australian Medication value set published by the NCTS is recommended for binding to this data element. It includes all Australian Medicines Terminology (AMT) product concepts that may be used for the identification of a medicine, vaccine or other therapeutic good.
+      Examples: AMT:
+      - 4126011000036109|Plaquenil|
+      - 3322011000036101|Coumadin|
+      - 1490851000168109|Ibrutinib 420 mg tablet|
+      - 81001011000036103|Rectinol ointment, 50 g, tube|
+      - 169071000036106|Dressing hydrofibre with silver 10 cm x 10 cm dressing|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+  - group: Medication use statement
+    element: Form
+    section: "3.28.3"
+    page: 146
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/medication-form-1
+    notes:
+      - "R3 examples 63011000036109|Tablet|, 111011000036103|Cream| and 201011000036102|Inhalation powder| are inactive in SNOMED CT-AU; replacements 732936001 |Tablet|, 421628006 |Cream| and 385207009 |Powder for inhalation|."
+    text: |
+      Description: The physical presentation or formulation of the medication.
+      Code system/value set: The Medication Form value set published by the NCTS is recommended for binding to this data element. It includes values that represent the physical dose form of a medication from SNOMED CT-AU and AMT.
+      Examples: SNOMED CT-AU:
+      - 63011000036109|Tablet|
+      - 111011000036103|Cream|
+      - 201011000036102|Inhalation powder|
+      Considerations:
+      - Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
+      - Record if not specified within a coded ‘Medication name’ value.
+  - group: Medication use statement
+    element: Clinical indication
+    section: "3.28.3"
+    page: 147
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/medication-reason-taken-1
+    text: |
+      Description: The clinical symptom, sign or diagnosis that necessitates the medication use.
+      Code system/value set: The Medication Reason Taken value set published by the NCTS is recommended for binding to this data element. It is a broad reference set including clinical findings, procedures, situation with explicit context, and event concepts.
+      Examples: SNOMED CT-AU:
+      - 3723001|Arthritis|
+      - 128053003|Deep venous thrombosis|
+      - 40993007|Burn of ankle|
+      - 105629000|Chlamydial infection|
+      - 444400000|Exposure to Streptococcus|
+      Considerations: This data element has multiple occurrences to allow the recording of more than one clinical indication per medication.
+  - group: Medication use statement
+    element: Route of administration
+    section: "3.28.3"
+    page: 147
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/route-of-administration-1
+    text: |
+      Description: The route by which the medication is administered into the body.
+      Code system/value set: The Route of Administration value set published by the NCTS is recommended for binding to this data element. It includes concepts from SNOMED CT-AU that describe the route by which a medication may be administered.
+      Examples: SNOMED CT-AU:
+      - 47625008|Intravenous route|
+      - 26643006|Oral route|
+      - 6064005|Topical route|
+      Considerations: Coding with a terminology is recommended. Free text entry should only be permitted if no appropriate coded value is available.
   - group: Problem/Diagnosis summary
     element: Status
     section: "3.34.3"
