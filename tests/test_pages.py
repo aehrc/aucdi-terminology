@@ -1,6 +1,6 @@
 from aucdi_tx.data import Code, Element
 from aucdi_tx.ncts import Match
-from aucdi_tx.pages import Provenance, coverage_page, intro_page, md_cell, md_quote
+from aucdi_tx.pages import Provenance, coverage_page, interim_page, intro_page, md_cell, md_quote
 
 NCTS = "https://healthterminologies.gov.au/fhir/ValueSet/x-1"
 
@@ -162,3 +162,24 @@ def test_near_table_never_empty():
     out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=[Code("A", "1")])],
                      Provenance("near", NCTS, "1", m))
     assert "| System |" not in out
+
+
+def test_interim_page_sections_per_valueset():
+    a = el(element="Difficulty", kind="proposed", resource="diff", text="R3 TEXT A",
+           notes=["element note A"],
+           codes=[Code("Mild"), Code("Severe", note="severe note"), Code("Coded", "123", note="SNOMED NOTE")])
+    b = el(group="Device", element="Type", kind="examples", resource="dev", text="R3 TEXT B",
+           codes=[Code("Stent", note="stent note")])
+    cs = {"id": "aucdi-interim"}
+    out = interim_page(cs, {"diff": [a], "dev": [b]}, {"diff": "Diff title", "dev": "Dev title"})
+    assert "## Provenance" in out and "draft" in out.lower()
+    assert "### [Diff title](ValueSet-diff.html)" in out
+    assert "### [Dev title](ValueSet-dev.html)" in out
+    assert "Problem/Diagnosis · Difficulty (section 4.1, page 12)" in out
+    assert "| Code | Display | Note |" in out
+    assert "| diff-mild | Mild |  |" in out and "| diff-severe | Severe | severe note |" in out
+    assert "| dev-stent | Stent | stent note |" in out
+    diff_section = out.split("### [Diff title]")[1].split("### ")[0]
+    assert "stent" not in diff_section
+    for absent in ("SNOMED NOTE", "123", "element note A", "R3 TEXT"):
+        assert absent not in out

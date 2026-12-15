@@ -11,7 +11,7 @@ INTERIM_PAGE = "CodeSystem-aucdi-interim.html"
 
 @dataclass
 class Provenance:
-    kind: str  # ncts-copy | exact-copy | created | near | transitive | interim
+    kind: str  # ncts-copy | exact-copy | created | near | transitive
     ncts_url: str | None = None
     ncts_version: str | None = None
     match: Match | None = None
@@ -145,10 +145,6 @@ def _provenance(resource: dict, elements: list[Element], prov: Provenance) -> st
     if k == "transitive":
         names = ", ".join(f"`{r}`" for r in prov.referenced_by)
         return f"Copied from NCTS because it is referenced by {names}."
-    if k == "interim":
-        return ("Created for AUCDI Release 3 (draft, for terminologist review). "
-                f"Values without a SNOMED CT code are held in the "
-                f"[interim CodeSystem]({INTERIM_PAGE}).")
     raise ValueError(f"unknown provenance kind {k!r}")
 
 
@@ -166,6 +162,25 @@ def intro_page(resource: dict, elements: list[Element], prov: Provenance) -> str
     out += ["", "## R3 text", ""]
     for e in elements:
         out += [f"**{_esc(e.label)}**", "", md_quote(e.text), ""]
+    return "\n".join(out)
+
+
+def interim_page(cs: dict, groups: dict[str, list[Element]], titles: dict[str, str]) -> str:
+    """Intro for the interim CodeSystem: per ValueSet, only that ValueSet's interim codes."""
+    out = ["## Provenance", "",
+           "Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds "
+           "values that R3 prints as text only, or with codes that are not valid concepts. "
+           "The R3 text and the notes on each data element are on the linked ValueSet pages.", ""]
+    for rid, els in groups.items():
+        values = [c for c in els[0].codes if c.code is None]
+        if not values:
+            continue
+        out += [f"### [{md_cell(titles.get(rid, rid))}](ValueSet-{rid}.html)", ""]
+        out += [f"- {_esc(e.label)} (section {e.section}, page {e.page})" for e in els]
+        out += ["", "| Code | Display | Note |", "| --- | --- | --- |"]
+        out += [f"| {interim_code(rid, c.display)} | {md_cell(c.display)} | {md_cell(c.note or '')} |"
+                for c in values]
+        out.append("")
     return "\n".join(out)
 
 

@@ -170,12 +170,14 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
         out.intros[f"ValueSet-{rid}"] = pages.intro_page(res, els, prov)
         out.kinds[rid] = rkind[rid] = kind
         rmap[rid] = rid
-        interim += [(rid, c.display) for c in first.codes if c.code is None]
+        defn = "R3 value for " + "; ".join(e.label for e in els)
+        interim += [(rid, c.display, defn) for c in first.codes if c.code is None]
     if interim:
         cs = build_interim(interim, ig)
-        iels = [e for rid, es in groups.items() for e in es[:1] if any(c.code is None for c in e.codes)]
+        igroups = {rid: groups[rid] for rid in dict.fromkeys(r for r, _, _ in interim)}
+        titles = {rid: out.resources[f"ValueSet-{rid}"]["title"] for rid in igroups}
         out.resources["CodeSystem-aucdi-interim"] = cs
-        out.intros["CodeSystem-aucdi-interim"] = pages.intro_page(cs, iels, pages.Provenance("interim"))
+        out.intros["CodeSystem-aucdi-interim"] = pages.interim_page(cs, igroups, titles)
 
     # Follow value set references of copies; each must be included or excluded.
     refd: dict[str, list[str]] = {}

@@ -89,8 +89,9 @@ def build_valueset(resource_id: str, elements: list[Element], ig: dict,
     }
 
 
-def build_interim(values: list[tuple[str, str]], ig: dict) -> dict:
-    concepts = {interim_code(r, d): d for r, d in values}
+def build_interim(values: list[tuple[str, str, str]], ig: dict) -> dict:
+    """values: (resource id, display, definition) per interim value."""
+    concepts = {interim_code(r, d): (d, defn) for r, d, defn in values}
     return {
         "resourceType": "CodeSystem",
         "id": "aucdi-interim",
@@ -105,5 +106,6 @@ def build_interim(values: list[tuple[str, str]], ig: dict) -> dict:
                        "SNOMED CT code yet. Draft for terminologist review.",
         "content": "complete",
         "caseSensitive": True,
-        "concept": [{"code": c, "display": concepts[c]} for c in sorted(concepts)],
+        "concept": [{"code": c, "display": concepts[c][0], "definition": concepts[c][1]}
+                    for c in sorted(concepts)],
     }

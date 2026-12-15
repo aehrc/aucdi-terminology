@@ -65,11 +65,13 @@ def test_describe_intensional_and_classification():
 
 
 def test_build_interim_dedup_sorted():
-    cs = build_interim([("r", "B one"), ("r", "A two"), ("r", "B one")], IG)
+    cs = build_interim([("r", "B one", "R3 value for G · E"), ("r", "A two", "R3 value for G · E"),
+                        ("r", "B one", "R3 value for G · E")], IG)
     assert cs["id"] == "aucdi-interim" and cs["url"] == INTERIM_URL
     assert cs["status"] == "draft" and cs["content"] == "complete"
     assert cs["caseSensitive"] is True and cs["version"] == "0.1.0"
     assert [c["code"] for c in cs["concept"]] == ["r-a-two", "r-b-one"]
+    assert cs["concept"][0] == {"code": "r-a-two", "display": "A two", "definition": "R3 value for G · E"}
 
 
 def test_describe_caps_notes_to_stay_under_spreadsheet_cell_limit():

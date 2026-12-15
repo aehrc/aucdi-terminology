@@ -257,3 +257,16 @@ def test_near_takes_ncts_displays_from_expansion_when_compose_has_none():
     intro = out.intros["ValueSet-problem-status"]
     assert "| SNOMED CT | 999 | Nines | no | yes |" in intro
     assert "Its codes were obtained by expanding" not in intro
+
+
+def test_interim_codesystem_page_and_definitions():
+    e = Element(group="Device", element="Type", section="3.2", page=9, kind="examples",
+                text="R3 TEXT", resource="dev", notes=["element note"],
+                codes=[Code("Stent", note="stent note"), Code("Hip", "123", note="SNOMED NOTE")])
+    out = plan([e], ncts_for([]), CONFIG, IG, "d")
+    page = out.intros["CodeSystem-aucdi-interim"]
+    assert "### [Device Type](ValueSet-dev.html)" in page
+    assert "SNOMED NOTE" not in page and "element note" not in page and "R3 TEXT" not in page
+    cs = out.resources["CodeSystem-aucdi-interim"]
+    assert cs["concept"] == [{"code": "dev-stent", "display": "Stent",
+                              "definition": "R3 value for Device · Type"}]
