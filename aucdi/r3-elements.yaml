@@ -1642,6 +1642,8 @@ elements:
     page: 226
     kind: ncts
     ncts: https://healthterminologies.gov.au/fhir/ValueSet/australian-vaccine-2
+    notes:
+      - "R3 names the \"Australian Vaccine value set\". australian-vaccine-2 was chosen because its description (all Australian Medicines Terminology vaccine product concepts and Australian Immunisation Register vaccine codes) matches R3's. NCTS also has australian-vaccine-1."
     text: |
       Description: The name of the vaccine.
       Code system/value set: The Australian Vaccine value set published by the NCTS is recommended for binding to this data element. It includes all Australian Medicines Terminology vaccine product concepts and Australian Immunisation Register vaccine codes available for recording a vaccine product.
