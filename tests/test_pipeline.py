@@ -246,3 +246,14 @@ def test_near_from_expansion_records_version_and_warns_on_mismatch():
     out = refset_case("20260430")
     assert len(out.warnings) == 1 and "20260430" in out.warnings[0] and "20261130" in out.warnings[0]
     assert not getattr(out, "expansion_failed", [])
+
+
+def test_near_takes_ncts_displays_from_expansion_when_compose_has_none():
+    store = [vs("cand", ["55561003", "999"])]
+    exp = {"expansion": {"contains": [{"system": SNOMED, "code": "999", "display": "Nines"},
+                                      {"system": SNOMED, "code": "55561003", "display": "Active"}]}}
+    cfg = {**CONFIG, "expandBase": "http://onto.test/fhir"}
+    out = plan([status(NC + "cand")], ncts_for(store), cfg, IG, "d", expand_post=lambda u, b: exp)
+    intro = out.intros["ValueSet-problem-status"]
+    assert "| SNOMED CT | 999 | Nines | no | yes |" in intro
+    assert "Its codes were obtained by expanding" not in intro

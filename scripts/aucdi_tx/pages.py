@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .data import Element, code_note
+from .data import Element, code_note, interim_code
 from .ncts import Match
 
 INTERIM_PAGE = "CodeSystem-aucdi-interim.html"
@@ -44,7 +44,7 @@ def _ncts_ref(prov: Provenance) -> str:
     return f"`{ref}`"
 
 
-def _ncts_displays(vs: dict | None) -> dict[tuple, str]:
+def ncts_displays(vs: dict | None) -> dict[tuple, str]:
     out = {}
 
     def walk(items):
@@ -60,22 +60,42 @@ def _ncts_displays(vs: dict | None) -> dict[tuple, str]:
     return out
 
 
-def _near_table(elements: list[Element], prov: Provenance) -> str:
+MAX_NCTS_ONLY_ROWS = 20
+SNOMED_NAME = {"http://snomed.info/sct": "SNOMED CT"}
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def _near_table(resource: dict, elements: list[Element], prov: Provenance) -> str:
     m = prov.match
     if m.kind == "intensional":
         return ("The NCTS candidate is defined by rules (filters or other value sets), so "
                 "its contents need manual comparison with the R3 list.")
-    displays = _ncts_displays(prov.ncts_resource)
+    displays = ncts_displays(prov.ncts_resource)
     for e in elements:
         for c in e.codes:
             if c.code is not None:
                 displays[(c.system, c.code)] = c.display
-    rows = [("R3 only", s, c) for s, c in m.only_r3] + [("NCTS only", s, c) for s, c in m.only_ncts]
-    lines = ["The nearest NCTS ValueSet differs from the R3 list (differences only):", "",
-             "| Code | Display | In R3 | In NCTS |", "| --- | --- | --- | --- |"]
-    for side, system, code in rows:
-        r3, ncts = ("yes", "no") if side == "R3 only" else ("no", "yes")
-        lines.append(f"| {md_cell(code)} | {md_cell(displays.get((system, code), ''))} | {r3} | {ncts} |")
+    text_only = [c.display for c in elements[0].codes if c.code is None] if elements else []
+    summary = (f"R3 has {_plural(len(m.only_r3), 'code')} not in NCTS; "
+               f"NCTS has {_plural(len(m.only_ncts), 'code')} not in R3.")
+    if text_only:
+        summary += f" R3 also has {_plural(len(text_only), 'value')} as text only."
+    rows = [(SNOMED_NAME.get(s, s), md_cell(c), displays.get((s, c), ""), "yes", "no")
+            for s, c in m.only_r3]
+    rows += [("—", f"text only; interim code `{interim_code(resource['id'], d)}`", d, "yes", "no")
+             for d in text_only]
+    rows += [(SNOMED_NAME.get(s, s), md_cell(c), displays.get((s, c), ""), "no", "yes")
+             for s, c in m.only_ncts[:MAX_NCTS_ONLY_ROWS]]
+    if not rows:
+        return summary
+    lines = [summary, "", "| System | Code | Display | In R3 | In NCTS |", "| --- | --- | --- | --- | --- |"]
+    lines += [f"| {md_cell(sy)} | {code} | {md_cell(d)} | {r3} | {nc} |" for sy, code, d, r3, nc in rows]
+    hidden = len(m.only_ncts) - MAX_NCTS_ONLY_ROWS
+    if hidden > 0:
+        lines += ["", f"NCTS-only codes: {MAX_NCTS_ONLY_ROWS} shown, and {hidden} more — see {_ncts_ref(prov)}."]
     return "\n".join(lines)
 
 
@@ -95,7 +115,7 @@ def _classification(elements: list[Element]) -> str:
     return f"\n\nNo FHIR CodeSystem backs `{cls['system']}`; codes taken from {_esc(cls['source'])}."
 
 
-def _provenance(elements: list[Element], prov: Provenance) -> str:
+def _provenance(resource: dict, elements: list[Element], prov: Provenance) -> str:
     k, cls = prov.kind, _classification(elements)
     ref = _ncts_ref(prov)
     if k in ("ncts-copy", "exact-copy") and prov.named_by and prov.matched_by:
@@ -121,7 +141,7 @@ def _provenance(elements: list[Element], prov: Provenance) -> str:
             if prov.expand_version:
                 head += f" (SNOMED CT-AU {prov.expand_version})"
             head += "."
-        return head + cls + "\n\n" + _near_table(elements, prov)
+        return head + cls + "\n\n" + _near_table(resource, elements, prov)
     if k == "transitive":
         names = ", ".join(f"`{r}`" for r in prov.referenced_by)
         return f"Copied from NCTS because it is referenced by {names}."
@@ -133,7 +153,7 @@ def _provenance(elements: list[Element], prov: Provenance) -> str:
 
 
 def intro_page(resource: dict, elements: list[Element], prov: Provenance) -> str:
-    out = ["## Provenance", "", _provenance(elements, prov), ""]
+    out = ["## Provenance", "", _provenance(resource, elements, prov), ""]
     notes = []
     for e in elements:
         notes += e.notes

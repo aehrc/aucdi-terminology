@@ -146,6 +146,16 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
             if match.kind == "exact":
                 copy(rid, cand, "exact-copy", els, expanded=expansions.get(id(found[0])) if match.expanded else None)
                 continue
+        if (match and match.kind == "near" and expand_base and id(found[0]) not in expansions
+                and any(k not in pages.ncts_displays(found[0])
+                        for k in match.only_ncts[:pages.MAX_NCTS_ONLY_ROWS])):
+            kw = {"fetch_post": expand_post} if expand_post else {}
+            exp = expand_resource(found[0], expand_base, **kw)  # for NCTS displays only
+            if exp is None:
+                out.warnings.append(f"{cand}: expansion on {expand_base} for displays failed; "
+                                    "NCTS-only rows have no display")
+            else:
+                expansions[id(found[0])] = exp
         res = build_valueset(rid, els, ig, match, cand)
         kind = "near" if match else "created"
         exp = expansions.get(id(found[0])) if found and match and match.expanded else None

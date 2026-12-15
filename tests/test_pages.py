@@ -31,10 +31,11 @@ def test_intro_near_table():
               [("http://snomed.info/sct", "3"), ("http://snomed.info/sct", "4")])
     out = intro_page({"id": "x-1"}, [e],
                      Provenance("near", NCTS, "1.0", m, ncts_resource=ncts_vs))
-    assert "| Code | Display | In R3 | In NCTS |" in out
-    assert "| 2 | Beta | yes | no |" in out
-    assert "| 3 | Gamma | no | yes |" in out
-    assert "| 4 |  | no | yes |" in out
+    assert "R3 has 1 code not in NCTS; NCTS has 2 codes not in R3." in out
+    assert "| System | Code | Display | In R3 | In NCTS |" in out
+    assert "| SNOMED CT | 2 | Beta | yes | no |" in out
+    assert "| SNOMED CT | 3 | Gamma | no | yes |" in out
+    assert "| SNOMED CT | 4 |  | no | yes |" in out
     assert "Alpha" not in out.split("## Provenance")[1].split("## Used")[0]
 
 
@@ -90,11 +91,11 @@ def test_markdown_escaping():
     assert "A \\| B" in out
 
 
-def test_ncts_displays_read_expansion():
-    from aucdi_tx.pages import _ncts_displays
+def testncts_displays_read_expansion():
+    from aucdi_tx.pages import ncts_displays
     vs = {"expansion": {"contains": [{"system": "s", "code": "1", "display": "One",
                                       "contains": [{"system": "s", "code": "2", "display": "Two"}]}]}}
-    assert _ncts_displays(vs) == {("s", "1"): "One", ("s", "2"): "Two"}
+    assert ncts_displays(vs) == {("s", "1"): "One", ("s", "2"): "Two"}
 
 
 def test_intros_carry_no_date():
@@ -140,3 +141,24 @@ def test_near_from_expansion_records_snomed_version():
                      Provenance("near", NCTS, "1", m, expand_base="http://onto",
                                 expand_version="20261130"))
     assert "expanding the NCTS ValueSet on http://onto (SNOMED CT-AU 20261130)" in out
+
+
+def test_near_table_caps_ncts_only_rows_and_lists_text_only():
+    sct = "http://snomed.info/sct"
+    codes = [Code("B", "2"), Code("Free text")]
+    m = Match("near", [(sct, "2")], [(sct, str(100 + i)) for i in range(25)])
+    out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=codes)],
+                     Provenance("near", NCTS, "1.0", m))
+    assert "R3 has 1 code not in NCTS; NCTS has 25 codes not in R3. R3 also has 1 value as text only." in out
+    assert "| SNOMED CT | 2 | B | yes | no |" in out
+    assert "| — | text only; interim code `x-1-free-text` | Free text | yes | no |" in out
+    assert "| SNOMED CT | 119 |" in out and "| SNOMED CT | 120 |" not in out
+    assert f"and 5 more — see `{NCTS}|1.0`." in out
+    assert out.index("## Provenance") < out.index("| System") < out.index("## Used by")
+
+
+def test_near_table_never_empty():
+    m = Match("near", [], [])
+    out = intro_page({"id": "x-1"}, [el(kind="proposed", codes=[Code("A", "1")])],
+                     Provenance("near", NCTS, "1", m))
+    assert "| System |" not in out
