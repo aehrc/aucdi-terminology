@@ -33,6 +33,7 @@ def test_find_prefers_latest_active_and_pin():
     assert versions == ["1.0.0", "1.1.0", "2.0.0"]
     res, _ = Ncts(BASE, fetch=fake_fetch, pins={CANON: "1.0.0"}).find(CANON)
     assert res["version"] == "1.0.0"
+    assert _ == ["1.0.0", "1.1.0", "2.0.0"]
     with pytest.raises(SystemExit):
         Ncts(BASE, fetch=fake_fetch, pins={CANON: "9.9"}).find(CANON)
 
@@ -59,6 +60,9 @@ def test_compose_codes_enumerated_and_intensional():
         (SNOMED, c) for c in ("783261004", "219006", "82581004", "228276006")}
     assert compose_codes(load("vs-intensional.json")) is None
     assert compose_codes(load("vs-refs.json")) is None
+    assert compose_codes({"compose": {"include": [{"system": SNOMED}]}}) is None
+    assert compose_codes({}) is None
+    assert compose_codes({"compose": {"include": []}}) is None
     vs = {"compose": {"include": [{"system": SNOMED, "concept": [{"code": "1"}]}],
                       "exclude": [{"system": SNOMED, "concept": [{"code": "1"}]}]}}
     assert compose_codes(vs) is None

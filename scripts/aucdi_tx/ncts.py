@@ -38,7 +38,7 @@ class Ncts:
         self.pins = pins or {}
         self._cache = {}
 
-    def find(self, canonical: str, kind: str = "ValueSet"):
+    def find(self, canonical: str, kind: str = "ValueSet") -> tuple[dict, list[str]] | None:
         key = (kind, canonical)
         if key not in self._cache:
             self._cache[key] = self._find(canonical, kind)
@@ -50,12 +50,12 @@ class Ncts:
                  if e.get("resource", {}).get("resourceType") == kind]
         if not cands:
             return None
+        versions = sorted((c.get("version") for c in cands), key=version_key)
         pinned = self.pins.get(canonical)
         if pinned:
             cands = [c for c in cands if c.get("version") == pinned]
             if not cands:
                 raise SystemExit(f"Pinned version {pinned} of {canonical} not in NCTS")
-        versions = sorted((c.get("version") for c in cands), key=version_key)
         active = [c for c in cands if c.get("status") == "active"] or cands
         best = max(active, key=lambda c: version_key(c.get("version")))
         full = dict(self.fetch(f"{self.base}/{kind}/{best['id']}"))
@@ -63,14 +63,17 @@ class Ncts:
         return full, versions
 
 
-def compose_codes(vs: dict):
+def compose_codes(vs: dict) -> set[tuple[str, str]] | None:
     """(system, code) pairs of an enumerated ValueSet; None if not enumerated."""
     compose = vs.get("compose") or {}
     if compose.get("exclude"):
         return None
+    includes = compose.get("include") or []
+    if not includes:
+        return None
     codes = set()
-    for inc in compose.get("include", []):
-        if inc.get("filter") or inc.get("valueSet"):
+    for inc in includes:
+        if inc.get("filter") or inc.get("valueSet") or not inc.get("concept"):
             return None
         for c in inc.get("concept", []):
             codes.add((inc.get("system"), c["code"]))
@@ -84,7 +87,7 @@ class Match:
     only_ncts: list
 
 
-def compare(r3: set, vs: dict) -> Match:
+def compare(r3: set[tuple[str, str]], vs: dict) -> Match:
     ncts = compose_codes(vs)
     if ncts is None:
         return Match("intensional", [], [])
