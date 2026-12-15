@@ -1,0 +1,62 @@
+source:
+  title: AUCDI Release 3, For Publication, June 2026, V1.0
+  file: aucdi/source/AUCDI-Release-3_For-Publication_June-2026_V1.0.txt
+elements:
+  - group: Adverse reaction risk summary
+    element: Adverse reaction event summary - Severity of reaction
+    section: "3.1.3"
+    page: 33
+    kind: ncts
+    ncts: https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-severity-1
+    text: |
+       Adverse       Description         Clinical evaluation of the overall impact of a reaction
+       reaction                          event, taking into account all associated manifestations.
+       event
+       summary:      Use cases           Patient Summary
+       Severity of   Occurrence          Optional, single occurrence
+       reaction
+                     Data type           Coding
+                     Code system/value   The Adverse Reaction Severity value set published by the
+                     set                 NCTS is recommended for binding to this data element.
+                     Examples            SNOMED CT-AU:
+                                             •      255604002|Mild|
+                                             •      6736007|Moderate|
+                                             •      24484000|Severe|
+                     Alternative names   Severity
+                     Considerations      In clinical practice, severity is assessed based on the
+                                         impact of the identified manifestation/s, such as
+                                         distinguishing the relative impact of a mild, moderate, or
+                                         severe rash. The term 'severity' serves only as a qualifier
+                                         for the manifestation/s and is not meant to compare
+                                         impact or suggest equivalency between different
+                                         manifestations, such as between a severe rash and a
+                                         severe asthma attack.
+  - group: Problem/Diagnosis summary
+    element: Status
+    section: "3.34.3"
+    page: 176
+    kind: proposed
+    resource: problem-diagnosis-status
+    ncts: null
+    codes:
+      - {code: "55561003", display: Active}
+      - {code: "73425007", display: Inactive}
+    text: |
+       Status         Description         A clinical assertion whether a problem or diagnosis is
+                                          currently active or inactive.
+                      Use cases           Core, Patient Summary
+                      Occurrence          Optional, single occurrence
+                      Data type           Coding
+                      Code system/value   There is currently no published NCTS SNOMED CT-AU
+                      set                 value set for this data element; however, the following
+                                          SNOMED CT-AU value set is proposed for binding to this
+                                          data element:
+                                              •    55561003|Active|
+                                              •    73425007|Inactive|
+                      Alternative names   Clinical status
+                      Considerations      Definitions:
+                                              •    ‘Active’ - a current, ongoing health condition that
+                                                   requires active treatment or management.
+                                              •    ‘Inactive’ - a health condition that has resolved, is
+                                                   in remission, or no longer requires active
+                                                   treatment or management.

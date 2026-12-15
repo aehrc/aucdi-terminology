@@ -6,3 +6,5 @@ Thumbs.db
 /temp
 /template
 /Requirements-fromNarrative.json
+__pycache__/
+.pytest_cache/
