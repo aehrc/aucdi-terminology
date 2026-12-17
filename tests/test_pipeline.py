@@ -1,4 +1,6 @@
 import json
+
+import yaml
 from urllib.parse import quote, unquote
 
 import pytest
@@ -331,3 +333,24 @@ def test_pull_writes_created_as_fsh_and_keeps_hand_written_fsh(tmp_path):
     assert not list((root / "input/resources").glob("*.json")) or all(
         not json.loads(p.read_text())["url"].startswith("http://aucdi.au/")
         for p in (root / "input/resources").glob("*.json"))
+
+
+def test_special_urls_block_added_replaced_and_removed():
+    from pull_terminology import SPECIAL_BEGIN, set_special_urls
+    base = "id: x\n\nparameters:\n  path-expansion-params: 'p.json'\n\nmenu:\n  Home: index.html\n"
+    once = set_special_urls(base, ["https://b", "https://a"])
+    assert "  special-url:\n    - https://a\n    - https://b\n" in once
+    assert once.index("path-expansion-params") < once.index(SPECIAL_BEGIN) < once.index("menu:")
+    assert yaml.safe_load(once)["parameters"]["special-url"] == ["https://a", "https://b"]
+    twice = set_special_urls(once, ["https://c"])
+    assert "https://a" not in twice and "    - https://c\n" in twice
+    assert set_special_urls(twice, []) == base
+    assert yaml.safe_load(set_special_urls("id: x\n", ["https://a"]))["parameters"] == {
+        "special-url": ["https://a"]}
+
+
+def test_pull_lists_ncts_copies_as_special_urls(tmp_path):
+    root = make_root(tmp_path)
+    assert main(["pull"], root=root, fetch=fetcher([vs("severity-1", ["1"])])) == 0
+    cfg = yaml.safe_load((root / "sushi-config.yaml").read_text())
+    assert cfg["parameters"]["special-url"] == [NC + "severity-1"]
