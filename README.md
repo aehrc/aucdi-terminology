@@ -4,6 +4,9 @@ A SUSHI IG holding the terminology resources used by the AUCDI IG
 ([aehrc/aucdi-ig](https://github.com/aehrc/aucdi-ig)): AUCDI's own CodeSystems
 and ValueSets, plus agreed NCTS resources that AUCDI references.
 
+CI build: https://build.fhir.org/ig/aehrc/aucdi-terminology/ (rebuilt on every push to
+`main`; build log at https://build.fhir.org/ig/aehrc/aucdi-terminology/branches/main/build.log).
+
 ## Refreshing the content
 
 Needs `uv` (the script declares its dependencies). The input is the curated
