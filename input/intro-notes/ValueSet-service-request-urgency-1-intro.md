@@ -1,14 +1,14 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/service-request-urgency-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medical imaging request · Urgency (section 3.27.3, page 139)
 - Pathology test request · Urgency (section 3.30.3, page 158)
 - Service request · Urgency (section 3.39.3, page 200)
 
-## R3 text
+### R3 text
 
 **Medical imaging request · Urgency**
 

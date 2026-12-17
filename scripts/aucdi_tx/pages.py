@@ -149,17 +149,18 @@ def _provenance(resource: dict, elements: list[Element], prov: Provenance) -> st
 
 
 def intro_page(resource: dict, elements: list[Element], prov: Provenance) -> str:
-    out = ["## Provenance", "", _provenance(resource, elements, prov), ""]
+    # The resource page already has an <h2> title, so intro sections start at ###.
+    out = ["### Provenance", "", _provenance(resource, elements, prov), ""]
     notes = []
     for e in elements:
         notes += e.notes
         notes += [code_note(c) for c in e.codes if c.note]
     notes = list(dict.fromkeys(notes))
     if notes:
-        out += ["## Notes", ""] + [f"- {md_cell(n)}" for n in notes] + [""]
-    out += ["## Used by AUCDI Release 3", ""]
+        out += ["### Notes", ""] + [f"- {md_cell(n)}" for n in notes] + [""]
+    out += ["### Used by AUCDI Release 3", ""]
     out += [f"- {_esc(e.label)} (section {e.section}, page {e.page})" for e in elements]
-    out += ["", "## R3 text", ""]
+    out += ["", "### R3 text", ""]
     for e in elements:
         out += [f"**{_esc(e.label)}**", "", md_quote(e.text), ""]
     return "\n".join(out)
@@ -167,7 +168,7 @@ def intro_page(resource: dict, elements: list[Element], prov: Provenance) -> str
 
 def interim_page(cs: dict, groups: dict[str, list[Element]], titles: dict[str, str]) -> str:
     """Intro for the interim CodeSystem: per ValueSet, only that ValueSet's interim codes."""
-    out = ["## Provenance", "",
+    out = ["### Provenance", "",
            "Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds "
            "values that R3 prints as text only, or with codes that are not valid concepts. "
            "The R3 text and the notes on each data element are on the linked ValueSet pages.", ""]
@@ -175,7 +176,7 @@ def interim_page(cs: dict, groups: dict[str, list[Element]], titles: dict[str, s
         values = [c for c in els[0].codes if c.code is None]
         if not values:
             continue
-        out += [f"### [{md_cell(titles.get(rid, rid))}](ValueSet-{rid}.html)", ""]
+        out += [f"#### [{md_cell(titles.get(rid, rid))}](ValueSet-{rid}.html)", ""]
         out += [f"- {_esc(e.label)} (section {e.section}, page {e.page})" for e in els]
         out += ["", "| Code | Display | Note |", "| --- | --- | --- |"]
         out += [f"| {interim_code(rid, c.display)} | {md_cell(c.display)} | {md_cell(c.note or '')} |"

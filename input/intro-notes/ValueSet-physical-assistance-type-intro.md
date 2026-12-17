@@ -1,16 +1,16 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Notes
+### Notes
 
 - R3's SNOMED CT-AU example 464338006 \|Assistive bathing sponge\| is a physical object (a device), not a type of physical assistance; it is kept as printed.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Physical assistance · Assistance type (section 3.32.3, page 165)
 
-## R3 text
+### R3 text
 
 **Physical assistance · Assistance type**
 

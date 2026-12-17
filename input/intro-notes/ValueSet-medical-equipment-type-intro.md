@@ -1,16 +1,16 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Notes
+### Notes
 
 - 363753007 \|Crutches\|: R3 code 363753007 is inactive in SNOMED CT-AU; replacement 74566002 \|Crutch\|.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medical equipment supply · Equipment type (section 3.26.3, page 130)
 
-## R3 text
+### R3 text
 
 **Medical equipment supply · Equipment type**
 

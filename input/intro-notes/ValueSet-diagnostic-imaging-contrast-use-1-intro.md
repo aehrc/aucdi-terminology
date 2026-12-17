@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/diagnostic-imaging-contrast-use-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medical imaging request · Contrast use (section 3.27.3, page 137)
 
-## R3 text
+### R3 text
 
 **Medical imaging request · Contrast use**
 

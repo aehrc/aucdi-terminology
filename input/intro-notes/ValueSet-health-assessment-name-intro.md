@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933823411000036102|20261130`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
@@ -37,7 +37,7 @@ R3 has 8 codes not in NCTS; NCTS has 1435 codes not in R3.
 
 NCTS-only codes: 20 shown, and 1415 more — see `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933823411000036102|20261130`.
 
-## Notes
+### Notes
 
 - 273265007 \|AUDIT - Alcohol use disorders identification test\|: SNOMED CT-AU preferred term: Alcohol use disorders identification test.
 - 273441006 \|Edinburgh postnatal depression scale (assessment scale)\|: SNOMED CT-AU preferred term: Edinburgh postnatal depression scale.
@@ -45,11 +45,11 @@ NCTS-only codes: 20 shown, and 1415 more — see `https://healthterminologies.go
 - 252515007 \|Allergy skin test\|: SNOMED CT-AU preferred term: Type 1 hypersensitivity skin test.
 - 182836005 \|Medication review\|: SNOMED CT-AU preferred term: Review of medicine.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Health assessment · Assessment name (section 3.17.3, page 93)
 
-## R3 text
+### R3 text
 
 **Health assessment · Assessment name**
 

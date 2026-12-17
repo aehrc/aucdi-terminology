@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/australian-pronouns-1|1.0.0`.
 
@@ -17,15 +17,15 @@ R3 has 0 codes not in NCTS; NCTS has 7 codes not in R3. R3 also has 3 values as 
 | http://terminology.hl7.org/CodeSystem/data-absent-reason | not-asked | Not Asked | no | yes |
 | http://terminology.hl7.org/CodeSystem/data-absent-reason | unknown | Unknown | no | yes |
 
-## Notes
+### Notes
 
 - R3's examples end with list punctuation ('she/her/hers/herself;', 'they/them/their/theirs/themselves; or'), which is left out of the values. The third example, 'xe/xem/xyr, ze/hir/hirs, and ey/em/eir', names three groups of pronouns and is kept as one value as printed.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Sex and gender summary · Pronoun/s (section 3.40.3, page 208)
 
-## R3 text
+### R3 text
 
 **Sex and gender summary · Pronoun/s**
 

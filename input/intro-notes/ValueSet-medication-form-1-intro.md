@@ -1,16 +1,16 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/medication-form-1|1.1.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Notes
+### Notes
 
 - R3 examples 63011000036109\|Tablet\|, 111011000036103\|Cream\| and 201011000036102\|Inhalation powder\| are inactive in SNOMED CT-AU; replacements 732936001 \|Tablet\|, 421628006 \|Cream\| and 385207009 \|Powder for inhalation\|.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medication use statement · Form (section 3.28.3, page 146)
 
-## R3 text
+### R3 text
 
 **Medication use statement · Form**
 

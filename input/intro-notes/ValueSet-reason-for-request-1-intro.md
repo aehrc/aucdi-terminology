@@ -1,14 +1,14 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-request-1|1.0.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medical imaging request · Clinical indication (section 3.27.3, page 138)
 - Pathology test request · Clinical indication (section 3.30.3, page 157)
 - Service request · Clinical indication (section 3.39.3, page 199)
 
-## R3 text
+### R3 text
 
 **Medical imaging request · Clinical indication**
 

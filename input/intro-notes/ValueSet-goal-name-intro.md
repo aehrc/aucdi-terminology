@@ -1,8 +1,8 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Notes
+### Notes
 
 - R3's SNOMED CT-AU examples 1157021003, 123823007 and 123822002 are partial pressure of oxygen in blood concepts, although the neighbouring text example is about blood pressure ('Reduce blood pressure to 125/85'); they are kept as printed.
 - 1157021003 \|Blood oxygen pressure within reference range\|: SNOMED CT-AU preferred term: Partial pressure of oxygen in blood within reference range.
@@ -12,11 +12,11 @@ Created for AUCDI Release 3 (draft, for terminologist review).
 - 444110003 \|Well controlled type 2 diabetes mellitus\|: SNOMED CT-AU preferred term: Well controlled type 2 diabetes.
 - 89362005 \|Weight loss\|: R3 code 89362005 is inactive in SNOMED CT-AU; replacement 262285001 \|Weight loss\|.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Goal · Goal name (section 3.14.3, page 81)
 
-## R3 text
+### R3 text
 
 **Goal · Goal name**
 

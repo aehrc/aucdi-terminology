@@ -1,17 +1,17 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Notes
+### Notes
 
 - 1308221000168108 \|Low FODMAP diet advice\|: SNOMED CT-AU preferred term: Low FODMAP diet education, guidance and counselling.
 - 698610002 \|Education about self-management of diabetes mellitus\|: SNOMED CT-AU preferred term: Education about self management of diabetes.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Health education · Education topic (section 3.18.3, page 97)
 
-## R3 text
+### R3 text
 
 **Health education · Education topic**
 

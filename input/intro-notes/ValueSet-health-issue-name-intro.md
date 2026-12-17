@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Health issue · Issue name (section 3.19.3, page 101)
 
-## R3 text
+### R3 text
 
 **Health issue · Issue name**
 

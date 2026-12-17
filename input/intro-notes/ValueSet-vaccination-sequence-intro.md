@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/ncdhc-dose-sequence-number-1|1.0.0`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
@@ -14,15 +14,15 @@ R3 has 0 codes not in NCTS; NCTS has 3 codes not in R3. R3 also has 4 values as 
 | SNOMED CT | 70905002 | Third | no | yes |
 | SNOMED CT | 81170007 | Second | no | yes |
 
-## Notes
+### Notes
 
 - R3 allows this data element to be a CodeableConcept, a positive integer or a string; the examples are kept as text values.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Vaccination · Sequence (section 3.44.3, page 226)
 
-## R3 text
+### R3 text
 
 **Vaccination · Sequence**
 

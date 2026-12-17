@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Goal · Initiator role (section 3.14.3, page 83)
 
-## R3 text
+### R3 text
 
 **Goal · Initiator role**
 

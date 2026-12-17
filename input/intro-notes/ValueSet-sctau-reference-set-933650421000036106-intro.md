@@ -1,13 +1,13 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933650421000036106|20261130`. R3 lists its own values for the element(s) below; they match this NCTS ValueSet exactly, so it is copied instead of creating a draft ValueSet. Matched by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Implanted medical device summary · Implantation status (section 3.21.3, page 109)
 - Implanted medical device summary · Specific implanted device details: Device implantation status (section 3.21.3, page 111)
 
-## R3 text
+### R3 text
 
 **Implanted medical device summary · Implantation status**
 

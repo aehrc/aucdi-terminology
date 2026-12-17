@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933754521000036106|20261130`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
@@ -15,15 +15,15 @@ R3 has 0 codes not in NCTS; NCTS has 4 codes not in R3. R3 also has 4 values as 
 | SNOMED CT | 933754231000036106 | With mild difficulty | no | yes |
 | SNOMED CT | 933754241000036101 | With severe difficulty | no | yes |
 
-## Notes
+### Notes
 
 - R3 gives these values as text only. The NCTS Difficulty reference set, intended for this data element, has SNOMED CT-AU concepts for them: 933754211000036102 \|With no difficulty\|, 933754231000036106 \|With mild difficulty\|, 933754221000036109 \|With moderate difficulty\|, 933754241000036101 \|With severe difficulty\|.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Functional ability · Difficulty (section 3.13.3, page 78)
 
-## R3 text
+### R3 text
 
 **Functional ability · Difficulty**
 

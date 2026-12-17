@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933624761000036103|20261130`. R3 lists its own values for the element(s) below; they match this NCTS ValueSet exactly, so it is copied instead of creating a draft ValueSet. Matched by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Encounter · Modality (section 3.8.3, page 60)
 
-## R3 text
+### R3 text
 
 **Encounter · Modality**
 

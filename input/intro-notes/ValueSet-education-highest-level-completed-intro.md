@@ -1,10 +1,10 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
 No FHIR CodeSystem backs `https://www.abs.gov.au/statistics/classifications/australian-standard-classification-education-asced/2001/level-education-structure-and-definitions`; codes taken from ABS 1272.0 Australian Standard Classification of Education (ASCED), 2001, Table 1 Level of Education classification (structures workbook released 29 September 2015).
 
-## Notes
+### Notes
 
 - No THO or NCTS system URI exists for ASCED; the ABS Level of Education page URI was chosen as the system.
 - Each R3 label is coded at the ASCED level that matches it: narrow levels 11 and 12 for the two postgraduate degrees, broad levels 2 to 8 for the rest.
@@ -18,11 +18,11 @@ No FHIR CodeSystem backs `https://www.abs.gov.au/statistics/classifications/aust
 - 7 \|Primary education\|: ASCED Level of Education 7 \|Primary Education\|.
 - 8 \|Pre-primary education\|: ASCED Level of Education 8 \|Pre-primary Education\|.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Education summary · Highest level completed (section 3.7.3, page 55)
 
-## R3 text
+### R3 text
 
 **Education summary · Highest level completed**
 

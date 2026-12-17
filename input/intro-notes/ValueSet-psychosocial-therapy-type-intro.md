@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Psychosocial therapy · Therapy type (section 3.36.3, page 186)
 
-## R3 text
+### R3 text
 
 **Psychosocial therapy · Therapy type**
 

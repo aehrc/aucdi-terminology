@@ -1,13 +1,13 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-agent-1|1.1.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Adverse reaction risk summary · Substance name (section 3.1.3, page 27)
 - Adverse reaction risk summary · Adverse reaction event summary: Specific substance name (section 3.1.3, page 30)
 
-## R3 text
+### R3 text
 
 **Adverse reaction risk summary · Substance name**
 

@@ -192,3 +192,13 @@ def test_interim_page_sections_per_valueset():
     assert "stent" not in diff_section
     for absent in ("SNOMED NOTE", "123", "element note A", "R3 TEXT"):
         assert absent not in out
+
+
+def test_intro_headings_sit_below_the_page_title():
+    """The IG Publisher titles resource pages with <h2>; intros must not add another."""
+    a = el(codes=[Code("Other", None)], notes=["n"])
+    pages = [intro_page({"id": "x-1"}, [a], Provenance("ncts-copy", NCTS, "1")),
+             interim_page({"id": "aucdi-interim"}, {"x-1": [a]}, {"x-1": "X"})]
+    for page in pages:
+        assert "### " in page
+        assert not [l for l in page.splitlines() if l.startswith("# ") or l.startswith("## ")]

@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/substance-1|1.0.1`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Substance use summary · Substance name (section 3.41.3, page 212)
 
-## R3 text
+### R3 text
 
 **Substance use summary · Substance name**
 

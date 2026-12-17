@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933753141000036105|20261130`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
@@ -44,11 +44,11 @@ R3 has 1 code not in NCTS; NCTS has 367 codes not in R3. R3 also has 14 values a
 
 NCTS-only codes: 20 shown, and 347 more — see `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933753141000036105|20261130`.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Functional ability · Activity name (section 3.13.3, page 75)
 
-## R3 text
+### R3 text
 
 **Functional ability · Activity name**
 

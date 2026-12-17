@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/imaging-anatomic-region-of-interest-1|1.0.0`.
 
@@ -31,18 +31,18 @@ R3 has 11 codes not in NCTS; NCTS has 13 codes not in R3.
 | SNOMED CT | 80891009 | Structure of heart | no | yes |
 | SNOMED CT | 818983003 | Structure of abdomen | no | yes |
 
-## Notes
+### Notes
 
 - 305002009 \|Hip joint cavity\|: SNOMED CT-AU preferred term: Structure of hip joint cavity.
 - 81745001 \|Eye structure\|: SNOMED CT-AU preferred term: Structure of eye proper.
 - 362908009 \|Right hip joint structure\|: SNOMED CT-AU preferred term: Structure of right hip joint.
 - 89837001 \|Urinary bladder structure\|: SNOMED CT-AU preferred term: Structure of urinary bladder.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medical imaging request · Target body site (section 3.27.3, page 136)
 
-## R3 text
+### R3 text
 
 **Medical imaging request · Target body site**
 

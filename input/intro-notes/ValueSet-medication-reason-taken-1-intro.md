@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/medication-reason-taken-1|1.1.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medication use statement · Clinical indication (section 3.28.3, page 147)
 
-## R3 text
+### R3 text
 
 **Medication use statement · Clinical indication**
 

@@ -1,8 +1,8 @@
-## Provenance
+### Provenance
 
 Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds values that R3 prints as text only, or with codes that are not valid concepts. The R3 text and the notes on each data element are on the linked ValueSet pages.
 
-### [Functional ability Activity name](ValueSet-functional-ability-activity-name.html)
+#### [Functional ability Activity name](ValueSet-functional-ability-activity-name.html)
 
 - Functional ability · Activity name (section 3.13.3, page 75)
 
@@ -23,7 +23,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | functional-ability-activity-name-join-a-club | Join a club |  |
 | functional-ability-activity-name-attend-the-theatre | Attend the theatre |  |
 
-### [Functional ability Difficulty](ValueSet-functional-ability-difficulty.html)
+#### [Functional ability Difficulty](ValueSet-functional-ability-difficulty.html)
 
 - Functional ability · Difficulty (section 3.13.3, page 78)
 
@@ -34,7 +34,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | functional-ability-difficulty-moderate-difficulty | Moderate difficulty |  |
 | functional-ability-difficulty-severe-difficulty | Severe difficulty |  |
 
-### [Goal Goal name](ValueSet-goal-name.html)
+#### [Goal Goal name](ValueSet-goal-name.html)
 
 - Goal · Goal name (section 3.14.3, page 81)
 
@@ -46,7 +46,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | goal-name-travel-to-london-to-visit-son | “Travel to London to visit son” |  |
 | goal-name-lose-10kg-before-the-wedding | “Lose 10kg before the wedding” |  |
 
-### [Goal Initiator role](ValueSet-goal-initiator-role.html)
+#### [Goal Initiator role](ValueSet-goal-initiator-role.html)
 
 - Goal · Initiator role (section 3.14.3, page 83)
 
@@ -55,7 +55,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | goal-initiator-role-consumer | Consumer |  |
 | goal-initiator-role-clinician | Clinician |  |
 
-### [Goal Outcome](ValueSet-goal-outcome.html)
+#### [Goal Outcome](ValueSet-goal-outcome.html)
 
 - Goal · Outcome (section 3.14.3, page 84)
 
@@ -65,7 +65,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | goal-outcome-target-blood-pressure-achieved | Target blood pressure achieved |  |
 | goal-outcome-able-to-walk-10m-unassisted | Able to walk 10m unassisted |  |
 
-### [Health issue Issue name](ValueSet-health-issue-name.html)
+#### [Health issue Issue name](ValueSet-health-issue-name.html)
 
 - Health issue · Issue name (section 3.19.3, page 101)
 
@@ -76,7 +76,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | health-issue-name-need-to-sleep-upright-in-a-chair-to-prevent-reflux | Need to sleep upright in a chair to prevent reflux |  |
 | health-issue-name-partner-is-undergoing-chemotherapy | Partner is undergoing chemotherapy |  |
 
-### [Implanted medical device summary Device type name](ValueSet-implanted-device-type-name.html)
+#### [Implanted medical device summary Device type name](ValueSet-implanted-device-type-name.html)
 
 - Implanted medical device summary · Device type name (section 3.21.3, page 109)
 
@@ -96,7 +96,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | implanted-device-type-name-cochlear-implant | Cochlear implant |  |
 | implanted-device-type-name-breast-implant | Breast implant |  |
 
-### [Last Menstrual Period (LMP) assertion Certainty](ValueSet-lmp-certainty.html)
+#### [Last Menstrual Period (LMP) assertion Certainty](ValueSet-lmp-certainty.html)
 
 - Last Menstrual Period (LMP) assertion · Certainty (section 3.22.3, page 117)
 
@@ -105,7 +105,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | lmp-certainty-certain | Certain |  |
 | lmp-certainty-uncertain | Uncertain |  |
 
-### [Medical imaging request Billing guidance](ValueSet-billing-guidance.html)
+#### [Medical imaging request Billing guidance](ValueSet-billing-guidance.html)
 
 - Medical imaging request · Billing guidance (section 3.27.3, page 141)
 - Pathology test request · Billing guidance (section 3.30.3, page 160)
@@ -118,7 +118,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | billing-guidance-dva | DVA |  |
 | billing-guidance-private-health-insurance | Private health insurance |  |
 
-### [Physical assistance Assistance type](ValueSet-physical-assistance-type.html)
+#### [Physical assistance Assistance type](ValueSet-physical-assistance-type.html)
 
 - Physical assistance · Assistance type (section 3.32.3, page 165)
 
@@ -129,7 +129,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | physical-assistance-type-transfer-from-wheelchair-to-car | Transfer from wheelchair to car |  |
 | physical-assistance-type-use-of-a-communication-device | Use of a communication device |  |
 
-### [Sex and gender summary Pronoun/s](ValueSet-sex-gender-pronouns.html)
+#### [Sex and gender summary Pronoun/s](ValueSet-sex-gender-pronouns.html)
 
 - Sex and gender summary · Pronoun/s (section 3.40.3, page 208)
 
@@ -139,7 +139,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | sex-gender-pronouns-they-them-their-theirs-themselves | they/them/their/theirs/themselves |  |
 | sex-gender-pronouns-xe-xem-xyr-ze-hir-hirs-and-ey-em-eir | xe/xem/xyr, ze/hir/hirs, and ey/em/eir |  |
 
-### [Substance use summary Overall status](ValueSet-substance-use-overall-status.html)
+#### [Substance use summary Overall status](ValueSet-substance-use-overall-status.html)
 
 - Substance use summary · Overall status (section 3.41.3, page 213)
 
@@ -149,7 +149,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | substance-use-overall-status-current-drug-user | Current drug-user |  |
 | substance-use-overall-status-former-user-of-substance | Former user of substance |  |
 
-### [Tobacco smoking summary Per type: Type](ValueSet-tobacco-smoking-type.html)
+#### [Tobacco smoking summary Per type: Type](ValueSet-tobacco-smoking-type.html)
 
 - Tobacco smoking summary · Per type: Type (section 3.42.3, page 218)
 
@@ -161,7 +161,7 @@ Draft CodeSystem created for AUCDI Release 3 for terminologist review. It holds 
 | tobacco-smoking-type-kreteks | Kreteks |  |
 | tobacco-smoking-type-waterpipe-includes-hookah-shisha-bong-narguileh-hubble-bubble-etc | Waterpipe (includes hookah, shisha, bong, narguileh, hubble-bubble, etc) |  |
 
-### [Vaccination Sequence](ValueSet-vaccination-sequence.html)
+#### [Vaccination Sequence](ValueSet-vaccination-sequence.html)
 
 - Vaccination · Sequence (section 3.44.3, page 226)
 

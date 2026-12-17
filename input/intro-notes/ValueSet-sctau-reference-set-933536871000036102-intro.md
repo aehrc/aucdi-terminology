@@ -1,16 +1,16 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536871000036102|20261130`. R3 lists its own values for the element(s) below; they match this NCTS ValueSet exactly, so it is copied instead of creating a draft ValueSet. Matched by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
-## Notes
+### Notes
 
 - NCTS also publishes Alcohol Intake Status (https://healthterminologies.gov.au/fhir/ValueSet/alcohol-intake-status-1), which adds 228276006 to R3's three codes.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Alcohol consumption summary · Overall status (section 3.2.3, page 38)
 
-## R3 text
+### R3 text
 
 **Alcohol consumption summary · Overall status**
 

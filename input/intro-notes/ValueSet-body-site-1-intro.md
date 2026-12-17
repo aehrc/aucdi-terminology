@@ -1,15 +1,15 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/body-site-1|1.0.2`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Implanted medical device summary · Body site (section 3.21.3, page 110)
 - Implanted medical device summary · Specific implanted device details: Implant body site (section 3.21.3, page 112)
 - Problem/Diagnosis summary · Body site (section 3.34.3, page 173)
 - Procedure · Body site (section 3.35.3, page 181)
 
-## R3 text
+### R3 text
 
 **Implanted medical device summary · Body site**
 

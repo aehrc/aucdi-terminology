@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/biological-sex-1|1.1.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Sex and gender summary · Sex assigned at birth (section 3.40.3, page 206)
 
-## R3 text
+### R3 text
 
 **Sex and gender summary · Sex assigned at birth**
 

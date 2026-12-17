@@ -1,16 +1,16 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review).
 
-## Notes
+### Notes
 
 - 443694000 \|Type 2 diabetes mellitus uncontrolled\|: SNOMED CT-AU preferred term: Uncontrolled type 2 diabetes.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Goal · Outcome (section 3.14.3, page 84)
 
-## R3 text
+### R3 text
 
 **Goal · Outcome**
 

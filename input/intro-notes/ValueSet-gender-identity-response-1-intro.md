@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/gender-identity-response-1|1.1.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Sex and gender summary · Gender identity (section 3.40.3, page 207)
 
-## R3 text
+### R3 text
 
 **Sex and gender summary · Gender identity**
 

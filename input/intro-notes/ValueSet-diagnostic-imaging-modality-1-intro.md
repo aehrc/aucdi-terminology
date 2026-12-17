@@ -1,16 +1,16 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/diagnostic-imaging-modality-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Notes
+### Notes
 
 - R3 example 1651007\|Mammography\| is not a SNOMED CT concept; it is probably 71651007 \|Mammography\| with the first digit lost.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Medical imaging request · Modality (section 3.27.3, page 136)
 
-## R3 text
+### R3 text
 
 **Medical imaging request · Modality**
 

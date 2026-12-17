@@ -1,13 +1,13 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/smoking-status-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Tobacco smoking summary · Overall status (section 3.42.3, page 217)
 - Tobacco smoking summary · Per type: Status (section 3.42.3, page 219)
 
-## R3 text
+### R3 text
 
 **Tobacco smoking summary · Overall status**
 

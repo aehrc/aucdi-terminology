@@ -1,14 +1,14 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/clinical-condition-1|1.0.2`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Goal · Clinical indication (section 3.14.3, page 82)
 - Health assessment · Clinical indication (section 3.17.3, page 94)
 - Problem/Diagnosis summary · Problem/Diagnosis name (section 3.34.3, page 172)
 
-## R3 text
+### R3 text
 
 **Goal · Clinical indication**
 

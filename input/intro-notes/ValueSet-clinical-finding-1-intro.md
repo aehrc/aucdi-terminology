@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/clinical-finding-1|1.0.2`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Adverse reaction risk summary · Adverse reaction event summary: Manifestation (section 3.1.3, page 32)
 
-## R3 text
+### R3 text
 
 **Adverse reaction risk summary · Adverse reaction event summary: Manifestation**
 

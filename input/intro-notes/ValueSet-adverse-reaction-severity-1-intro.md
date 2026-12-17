@@ -1,12 +1,12 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-severity-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Adverse reaction risk summary · Adverse reaction event summary: Severity of reaction (section 3.1.3, page 33)
 
-## R3 text
+### R3 text
 
 **Adverse reaction risk summary · Adverse reaction event summary: Severity of reaction**
 

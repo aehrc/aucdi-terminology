@@ -1,13 +1,13 @@
-## Provenance
+### Provenance
 
 Copied unchanged from NCTS `https://healthterminologies.gov.au/fhir/ValueSet/reason-for-encounter-1|1.0.0`. AUCDI Release 3 names this NCTS ValueSet for the element(s) below.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Encounter · Reason for encounter (section 3.8.3, page 59)
 - Procedure · Clinical indication (section 3.35.3, page 181)
 
-## R3 text
+### R3 text
 
 **Encounter · Reason for encounter**
 

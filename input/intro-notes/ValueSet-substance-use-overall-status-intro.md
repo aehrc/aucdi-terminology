@@ -1,4 +1,4 @@
-## Provenance
+### Provenance
 
 Created for AUCDI Release 3 (draft, for terminologist review). The nearest NCTS candidate is `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536911000036100|20261130`. Its codes were obtained by expanding the NCTS ValueSet on https://r4.ontoserver.csiro.au/fhir (SNOMED CT-AU 20261130).
 
@@ -13,16 +13,16 @@ R3 has 0 codes not in NCTS; NCTS has 3 codes not in R3. R3 also has 3 values as 
 | SNOMED CT | 361055000 | Misuser of substance | no | yes |
 | SNOMED CT | 44870007 | Former substance user | no | yes |
 
-## Notes
+### Notes
 
 - R3 prints 32506021000036107\|Lifetime non-user of substance\|, 90000000000020700\|Current drug-user\| and 900000000000207008\|Former user of substance\|. This is an error in R3: 32506021000036107 and 900000000000207008 are SNOMED CT module concepts (\|SNOMED Clinical Terms Australian extension\| and \|SNOMED CT core\|), and 90000000000020700 is not a SNOMED CT concept (not found in SNOMED CT-AU or the International Edition). The three values are kept as text only.
 - Likely intended SNOMED CT-AU concepts: 1479901000168104 \|Lifetime non-user of substance\|, 417284009 \|Current substance user\| and 44870007 \|Former substance user\|. The NCTS Substance use status reference set has 1479901000168104, 44870007 and 361055000 \|Misuser of substance\|.
 
-## Used by AUCDI Release 3
+### Used by AUCDI Release 3
 
 - Substance use summary · Overall status (section 3.41.3, page 213)
 
-## R3 text
+### R3 text
 
 **Substance use summary · Overall status**
 
