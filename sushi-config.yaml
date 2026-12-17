@@ -24,3 +24,6 @@ menu:
   Home: index.html
   R3 coverage: coverage.html
   Artifacts: artifacts.html
+
+parameters:
+  path-expansion-params: '../../input/_resources/exp-params.json'
