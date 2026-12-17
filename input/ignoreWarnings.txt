@@ -1,0 +1,4 @@
+== Suppressed Messages ==
+
+# Messages the IG Publisher should not report. Add one message per line, exactly as
+# it appears in qa.html, with a comment line above it saying why it is suppressed.

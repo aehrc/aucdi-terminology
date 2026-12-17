@@ -8,3 +8,5 @@ Thumbs.db
 /Requirements-fromNarrative.json
 __pycache__/
 .pytest_cache/
+/_build.sh
+/_build.bat
