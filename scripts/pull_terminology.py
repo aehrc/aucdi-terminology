@@ -6,7 +6,8 @@
 """Generate the IG's terminology resources, intro notes and coverage page.
 
 Reads the curated AUCDI R3 data file (pull-config.json "data"), resolves NCTS
-ValueSets, and writes input/resources, input/intro-notes and
+ValueSets, and writes input/resources (NCTS copies, JSON), input/fsh (the
+resources this IG creates, FSH), input/intro-notes and
 input/pagecontent/coverage.md.
 
 Usage:
@@ -35,7 +36,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from aucdi_tx import data, pages  # noqa: E402
+from aucdi_tx import data, fsh, pages  # noqa: E402
 from aucdi_tx.build import build_interim, build_valueset  # noqa: E402
 from aucdi_tx.ncts import Ncts, compare, expand_resource, expansion_codes, snomed_version, value_set_refs, version_key  # noqa: E402
 
@@ -73,9 +74,9 @@ def _previous_outcomes(text: str | None) -> dict[str, str]:
     return prev
 
 
-def _versions(res_dir: Path) -> dict[str, str]:
-    """url -> version of the resources currently in input/resources."""
-    out = {}
+def _versions(res_dir: Path, fsh_dir: Path | None = None) -> dict[str, str]:
+    """url -> version of the resources currently in input/resources and input/fsh."""
+    out = fsh.read_versions(fsh_dir) if fsh_dir else {}
     for p in sorted(res_dir.glob("*.json")):
         try:
             r = json.loads(p.read_text(encoding="utf-8"))
@@ -258,13 +259,22 @@ def plan(elements, ncts: Ncts, config: dict, ig: dict, today: str, expand_post=N
 
 
 def write(outcome: Outcome, root: Path) -> None:
+    """NCTS copies go to input/resources as JSON, unchanged; the resources this IG
+    creates (under its own canonical) go to input/fsh as FSH."""
     res_dir, intro_dir = root / "input" / "resources", root / "input" / "intro-notes"
-    res_dir.mkdir(parents=True, exist_ok=True)
-    intro_dir.mkdir(parents=True, exist_ok=True)
-    for p in [*res_dir.glob("*.json"), *intro_dir.glob("*-intro.md")]:
+    fsh_dir = root / "input" / "fsh"
+    for d in (res_dir, intro_dir, fsh_dir):
+        d.mkdir(parents=True, exist_ok=True)
+    generated = [p for p in fsh_dir.glob("*.fsh") if fsh.is_generated(p)]
+    for p in [*res_dir.glob("*.json"), *intro_dir.glob("*-intro.md"), *generated]:
         p.unlink()
     for stem, r in outcome.resources.items():
-        (res_dir / f"{stem}.json").write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
+        if fsh.is_created(r):
+            (fsh_dir / f"{stem}.fsh").write_text(fsh.to_fsh(r), encoding="utf-8")
+        else:
+            (res_dir / f"{stem}.json").write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
+    if any(fsh.is_created(r) for r in outcome.resources.values()):
+        (fsh_dir / "aliases.fsh").write_text(fsh.ALIASES, encoding="utf-8")
     for stem, text in outcome.intros.items():
         (intro_dir / f"{stem}-intro.md").write_text(text.rstrip("\n") + "\n", encoding="utf-8")
     (root / "input" / "pagecontent" / "coverage.md").write_text(outcome.coverage, encoding="utf-8")
@@ -298,7 +308,8 @@ def main(argv, root: Path = ROOT, fetch=None, expand_post=None) -> int:
         elements, Ncts(config["nctsBase"], pins=config.get("pin"), **kw), config, ig,
         date.today().isoformat(), expand_post=expand_post)
     if not errors:
-        out.drift += version_drift(_versions(root / "input" / "resources"), out.resources)
+        out.drift += version_drift(_versions(root / "input" / "resources", root / "input" / "fsh"),
+                                  out.resources)
     print(report(out))
     if argv[0] == "pull":
         if out.errors or out.undecided or out.not_found:
