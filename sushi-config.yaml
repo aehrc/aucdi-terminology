@@ -11,8 +11,8 @@ releaseLabel: ci-build
 license: CC0-1.0
 jurisdiction: urn:iso:std:iso:3166#AU "Australia"
 publisher:
-  name: HL7 Australia
-  url: https://hl7.com.au
+  name: Australian e-Health Research Centre, CSIRO
+  url: https://aehrc.csiro.au
 
 pages:
   index.md:

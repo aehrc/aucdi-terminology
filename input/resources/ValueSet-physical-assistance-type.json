@@ -7,7 +7,7 @@
   "title": "Physical assistance Assistance type",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Physical assistance \u00b7 Assistance type (section 3.32.3, page 165)\n\n* R3's SNOMED CT-AU example 464338006 |Assistive bathing sponge| is a physical object (a device), not a type of physical assistance; it is kept as printed.",
   "compose": {
     "include": [

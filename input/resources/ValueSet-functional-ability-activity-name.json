@@ -7,7 +7,7 @@
   "title": "Functional ability Activity name",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Functional ability \u00b7 Activity name (section 3.13.3, page 75)\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933753141000036105`: only in R3: http://snomed.info/sct|87335007; only in NCTS: http://snomed.info/sct|111989001, http://snomed.info/sct|1155970002, http://snomed.info/sct|1173048002, http://snomed.info/sct|1173081001, http://snomed.info/sct|1173082008, http://snomed.info/sct|1197454000, http://snomed.info/sct|1202003, http://snomed.info/sct|12405001, http://snomed.info/sct|129002005, http://snomed.info/sct|129004006, http://snomed.info/sct|129005007, http://snomed.info/sct|129007004, http://snomed.info/sct|129008009, http://snomed.info/sct|129009001, http://snomed.info/sct|129010006, http://snomed.info/sct|129013008, http://snomed.info/sct|129015001, http://snomed.info/sct|129017009, http://snomed.info/sct|129018004, http://snomed.info/sct|129019007 and 347 more (see the introduction page)",
   "compose": {
     "include": [

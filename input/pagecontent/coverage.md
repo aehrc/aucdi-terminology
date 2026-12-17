@@ -89,7 +89,7 @@ Number of R3 data elements with each outcome:
 
 ## Run details
 
-- Date: 2026-12-15
+- Date: 2026-12-17
 - NCTS server: https://api.healthterminologies.gov.au/integration/R4/fhir
 - Expansion server: https://r4.ontoserver.csiro.au/fhir
 - SNOMED CT-AU version used in expansions: 20261130

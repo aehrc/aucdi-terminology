@@ -7,7 +7,7 @@
   "title": "Functional ability Difficulty",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Functional ability \u00b7 Difficulty (section 3.13.3, page 78)\n\n* R3 gives these values as text only. The NCTS Difficulty reference set, intended for this data element, has SNOMED CT-AU concepts for them: 933754211000036102 |With no difficulty|, 933754231000036106 |With mild difficulty|, 933754221000036109 |With moderate difficulty|, 933754241000036101 |With severe difficulty|.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933754521000036106`: only in R3: none; only in NCTS: http://snomed.info/sct|933754211000036102, http://snomed.info/sct|933754221000036109, http://snomed.info/sct|933754231000036106, http://snomed.info/sct|933754241000036101",
   "compose": {
     "include": [

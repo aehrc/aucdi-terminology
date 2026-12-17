@@ -7,7 +7,7 @@
   "title": "AUCDI interim codes",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Interim codes for AUCDI Release 3 values that have no SNOMED CT code yet. Draft for terminologist review.",
   "content": "complete",
   "caseSensitive": true,

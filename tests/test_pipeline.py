@@ -9,7 +9,7 @@ from pull_terminology import main, plan, write
 
 BASE = "http://ncts.test/fhir"
 NC = "https://healthterminologies.gov.au/fhir/ValueSet/"
-IG = {"version": "0.1.0", "publisher": "HL7 Australia"}
+IG = {"version": "0.1.0", "publisher": "Australian e-Health Research Centre, CSIRO"}
 
 
 def vs(rid, codes=None, refs=None, version="1.0.0"):
@@ -140,7 +140,7 @@ def make_root(tmp_path):
     (tmp_path / "pull-config.json").write_text(json.dumps(
         {"nctsBase": BASE, "data": "aucdi/r3.yaml", "include": {}, "exclude": {}}))
     (tmp_path / "sushi-config.yaml").write_text(
-        "version: 0.1.0\npublisher:\n  name: HL7 Australia\n")
+        "version: 0.1.0\npublisher:\n  name: Australian e-Health Research Centre, CSIRO\n")
     for d in ("input/resources", "input/intro-notes", "input/pagecontent"):
         (tmp_path / d).mkdir(parents=True)
     (tmp_path / "input/resources/ValueSet-old.json").write_text("{}")

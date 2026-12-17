@@ -7,7 +7,7 @@
   "title": "Goal Initiator role",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Goal \u00b7 Initiator role (section 3.14.3, page 83)",
   "compose": {
     "include": [

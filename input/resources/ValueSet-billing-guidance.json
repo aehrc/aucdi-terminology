@@ -7,7 +7,7 @@
   "title": "Medical imaging request Billing guidance",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Medical imaging request \u00b7 Billing guidance (section 3.27.3, page 141); Pathology test request \u00b7 Billing guidance (section 3.30.3, page 160); Service request \u00b7 Billing guidance (section 3.39.3, page 202)",
   "compose": {
     "include": [

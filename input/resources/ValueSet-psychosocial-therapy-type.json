@@ -7,7 +7,7 @@
   "title": "Psychosocial therapy Therapy type",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Psychosocial therapy \u00b7 Therapy type (section 3.36.3, page 186)",
   "compose": {
     "include": [

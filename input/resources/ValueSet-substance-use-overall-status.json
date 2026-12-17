@@ -7,7 +7,7 @@
   "title": "Substance use summary Overall status",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Substance use summary \u00b7 Overall status (section 3.41.3, page 213)\n\n* R3 prints 32506021000036107|Lifetime non-user of substance|, 90000000000020700|Current drug-user| and 900000000000207008|Former user of substance|. This is an error in R3: 32506021000036107 and 900000000000207008 are SNOMED CT module concepts (|SNOMED Clinical Terms Australian extension| and |SNOMED CT core|), and 90000000000020700 is not a SNOMED CT concept (not found in SNOMED CT-AU or the International Edition). The three values are kept as text only.\n* Likely intended SNOMED CT-AU concepts: 1479901000168104 |Lifetime non-user of substance|, 417284009 |Current substance user| and 44870007 |Former substance user|. The NCTS Substance use status reference set has 1479901000168104, 44870007 and 361055000 |Misuser of substance|.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933536911000036100`: only in R3: none; only in NCTS: http://snomed.info/sct|1479901000168104, http://snomed.info/sct|361055000, http://snomed.info/sct|44870007",
   "compose": {
     "include": [

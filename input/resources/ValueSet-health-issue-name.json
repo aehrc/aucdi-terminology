@@ -7,7 +7,7 @@
   "title": "Health issue Issue name",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Health issue \u00b7 Issue name (section 3.19.3, page 101)",
   "compose": {
     "include": [

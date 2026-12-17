@@ -7,7 +7,7 @@
   "title": "Tobacco smoking summary Per type: Type",
   "status": "draft",
   "experimental": false,
-  "publisher": "HL7 Australia",
+  "publisher": "Australian e-Health Research Centre, CSIRO",
   "description": "Draft ValueSet created for AUCDI Release 3 for terminologist review.\n\nUsed by: Tobacco smoking summary \u00b7 Per type: Type (section 3.42.3, page 218)\n\n* 35001000087102 |Smoking Pipe|: SNOMED CT-AU preferred term: Smoking pipe.\n* R3's text examples end with list punctuation ('Roll-your-own cigarettes,', 'Kreteks, or', 'Waterpipe (\u2026, etc).'), which is left out of the values.\n\nNearly matches NCTS `https://healthterminologies.gov.au/fhir/ValueSet/sctau-reference-set-933893201000036105`: only in R3: none; only in NCTS: http://snomed.info/sct|722495000",
   "compose": {
     "include": [
